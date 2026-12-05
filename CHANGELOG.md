@@ -4,6 +4,13 @@ Long Term Support releases: [CHANGELOG-LTS](./changelog-lts/CHANGELOG-LTS.md)
 
 ## [Unreleased]
 
+## [22.0.7](https://github.com/WebArtWork/ngx-prime/releases/tag/v22.0.7) (2026-12-05)
+
+Angular peer dependencies widened from an exact `22.1.5` to `>=22.0.0`, so apps can update Angular
+within version 22 without peer conflicts. Built and tested on Angular 22.3.2. Dependency updates
+within the current major versions (chart.js 4.6, quill 2.0.3, tslib 2.9, tsup 8.5, showcase
+tooling).
+
 ## [22.0.5](https://github.com/WebArtWork/ngx-prime/releases/tag/v22.0.5) (2026-08-29)
 
 **Accessibility:** first pass of a WCAG 2.2 AA / EN 301 549 / WAI-ARIA APG

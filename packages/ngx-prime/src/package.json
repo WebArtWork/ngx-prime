@@ -1,6 +1,6 @@
 {
     "name": "@wawjs/ngx-prime",
-    "version": "22.0.6",
+    "version": "22.0.7",
     "author": "Web Art Work",
     "description": "ngx-prime is an independent MIT-licensed Angular UI component library continuing from the ngx-prime v21.1.9 codebase.",
     "homepage": "https://github.com/WebArtWork/ngx-prime",
@@ -33,13 +33,13 @@
         "types"
     ],
     "peerDependencies": {
-        "@angular/aria": "22.1.5",
-        "@angular/cdk": "22.1.5",
-        "@angular/common": "22.1.5",
-        "@angular/core": "22.1.5",
-        "@angular/forms": "22.1.5",
-        "@angular/router": "22.1.5",
-        "@angular/platform-browser": "22.1.5",
+        "@angular/aria": ">=22.0.0",
+        "@angular/cdk": ">=22.0.0",
+        "@angular/common": ">=22.0.0",
+        "@angular/core": ">=22.0.0",
+        "@angular/forms": ">=22.0.0",
+        "@angular/router": ">=22.0.0",
+        "@angular/platform-browser": ">=22.0.0",
         "rxjs": "^6.0.0 || ^7.8.1"
     },
     "dependencies": {
