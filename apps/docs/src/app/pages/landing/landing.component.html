@@ -1,0 +1,42 @@
+<div class="landing" [class.layout-dark]="isDarkMode()" [class.layout-light]="!isDarkMode()">
+    <app-topbar [showConfigurator]="true" [showMenuButton]="false" />
+
+    <section class="landing-hero py-20 px-8 lg:px-20">
+        <div class="flex flex-col items-center text-center max-w-4xl mx-auto">
+            <h1 class="text-5xl font-bold leading-tight">ngx-prime for <span class="text-primary">Angular</span></h1>
+            <p class="mt-6 mb-8 text-surface-500 dark:text-surface-400 font-medium text-xl leading-relaxed">An independent MIT-licensed Angular UI component library with design tokens and themes, maintained by Web Art Work and contributors.</p>
+            <div class="flex items-center gap-4">
+                <a routerLink="/installation" class="linkbox linkbox-primary"><span>Get started</span><i class="pi pi-arrow-right ms-4"></i></a>
+                <a href="https://github.com/WebArtWork/ngx-prime" target="_blank" rel="noopener noreferrer" class="linkbox"><span>View on GitHub</span><i class="pi pi-github ms-4"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <section class="landing-users py-20 px-4 lg:px-20">
+        <div class="section-header">Built on Open Source</div>
+        <p class="section-detail">ngx-prime builds on years of open-source work and is developed in the open by Web Art Work and its contributors.</p>
+    </section>
+
+    <section class="landing-footer pt-20 px-8 lg:px-20">
+        <div class="landing-footer-container">
+            <div class="flex flex-wrap z-10 gap-12">
+                <div>
+                    <div class="font-bold mb-4">ngx-prime</div>
+                    <p class="text-surface-500 dark:text-surface-400 max-w-sm">An independent MIT-licensed Angular UI component library maintained by Web Art Work and contributors.</p>
+                </div>
+                <div>
+                    <div class="font-bold mb-4">Resources</div>
+                    <ul class="list-none p-0 m-0">
+                        <li class="mb-3"><a routerLink="/installation" class="text-surface-500 dark:text-surface-400 hover:text-primary">Get started</a></li>
+                        <li><a href="https://github.com/WebArtWork/ngx-prime" target="_blank" rel="noopener noreferrer" class="text-surface-500 dark:text-surface-400 hover:text-primary">Source code</a></li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="section-divider" />
+            <div class="flex flex-wrap justify-between py-12 gap-8 items-center">
+                <span class="text-2xl font-semibold text-color">ngx-prime</span>
+                <a href="https://github.com/WebArtWork/ngx-prime" target="_blank" rel="noopener noreferrer" class="linkbox linkbox-icon" aria-label="ngx-prime on GitHub"><i class="pi pi-github"></i></a>
+            </div>
+        </div>
+    </section>
+</div>

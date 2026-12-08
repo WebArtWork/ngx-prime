@@ -1,0 +1,18 @@
+{
+    "name": "docs",
+    "version": "22.0.7",
+    "private": true,
+    "description": "Documentation site of ngx-prime (rewrite of apps/showcase)",
+    "scripts": {
+        "start": "ng serve docs",
+        "build": "ng build docs"
+    },
+    "dependencies": {
+        "@fontsource-variable/inter": "^5.3.1",
+        "@fontsource/roboto": "^5.3.1",
+        "@tailwindcss/postcss": "^4.3.5",
+        "postcss": "^8.5.34",
+        "primeicons": "^7.0.0",
+        "tailwindcss": "^4.3.5"
+    }
+}

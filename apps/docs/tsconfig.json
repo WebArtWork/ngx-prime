@@ -1,0 +1,40 @@
+{
+    "extends": "../../tsconfig.json",
+    "compilerOptions": {
+        "baseUrl": "./",
+        "outDir": "./out-tsc",
+        "types": [
+            "node"
+        ],
+        "strict": false,
+        "paths": {
+            "@wawjs/ngx-prime/types/*": [
+                "../../packages/ngx-prime/src/types/*/public_api"
+            ],
+            "@wawjs/ngx-prime/*": [
+                "../../packages/ngx-prime/src/*/public_api"
+            ],
+            "@/*": [
+                "./src/*"
+            ]
+        }
+    },
+    "include": [
+        "../../packages/ngx-prime/src/**/*.d.ts"
+    ],
+    "exclude": [
+        "node_modules",
+        "**/node_modules",
+        "**/dist",
+        "**/*.spec.ts"
+    ],
+    "files": [
+        "src/main.ts",
+        "src/main.server.ts"
+    ],
+    "angularCompilerOptions": {
+        "strictTemplates": false,
+        "strictInjectionParameters": false,
+        "strictInputAccessModifiers": false
+    }
+}

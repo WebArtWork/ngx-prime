@@ -1,0 +1,54 @@
+@let current = item();
+
+@if (root() && current.children) {
+    <button type="button" class="px-link" pStyleClass="@next" enterFromClass="hidden" enterActiveClass="animate-slidedown" leaveToClass="hidden" leaveActiveClass="animate-slideup">
+        <div class="menu-icon">
+            <i [ngClass]="current.icon"></i>
+        </div>
+        <span>{{ current.name }}</span>
+        <span class="menu-toggle">
+            @if (current.badge) {
+                <p-tag [value]="current.badge" />
+            }
+            <i class="menu-toggle-icon pi pi-angle-down"></i>
+        </span>
+    </button>
+}
+@if (current.href) {
+    <a [href]="current.href" target="_blank" rel="noopener noreferrer">
+        @if (current.icon && root()) {
+            <div class="menu-icon">
+                <i [ngClass]="current.icon"></i>
+            </div>
+        }
+        <span>{{ current.name }}</span>
+        @if (current.badge) {
+            <p-tag [value]="current.badge" />
+        }
+    </a>
+}
+@if (current.routerLink) {
+    <a [routerLink]="current.routerLink" routerLinkActive="router-link-active" [routerLinkActiveOptions]="exactMatch">
+        @if (current.icon && root()) {
+            <div class="menu-icon">
+                <i [ngClass]="current.icon"></i>
+            </div>
+        }
+        <span>{{ current.name }}</span>
+        @if (current.badge) {
+            <p-tag [value]="current.badge" />
+        }
+    </a>
+}
+@if (!root() && current.children) {
+    <span class="menu-child-category">{{ current.name }}</span>
+}
+@if (current.children) {
+    <div class="overflow-y-hidden transition-all duration-[400ms] ease-in-out" [class.hidden]="root() && isCollapsed(current)">
+        <ol>
+            @for (child of current.children; track child.name) {
+                <li appMenuItem [root]="false" [item]="child"></li>
+            }
+        </ol>
+    </div>
+}
