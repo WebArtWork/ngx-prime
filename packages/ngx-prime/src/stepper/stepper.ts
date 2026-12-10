@@ -1,3 +1,4 @@
+import { NgTemplateOutlet } from '@angular/common';
 import {
     ChangeDetectionStrategy,
     Component,
@@ -192,7 +193,7 @@ export class StepItem extends BaseComponent<StepItemPassThrough> {
 @Component({
     selector: 'p-step',
     standalone: true,
-    imports: [StepperSeparator, SharedModule, BindModule],
+    imports: [NgTemplateOutlet, StepperSeparator, SharedModule, BindModule],
     template: `
         @if (!content() && !_contentTemplate) {
             <button
@@ -318,7 +319,7 @@ export class Step extends BaseComponent<StepPassThrough> {
 @Component({
     selector: 'p-step-panel',
     standalone: true,
-    imports: [StepperSeparator, SharedModule, BindModule, MotionModule],
+    imports: [NgTemplateOutlet, StepperSeparator, SharedModule, BindModule, MotionModule],
     template: `
         <p-motion [visible]="active()" name="p-collapsible" [disabled]="!isVertical()" [options]="computedMotionOptions()">
             <div [class]="cx('contentWrapper')" [pBind]="ptm('contentWrapper')">

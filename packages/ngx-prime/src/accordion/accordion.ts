@@ -1,5 +1,24 @@
 import { NgTemplateOutlet } from '@angular/common';
-import { ChangeDetectionStrategy, Component, computed, ContentChild, effect, forwardRef, inject, InjectionToken, input, InputSignalWithTransform, model, NgModule, output, signal, TemplateRef, ViewEncapsulation } from '@angular/core';
+import {
+    booleanAttribute,
+    ChangeDetectionStrategy,
+    untracked,
+    Component,
+    computed,
+    ContentChild,
+    effect,
+    forwardRef,
+    inject,
+    InjectionToken,
+    input,
+    InputSignalWithTransform,
+    model,
+    NgModule,
+    output,
+    signal,
+    TemplateRef,
+    ViewEncapsulation
+} from '@angular/core';
 import { AccordionGroup as AriaAccordionGroup, AccordionPanel as AriaAccordionPanel, AccordionTrigger as AriaAccordionTrigger } from '@angular/aria/accordion';
 import { MotionOptions } from '@wawjs/css-prime-motion';
 import { uuid } from '@wawjs/css-prime-utils';
@@ -185,10 +204,18 @@ export class AccordionHeader extends BaseComponent<AccordionHeaderPassThrough> {
     disabled = computed(() => this.pcAccordionPanel.disabled());
 
     /** Keeps the accordion's `value` model in sync when the trigger toggles via click/keyboard. */
+    private lastExpanded: boolean | undefined;
+
     private syncExpandedEffect = effect(() => {
         const expanded = this.ariaTrigger.expanded();
+        const previous = this.lastExpanded;
 
-        if (expanded !== this.active()) {
+        this.lastExpanded = expanded;
+
+        // Only a change of the trigger (a click or a key) toggles the value. The first run sees the
+        // trigger's initial collapsed state before syncActiveEffect has copied the value onto it, and
+        // must not close a panel the value opened.
+        if (previous !== undefined && expanded !== previous && expanded !== untracked(this.active)) {
             this.changeActiveValue();
         }
     });
@@ -299,7 +326,7 @@ export class AccordionContent extends BaseComponent<AccordionContentPassThrough>
     host: {
         '[class]': "cn(cx('root'), styleClass())"
     },
-    hostDirectives: [Bind, { directive: AriaAccordionGroup, inputs: ['multiExpandable: multiple'] }],
+    hostDirectives: [Bind, AriaAccordionGroup],
     changeDetection: ChangeDetectionStrategy.OnPush,
     providers: [AccordionStyle, { provide: ACCORDION_INSTANCE, useExisting: Accordion }, { provide: PARENT_INSTANCE, useExisting: Accordion }]
 })
@@ -328,7 +355,9 @@ export class Accordion extends BaseComponent<AccordionPassThrough> implements Bl
      * @defaultValue false
      * @group Props
      */
-    multiple = this.ariaGroup.multiExpandable;
+    // Not mapped to the aria group's multiExpandable, whose default is true: each panel copies its
+    // active state onto its aria trigger, so the value model alone decides what is open.
+    multiple = input(false, { transform: booleanAttribute });
     /**
      * Class of the element.
      * @deprecated since v20.0.0, use `class` instead.

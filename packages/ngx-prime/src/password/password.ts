@@ -498,7 +498,9 @@ export class PasswordDirective extends BaseEditableHolder {
     standalone: true,
     host: {
         type: 'button',
-        class: 'p-password-toggle-mask-icon',
+        // Not the component's -icon class: the theme positions that inside p-password, and these
+        // buttons stand next to a native input.
+        class: 'p-password-toggle-mask',
         '[attr.aria-pressed]': 'password().visible()',
         '[attr.aria-label]': 'ariaLabel()',
         '[disabled]': 'password().el.nativeElement.disabled',
@@ -525,7 +527,7 @@ export class PasswordToggleMaskDirective {
     standalone: true,
     host: {
         type: 'button',
-        class: 'p-password-clear-icon',
+        class: 'p-password-clear',
         '[attr.aria-label]': 'ariaLabel()',
         '[disabled]': 'password().el.nativeElement.disabled',
         '(click)': 'clear()'

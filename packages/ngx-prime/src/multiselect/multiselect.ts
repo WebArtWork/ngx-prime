@@ -21,7 +21,8 @@ import {
     ViewEncapsulation,
     viewChild,
     contentChild,
-    contentChildren
+    contentChildren,
+    untracked
 } from '@angular/core';
 import { FormsModule, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { MotionOptions } from '@wawjs/css-prime-motion';
@@ -1365,10 +1366,12 @@ export class MultiSelect extends BaseEditableHolder<MultiSelectPassThrough> {
         });
 
         effect(() => {
-            const val = this.options();
+            const val = this.options() || [];
 
-            if (!deepEquals(this._options(), val)) {
-                this._options.set(val || []);
+            // Read the copy untracked: this effect writes it, so tracking it would run the effect again
+            // after every write and, with no options given, never stop.
+            if (!deepEquals(untracked(this._options), val)) {
+                this._options.set(val);
             }
         });
 

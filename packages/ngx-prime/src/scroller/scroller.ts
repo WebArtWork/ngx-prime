@@ -36,7 +36,7 @@ const SCROLLER_INSTANCE = new InjectionToken<Scroller>('SCROLLER_INSTANCE');
                     <ng-container *ngTemplateOutlet="contentTemplate || _contentTemplate; context: { $implicit: loadedItems, options: getContentOptions() }"></ng-container>
                 } @else {
                     <div #content [class]="cn(cx('content'), contentStyleClass)" [style]="contentStyle" [pBind]="ptm('content')">
-                        @for (item of loadedItems; track _trackBy(index, item); let index = $index) {
+                        @for (item of loadedItems; track trackItem(index, item); let index = $index) {
                             <ng-container *ngTemplateOutlet="itemTemplate() || _itemTemplate; context: { $implicit: item, options: getOptions(index) }"></ng-container>
                         }
                     </div>
@@ -290,6 +290,11 @@ export class Scroller extends BaseComponent<VirtualScrollerPassThrough> {
 
     _trackBy: any;
 
+    /** Tracks rows by the trackBy input, or by the item itself when none is given. */
+    trackItem(index: number, item: any): any {
+        return this._trackBy ? this._trackBy(index, item) : item;
+    }
+
     _options: ScrollerOptions | undefined;
 
     d_loading: boolean = false;
@@ -400,11 +405,16 @@ export class Scroller extends BaseComponent<VirtualScrollerPassThrough> {
     get loadedItems() {
         if (this._items && !this.d_loading) {
             if (this.both) {
-                return this._items.slice(this._appendOnly ? 0 : this.first.rows, this.last.rows).map((item) => {
+                // Until the first measure (and always on the server) first and last can still be plain
+                // numbers; a missing bound must mean "nothing yet", or slice() would return every item.
+                const first = { rows: this.first?.rows ?? 0, cols: this.first?.cols ?? 0 };
+                const last = { rows: this.last?.rows ?? 0, cols: this.last?.cols ?? 0 };
+
+                return this._items.slice(this._appendOnly ? 0 : first.rows, last.rows).map((item) => {
                     if (this._columns) {
                         return item;
                     } else if (Array.isArray(item)) {
-                        return item.slice(this._appendOnly ? 0 : this.first.cols, this.last.cols);
+                        return item.slice(this._appendOnly ? 0 : first.cols, last.cols);
                     } else {
                         return item;
                     }
