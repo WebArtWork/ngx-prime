@@ -2,17 +2,37 @@
     "name": "docs",
     "version": "22.0.7",
     "private": true,
-    "description": "Documentation site of ngx-prime (rewrite of apps/showcase)",
+    "description": "Documentation site of ngx-prime",
     "scripts": {
         "start": "ng serve docs",
-        "build": "ng build docs"
+        "build": "ng build docs",
+        "build:apidoc": "node scripts/build-apidoc.mjs",
+        "build:democode": "node scripts/build-demo-code.mjs",
+        "build:llm-docs": "node scripts/build-llm-docs.mjs",
+        "build:images": "node scripts/build-demo-images.mjs",
+        "build:flags": "node scripts/build-stackblitz-flags.mjs",
+        "build:data": "npm run build:apidoc && npm run build:democode && npm run build:llm-docs"
     },
     "dependencies": {
+        "@angular/aria": "22.3.2",
+        "@angular/cdk": "22.3.2",
+        "@angular/ssr": "22.3.0",
         "@fontsource-variable/inter": "^5.3.1",
         "@fontsource/roboto": "^5.3.1",
+        "@stackblitz/sdk": "1.11.1",
         "@tailwindcss/postcss": "^4.3.5",
+        "@wawjs/css-prime-styled": "^1.1.0",
+        "@wawjs/css-prime-tailwind": "^1.1.1",
+        "@wawjs/css-prime-themes": "^1.1.0",
+        "@wawjs/css-prime-utils": "^1.1.0",
+        "chart.js": "4.6.2",
         "postcss": "^8.5.34",
         "primeicons": "^7.0.0",
+        "prismjs": "^1.29.0",
+        "quill": "2.0.3",
         "tailwindcss": "^4.3.5"
+    },
+    "devDependencies": {
+        "typedoc": "0.28.20"
     }
 }

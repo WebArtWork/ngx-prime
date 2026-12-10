@@ -1,6 +1,7 @@
 # Roadmap
 
-Planned follow-up work for bringing `packages/ngx-prime` and `apps/showcase` up to
+Planned follow-up work for bringing `packages/ngx-prime` and the documentation site (`apps/showcase`, replaced by `apps/docs` on
+2026-12-11) up to
 current Angular best practices. This is not urgent cleanup â€” everything here was
 deliberately deferred out of the lint-fixing pass so it could be scoped and
 sequenced properly instead of rushed.

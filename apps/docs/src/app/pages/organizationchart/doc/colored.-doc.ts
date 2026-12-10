@@ -1,0 +1,86 @@
+import { Component } from '@angular/core';
+import { TreeNode } from '@wawjs/ngx-prime/api';
+import { OrganizationChartModule } from '@wawjs/ngx-prime/organizationchart';
+import { AppCode } from '@/app/shared/doc/app.code';
+import { AppDocSectionText } from '@/app/shared/doc/app.docsectiontext';
+
+@Component({
+    selector: 'app-colored.-doc',
+    standalone: true,
+    imports: [OrganizationChartModule, AppCode, AppDocSectionText],
+    template: `
+        <app-docsectiontext>
+            <p>Styling a specific node is configured with <i>class</i> and <i>style</i> options of a TreeNode.</p></app-docsectiontext
+        >
+        <div class="card overflow-x-auto">
+            <p-organization-chart [value]="data" [collapsible]="true">
+                <ng-template let-node pTemplate="person">
+                    <div class="flex flex-col">
+                        <div class="flex flex-col items-center">
+                            <img [src]="node.data.image" class="mb-4 w-12 h-12" />
+                            <span class="font-bold mb-2">{{ node.data.name }}</span>
+                            <span>{{ node.data.title }}</span>
+                        </div>
+                    </div>
+                </ng-template>
+            </p-organization-chart>
+        </div>
+        <app-code></app-code>
+    `
+})
+export class ColoredDoc {
+    data: TreeNode[] = [
+        {
+            expanded: true,
+            type: 'person',
+            styleClass: '!bg-indigo-100 !text-indigo-900 rounded-xl',
+            data: {
+                image: '/images/demo/avatar/amyelsner.svg',
+                name: 'Amy Elsner',
+                title: 'CEO'
+            },
+            children: [
+                {
+                    expanded: true,
+                    type: 'person',
+                    styleClass: '!bg-purple-100 !text-purple-900 rounded-xl',
+                    data: {
+                        image: '/images/demo/avatar/annafali.svg',
+                        name: 'Anna Fali',
+                        title: 'CMO'
+                    },
+                    children: [
+                        {
+                            label: 'Sales',
+                            styleClass: '!bg-purple-100 !text-purple-900 rounded-xl'
+                        },
+                        {
+                            label: 'Marketing',
+                            styleClass: '!bg-purple-100 !text-purple-900 rounded-xl'
+                        }
+                    ]
+                },
+                {
+                    expanded: true,
+                    type: 'person',
+                    styleClass: '!bg-teal-100 !text-teal-900 rounded-xl',
+                    data: {
+                        image: '/images/demo/avatar/stephenshaw.svg',
+                        name: 'Stephen Shaw',
+                        title: 'CTO'
+                    },
+                    children: [
+                        {
+                            label: 'Development',
+                            styleClass: '!bg-teal-100 !text-teal-900 rounded-xl'
+                        },
+                        {
+                            label: 'UI/UX Design',
+                            styleClass: '!bg-teal-100 !text-teal-900 rounded-xl'
+                        }
+                    ]
+                }
+            ]
+        }
+    ];
+}

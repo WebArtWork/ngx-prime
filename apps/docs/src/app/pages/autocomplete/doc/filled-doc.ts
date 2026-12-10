@@ -1,0 +1,34 @@
+import { Component } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { AutoCompleteModule } from '@wawjs/ngx-prime/autocomplete';
+import { AppDocSectionText } from '@/app/shared/doc/app.docsectiontext';
+import { AppCode } from '@/app/shared/doc/app.code';
+
+interface AutoCompleteCompleteEvent {
+    originalEvent: Event;
+    query: string;
+}
+
+@Component({
+    selector: 'app-filled-doc',
+    standalone: true,
+    imports: [FormsModule, AutoCompleteModule, AppDocSectionText, AppCode],
+    template: ` <app-docsectiontext>
+            <p>Specify the <i>variant</i> property as <i>filled</i> to display the component with a higher visual emphasis than the default <i>outlined</i> style.</p>
+        </app-docsectiontext>
+        <div class="card flex justify-center">
+            <p-autocomplete [(ngModel)]="selectedItem" [suggestions]="suggestions" (completeMethod)="search($event)" variant="filled" />
+        </div>
+        <app-code></app-code>`
+})
+export class FilledDoc {
+    items: any[] | undefined;
+
+    selectedItem: any;
+
+    suggestions: any[] | undefined;
+
+    search(event: AutoCompleteCompleteEvent) {
+        this.suggestions = [...Array(10).keys()].map((item) => event.query + '-' + item);
+    }
+}

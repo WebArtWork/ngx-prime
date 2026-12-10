@@ -1,23 +1,21 @@
 import { ConfigService } from '@/app/feature/config/config.service';
 import { CommonModule } from '@angular/common';
-import { Component, computed, inject, PLATFORM_ID } from '@angular/core';
+import { Component, computed, inject, PLATFORM_ID, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { $t, updatePreset, updateSurfacePalette } from '@wawjs/css-prime-themes';
 import Aura from '@wawjs/css-prime-themes/aura';
-import Lara from '@wawjs/css-prime-themes/lara';
-import Material from '@wawjs/css-prime-themes/material';
-import Nora from '@wawjs/css-prime-themes/nora';
 import { ButtonModule } from '@wawjs/ngx-prime/button';
 import { NgxPrime } from '@wawjs/ngx-prime/config';
 import { RadioButtonModule } from '@wawjs/ngx-prime/radiobutton';
 import { SelectButton } from '@wawjs/ngx-prime/selectbutton';
 import { ToggleSwitchModule } from '@wawjs/ngx-prime/toggleswitch';
 
-const presets = {
-    Aura,
-    Material,
-    Lara,
-    Nora
+// Aura is the starting preset and is bundled; the others load when a visitor picks them.
+const presets: Record<string, () => Promise<any>> = {
+    Aura: async () => Aura,
+    Material: () => import('@wawjs/css-prime-themes/material').then((m) => m.default),
+    Lara: () => import('@wawjs/css-prime-themes/lara').then((m) => m.default),
+    Nora: () => import('@wawjs/css-prime-themes/nora').then((m) => m.default)
 };
 
 @Component({
@@ -272,8 +270,10 @@ export class ConfiguratorComponent {
 
     selectedPreset = computed(() => this.configService.appState().preset);
 
+    private presetPalette = signal<any>(Aura.primitive);
+
     primaryColors = computed(() => {
-        const presetPalette = presets[this.configService.appState().preset].primitive;
+        const presetPalette = this.presetPalette();
         const colors = ['emerald', 'green', 'lime', 'orange', 'amber', 'yellow', 'teal', 'cyan', 'sky', 'blue', 'indigo', 'violet', 'purple', 'fuchsia', 'pink', 'rose'];
         const palettes = [{ name: 'noir', palette: {} }];
 
@@ -470,9 +470,11 @@ export class ConfiguratorComponent {
         }
     }
 
-    onPresetChange(event: any) {
+    async onPresetChange(event: any) {
+        const preset = await presets[event]();
+
+        this.presetPalette.set(preset.primitive);
         this.configService.appState.update((state) => ({ ...state, preset: event }));
-        const preset = presets[event];
         const surfacePalette = this.surfaces.find((s) => s.name === this.selectedSurfaceColor())?.palette;
 
         if (this.configService.appState().preset === 'Material') {

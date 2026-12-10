@@ -1,0 +1,23 @@
+import { Component } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { RatingModule } from '@wawjs/ngx-prime/rating';
+import { AppCode } from '@/app/shared/doc/app.code';
+import { AppDocSectionText } from '@/app/shared/doc/app.docsectiontext';
+
+@Component({
+    selector: 'app-basic-doc',
+    standalone: true,
+    imports: [FormsModule, RatingModule, AppCode, AppDocSectionText],
+    template: `
+        <app-docsectiontext>
+            <p>Two-way value binding is defined using <i>ngModel</i>.</p>
+        </app-docsectiontext>
+        <div class="card flex justify-center">
+            <p-rating [(ngModel)]="value" />
+        </div>
+        <app-code></app-code>
+    `
+})
+export class BasicDoc {
+    value!: number;
+}

@@ -1,0 +1,27 @@
+import { AppCodeModule } from '@/app/shared/doc/app.code';
+import { AppDocSectionText } from '@/app/shared/doc/app.docsectiontext';
+import { Component } from '@angular/core';
+import { AvatarModule } from '@wawjs/ngx-prime/avatar';
+import { MessageModule } from '@wawjs/ngx-prime/message';
+
+@Component({
+    selector: 'app-icon-doc',
+    standalone: true,
+    imports: [MessageModule, AvatarModule, AppCodeModule, AppDocSectionText],
+    template: `
+        <app-docsectiontext>
+            <p>The icon of a message is specified with the <i>icon</i> property.</p>
+        </app-docsectiontext>
+        <div class="card flex justify-center items-center gap-4">
+            <p-message severity="info" icon="pi pi-send" text="Info Message" styleClass="h-full" />
+            <p-message severity="success">
+                <ng-template #icon>
+                    <p-avatar image="/images/demo/avatar/amyelsner.svg" shape="circle" />
+                </ng-template>
+                <span class="ms-2">How may I help you?</span>
+            </p-message>
+        </div>
+        <app-code></app-code>
+    `
+})
+export class IconDoc {}

@@ -1,0 +1,87 @@
+import { AppDoc } from '@/app/shared/doc/app.doc';
+import { BasicDoc } from '@/app/pages/message/doc/basic-doc';
+import { FormDoc } from '@/app/pages/message/doc/form-doc';
+import { IconDoc } from '@/app/pages/message/doc/icon-doc';
+import { ImportDoc } from '@/app/pages/message/doc/import-doc';
+import { OutlinedDoc } from '@/app/pages/message/doc/outlined-doc';
+import { PTComponent } from '@/app/pages/message/doc/pt/PTComponent';
+import { SeverityDoc } from '@/app/pages/message/doc/severity-doc';
+import { SimpleDoc } from '@/app/pages/message/doc/simple-doc';
+import { SizesDoc } from '@/app/pages/message/doc/sizes-doc';
+import { DynamicDoc } from '@/app/pages/message/doc/dynamic-doc';
+import { ClosableDoc } from '@/app/pages/message/doc/closable-doc';
+import { LifeDoc } from '@/app/pages/message/doc/life-doc';
+import { AccessibilityDoc } from '@/app/pages/message/doc/accessibility-doc';
+import { Component } from '@angular/core';
+
+@Component({
+    template: `<app-doc docTitle="Angular Message Component" header="Message" description="Message component is used to display inline messages." [docs]="docs" [apiDocs]="['Message']" [ptDocs]="ptComponent" themeDocs="message"></app-doc>`,
+    imports: [AppDoc],
+    standalone: true
+})
+export class MessageDemo {
+    ptComponent = PTComponent;
+
+    docs = [
+        {
+            id: 'import',
+            label: 'Import',
+            component: ImportDoc
+        },
+        {
+            id: 'basic',
+            label: 'Basic',
+            component: BasicDoc
+        },
+        {
+            id: 'severity',
+            label: 'Severity',
+            component: SeverityDoc
+        },
+        {
+            id: 'icon',
+            label: 'Icon',
+            component: IconDoc
+        },
+        {
+            id: 'outlined',
+            label: 'Outlined',
+            component: OutlinedDoc
+        },
+        {
+            id: 'simple',
+            label: 'Simple',
+            component: SimpleDoc
+        },
+        {
+            id: 'sizes',
+            label: 'Sizes',
+            component: SizesDoc
+        },
+        {
+            id: 'forms',
+            label: 'Forms',
+            component: FormDoc
+        },
+        {
+            id: 'dynamic',
+            label: 'Dynamic',
+            component: DynamicDoc
+        },
+        {
+            id: 'closable',
+            label: 'Closable',
+            component: ClosableDoc
+        },
+        {
+            id: 'life',
+            label: 'Life',
+            component: LifeDoc
+        },
+        {
+            id: 'accessibility',
+            label: 'Accessibility',
+            component: AccessibilityDoc
+        }
+    ];
+}

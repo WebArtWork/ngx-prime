@@ -42,35 +42,33 @@ MIT-licensed ngx-prime v21 codebase.
 
 ### Installation
 
-The intended npm package is:
-
-`ngx-prime`
-
 ```bash
-npm install ngx-prime
+npm install @wawjs/ngx-prime @wawjs/css-prime-themes
 ```
-
-The package name and `ngx-prime/*` import specifiers are intentionally retained
-for source compatibility with existing applications:
 
 ```ts
-import { Button } from 'ngx-prime/button';
+import { Button } from '@wawjs/ngx-prime/button';
 ```
+
+Documentation: https://ngx-prime.webart.work
 
 ### Development
 
-This repository uses pnpm workspaces. With a supported Node.js version installed:
+This repository uses npm workspaces and Node.js 24:
 
 ```bash
-pnpm install
-pnpm dev
+npm install
+npm run dev            # documentation site (apps/docs) on http://localhost:4210
 ```
 
-Useful commands include:
+Useful commands:
 
-* `pnpm build`
-* `pnpm format:check`
-* `pnpm test:unit`
+* `npm run build:lib`: build the library
+* `npm run build:docs`: build and prerender the documentation site
+* `npm run build:docs:data`: regenerate the API docs, demo code and LLM docs the site loads
+* `npm run format:check`
+
+The documentation site deploys to GitHub Pages from `master`.
 
 ### Origin & attribution
 

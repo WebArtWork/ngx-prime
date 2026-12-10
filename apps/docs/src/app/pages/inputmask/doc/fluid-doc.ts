@@ -1,0 +1,24 @@
+import { Component } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { InputMaskModule } from '@wawjs/ngx-prime/inputmask';
+import { InputText } from '@wawjs/ngx-prime/inputtext';
+import { AppCodeModule } from '@/app/shared/doc/app.code';
+import { AppDocSectionText } from '@/app/shared/doc/app.docsectiontext';
+
+@Component({
+    selector: 'app-fluid-doc',
+    standalone: true,
+    imports: [FormsModule, InputMaskModule, InputText, AppCodeModule, AppDocSectionText],
+    template: `
+        <app-docsectiontext>
+            <p>The fluid prop makes the component take up the full width of its container when set to true.</p>
+        </app-docsectiontext>
+        <div class="card">
+            <input pInputText pInputMask="99-999999" [(ngModel)]="value" placeholder="99-999999" fluid />
+        </div>
+        <app-code></app-code>
+    `
+})
+export class FluidDoc {
+    value: string | undefined;
+}

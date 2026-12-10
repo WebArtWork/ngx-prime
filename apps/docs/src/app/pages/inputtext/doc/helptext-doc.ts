@@ -1,0 +1,27 @@
+import { Component } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { InputTextModule } from '@wawjs/ngx-prime/inputtext';
+import { AppCodeModule } from '@/app/shared/doc/app.code';
+import { AppDocSectionText } from '@/app/shared/doc/app.docsectiontext';
+
+@Component({
+    selector: 'app-helptext-doc',
+    standalone: true,
+    imports: [FormsModule, InputTextModule, AppCodeModule, AppDocSectionText],
+    template: `
+        <app-docsectiontext>
+            <p>An advisory text can be defined with the semantic <i>small</i> tag.</p>
+        </app-docsectiontext>
+        <div class="card flex justify-center">
+            <div class="flex flex-col gap-2">
+                <label for="username">Username</label>
+                <input pInputText id="username" aria-describedby="username-help" [(ngModel)]="value" />
+                <small id="username-help">Enter your username to reset your password.</small>
+            </div>
+        </div>
+        <app-code></app-code>
+    `
+})
+export class HelpTextDoc {
+    value: string | undefined;
+}

@@ -1,0 +1,33 @@
+import { AppDocPtViewer } from '@/app/shared/doc/app.docptviewer';
+
+import { Component } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { AutoCompleteModule } from '@wawjs/ngx-prime/autocomplete';
+
+@Component({
+    selector: 'app-autocomplete-pt-viewer',
+    standalone: true,
+    imports: [AppDocPtViewer, AutoCompleteModule, FormsModule],
+    template: `
+        <app-docptviewer [docs]="docs">
+            <p-autocomplete [(ngModel)]="value" [dropdown]="true" [suggestions]="items" (completeMethod)="search($event)" appendTo="self" />
+        </app-docptviewer>
+    `
+})
+export class PTViewer {
+    value: string = '';
+    items: string[] = [];
+
+    docs = [
+        {
+            data: 'AutoComplete',
+            key: 'AutoComplete'
+        }
+    ];
+
+    search(event: any) {
+        const query = event.query;
+
+        this.items = query ? Array.from({ length: 10 }, (_, i) => `${query}-${i}`) : Array.from({ length: 10 }, (_, i) => String(i));
+    }
+}

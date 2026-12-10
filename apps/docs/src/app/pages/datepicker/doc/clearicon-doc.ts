@@ -1,0 +1,23 @@
+import { AppCode } from '@/app/shared/doc/app.code';
+import { AppDocSectionText } from '@/app/shared/doc/app.docsectiontext';
+import { Component } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { DatePickerModule } from '@wawjs/ngx-prime/datepicker';
+
+@Component({
+    selector: 'app-clearicon-doc',
+    standalone: true,
+    imports: [FormsModule, DatePickerModule, AppCode, AppDocSectionText],
+    template: `
+        <app-docsectiontext>
+            <p>When <i>showClear</i> is enabled, a clear icon is displayed to clear the value.</p>
+        </app-docsectiontext>
+        <div class="card flex justify-center">
+            <p-datepicker [(ngModel)]="date" [showClear]="true" inputStyleClass="w-56" />
+        </div>
+        <app-code></app-code>
+    `
+})
+export class ClearIconDoc {
+    date: Date | undefined;
+}

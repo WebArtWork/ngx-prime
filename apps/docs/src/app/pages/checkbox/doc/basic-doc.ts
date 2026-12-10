@@ -1,0 +1,23 @@
+import { Component } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { CheckboxModule } from '@wawjs/ngx-prime/checkbox';
+import { AppCode } from '@/app/shared/doc/app.code';
+import { AppDocSectionText } from '@/app/shared/doc/app.docsectiontext';
+
+@Component({
+    selector: 'app-basic-doc',
+    standalone: true,
+    imports: [FormsModule, CheckboxModule, AppCode, AppDocSectionText],
+    template: `
+        <app-docsectiontext>
+            <p>Binary checkbox is used as a controlled input with <i>ngModel</i> and <i>binary</i> properties.</p>
+        </app-docsectiontext>
+        <div class="card flex justify-center gap-4">
+            <p-checkbox [(ngModel)]="checked" [binary]="true" />
+        </div>
+        <app-code></app-code>
+    `
+})
+export class BasicDoc {
+    checked: any = null;
+}

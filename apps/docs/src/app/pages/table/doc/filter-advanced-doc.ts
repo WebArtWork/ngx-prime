@@ -1,0 +1,242 @@
+import { DeferredDemo } from '@/app/shared/demo/deferreddemo';
+import { AppCode } from '@/app/shared/doc/app.code';
+import { AppDocSectionText } from '@/app/shared/doc/app.docsectiontext';
+import { Customer, Representative } from '@/app/feature/demo-data/customer';
+import { CustomerService } from '@/app/feature/demo-data/customerservice';
+import { CommonModule } from '@angular/common';
+import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { ButtonModule } from '@wawjs/ngx-prime/button';
+import { IconFieldModule } from '@wawjs/ngx-prime/iconfield';
+import { InputIconModule } from '@wawjs/ngx-prime/inputicon';
+import { InputTextModule } from '@wawjs/ngx-prime/inputtext';
+import { MultiSelectModule } from '@wawjs/ngx-prime/multiselect';
+import { ProgressBarModule } from '@wawjs/ngx-prime/progressbar';
+import { SelectModule } from '@wawjs/ngx-prime/select';
+import { SliderModule } from '@wawjs/ngx-prime/slider';
+import { Table, TableModule } from '@wawjs/ngx-prime/table';
+import { TagModule } from '@wawjs/ngx-prime/tag';
+
+@Component({
+    selector: 'app-filter-advanced-doc',
+    standalone: true,
+    imports: [CommonModule, FormsModule, TableModule, ButtonModule, TagModule, IconFieldModule, InputIconModule, InputTextModule, MultiSelectModule, SelectModule, SliderModule, ProgressBarModule, AppDocSectionText, AppCode, DeferredDemo],
+    template: ` <app-docsectiontext>
+            <p>Filters are displayed in an overlay.</p>
+        </app-docsectiontext>
+        <app-p-deferred-demo (demoLoad)="loadDemoData()">
+            <div class="card">
+                <p-table #dt1 [value]="customers()" dataKey="id" [rows]="10" [rowsPerPageOptions]="[10, 25, 50]" [loading]="loading()" [paginator]="true" [globalFilterFields]="['name', 'country.name', 'representative.name', 'status']" showGridlines>
+                    <ng-template #caption>
+                        <div class="flex">
+                            <p-button label="Clear" [outlined]="true" icon="pi pi-filter-slash" (click)="clear(dt1)" />
+                            <p-iconfield iconPosition="left" class="ml-auto">
+                                <p-inputicon>
+                                    <i class="pi pi-search"></i>
+                                </p-inputicon>
+                                <input pInputText type="text" (input)="dt1.filterGlobal($event.target.value, 'contains')" placeholder="Search keyword" />
+                            </p-iconfield>
+                        </div>
+                    </ng-template>
+                    <ng-template #header>
+                        <tr>
+                            <th style="min-width:15rem">
+                                <div class="flex items-center justify-between">
+                                    Name
+                                    <p-columnFilter type="text" field="name" display="menu" />
+                                </div>
+                            </th>
+                            <th style="min-width:15rem">
+                                <div class="flex items-center justify-between">
+                                    Country
+                                    <p-columnFilter type="text" field="country.name" display="menu" />
+                                </div>
+                            </th>
+                            <th style="min-width:15rem">
+                                <div class="flex items-center justify-between">
+                                    Agent
+                                    <p-columnFilter field="representative" matchMode="in" display="menu" [showMatchModes]="false" [showOperator]="false" [showAddButton]="false">
+                                        <ng-template #filter let-value let-filter="filterCallback">
+                                            <p-multiselect [(ngModel)]="value" [options]="representatives()" placeholder="Any" (onChange)="filter($event.value)" optionLabel="name" style="min-width: 14rem" [panelStyle]="{ minWidth: '16rem' }">
+                                                <ng-template let-option #item>
+                                                    <div class="flex items-center gap-2">
+                                                        <img [alt]="option.label" src="/images/demo/avatar/{{ option.image }}" style="width: 32px" />
+                                                        <span>{{ option.name }}</span>
+                                                    </div>
+                                                </ng-template>
+                                            </p-multiselect>
+                                        </ng-template>
+                                    </p-columnFilter>
+                                </div>
+                            </th>
+                            <th style="min-width:10rem">
+                                <div class="flex items-center justify-between">
+                                    Date
+                                    <p-columnFilter type="date" field="date" display="menu"></p-columnFilter>
+                                </div>
+                            </th>
+                            <th style="min-width:10rem">
+                                <div class="flex items-center justify-between">
+                                    Balance
+                                    <p-columnFilter type="numeric" field="balance" display="menu" currency="USD" />
+                                </div>
+                            </th>
+                            <th style="min-width:10rem">
+                                <div class="flex items-center justify-between">
+                                    Status
+                                    <p-columnFilter field="status" matchMode="equals" display="menu">
+                                        <ng-template #filter let-value let-filter="filterCallback">
+                                            <p-select [(ngModel)]="value" [options]="statuses()" (onChange)="filter($event.value)" placeholder="Select One" class="w-full">
+                                                <ng-template let-option #item>
+                                                    <p-tag [value]="option.value" [severity]="getSeverity(option.value)"></p-tag>
+                                                </ng-template>
+                                            </p-select>
+                                        </ng-template>
+                                    </p-columnFilter>
+                                </div>
+                            </th>
+                            <th style="min-width:10rem">
+                                <div class="flex items-center justify-between">
+                                    Activity
+                                    <p-columnFilter field="activity" matchMode="between" display="menu" [showMatchModes]="false" [showOperator]="false" [showAddButton]="false">
+                                        <ng-template #filter let-value let-filter="filterCallback">
+                                            <p-slider [(ngModel)]="value" [range]="true" class="m-4" (onSlideEnd)="filter($event.values)" />
+                                            <div class="flex items-center px-2">
+                                                @if (!value) {
+                                                    <span>0</span>
+                                                } @else {
+                                                    <span>{{ value[0] }} - {{ value[1] }}</span>
+                                                }
+                                            </div>
+                                        </ng-template>
+                                    </p-columnFilter>
+                                </div>
+                            </th>
+                            <th style="width: 3rem">
+                                <div class="flex items-center justify-between">
+                                    Verified
+                                    <p-columnFilter type="boolean" field="verified" display="menu" />
+                                </div>
+                            </th>
+                        </tr>
+                    </ng-template>
+                    <ng-template #body let-customer>
+                        <tr>
+                            <td>
+                                {{ customer.name }}
+                            </td>
+                            <td>
+                                <div class="flex items-center gap-2">
+                                    <img src="/images/flag/placeholder.svg" [class]="'flag flag-' + customer.country.code" style="width: 20px" />
+                                    <span>{{ customer.country.name }}</span>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="flex items-center gap-2">
+                                    <img [alt]="customer.representative.name" src="/images/demo/avatar/{{ customer.representative.image }}" width="32" />
+                                    <span>{{ customer.representative.name }}</span>
+                                </div>
+                            </td>
+                            <td>
+                                {{ customer.date | date: 'MM/dd/yyyy' }}
+                            </td>
+                            <td>
+                                {{ customer.balance | currency: 'USD' : 'symbol' }}
+                            </td>
+                            <td>
+                                <p-tag [value]="customer.status" [severity]="getSeverity(customer.status)" />
+                            </td>
+                            <td>
+                                <p-progressbar [value]="customer.activity" [showValue]="false" />
+                            </td>
+                            <td class="text-center">
+                                <i
+                                    class="pi"
+                                    [ngClass]="{
+                                        'text-green-500 pi-check-circle': customer.verified,
+                                        'text-red-500 pi-times-circle': !customer.verified
+                                    }"
+                                ></i>
+                            </td>
+                        </tr>
+                    </ng-template>
+                    <ng-template #emptymessage>
+                        <tr>
+                            <td colspan="7">No customers found.</td>
+                        </tr>
+                    </ng-template>
+                </p-table>
+            </div>
+        </app-p-deferred-demo>
+        <app-code></app-code>`,
+    changeDetection: ChangeDetectionStrategy.OnPush
+})
+export class FilterAdvancedDoc {
+    customerService = inject(CustomerService);
+
+    customers = signal<Customer[]>([]);
+
+    representatives = signal<Representative[]>([]);
+
+    statuses = signal<any[]>([]);
+
+    loading = signal(true);
+
+    searchValue = signal('');
+
+    activityValues = signal<number[]>([0, 100]);
+
+    loadDemoData() {
+        this.customerService.getCustomersLarge().then((customers) => {
+            customers.forEach((customer: Customer) => (customer.date = new Date(customer.date as string)));
+            this.customers.set(customers);
+            this.loading.set(false);
+        });
+
+        this.representatives.set([
+            { name: 'Amy Elsner', image: 'amyelsner.svg' },
+            { name: 'Anna Fali', image: 'annafali.svg' },
+            { name: 'Asiya Javayant', image: 'asiyajavayant.svg' },
+            { name: 'Bernardo Dominic', image: 'bernardodominic.svg' },
+            { name: 'Elwin Sharvill', image: 'elwinsharvill.svg' },
+            { name: 'Ioni Bowcher', image: 'ionibowcher.svg' },
+            { name: 'Ivan Magalhaes', image: 'ivanmagalhaes.svg' },
+            { name: 'Onyama Limba', image: 'onyamalimba.svg' },
+            { name: 'Stephen Shaw', image: 'stephenshaw.svg' },
+            { name: 'Xuxue Feng', image: 'xuxuefeng.svg' }
+        ]);
+
+        this.statuses.set([
+            { label: 'Unqualified', value: 'unqualified' },
+            { label: 'Qualified', value: 'qualified' },
+            { label: 'New', value: 'new' },
+            { label: 'Negotiation', value: 'negotiation' },
+            { label: 'Renewal', value: 'renewal' },
+            { label: 'Proposal', value: 'proposal' }
+        ]);
+    }
+
+    clear(table: Table) {
+        table.clear();
+        this.searchValue.set('');
+    }
+
+    getSeverity(status: string) {
+        switch (status) {
+            case 'unqualified':
+                return 'danger';
+
+            case 'qualified':
+                return 'success';
+
+            case 'new':
+                return 'info';
+
+            case 'negotiation':
+                return 'warn';
+
+            case 'renewal':
+                return null;
+        }
+    }
+}

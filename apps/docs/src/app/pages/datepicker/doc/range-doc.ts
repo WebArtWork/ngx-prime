@@ -1,0 +1,23 @@
+import { AppCode } from '@/app/shared/doc/app.code';
+import { AppDocSectionText } from '@/app/shared/doc/app.docsectiontext';
+import { Component } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { DatePickerModule } from '@wawjs/ngx-prime/datepicker';
+
+@Component({
+    selector: 'app-range-doc',
+    standalone: true,
+    imports: [FormsModule, DatePickerModule, AppCode, AppDocSectionText],
+    template: `
+        <app-docsectiontext>
+            <p>A range of dates can be selected by defining <i>selectionMode</i> as <i>range</i>, in this case the bound value would be an array with two values where first date is the start of the range and second date is the end.</p>
+        </app-docsectiontext>
+        <div class="card flex justify-center">
+            <p-datepicker [(ngModel)]="rangeDates" selectionMode="range" [readonlyInput]="true" />
+        </div>
+        <app-code></app-code>
+    `
+})
+export class RangeDoc {
+    rangeDates: Date[] | undefined;
+}

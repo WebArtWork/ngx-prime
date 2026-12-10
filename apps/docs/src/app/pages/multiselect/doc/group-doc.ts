@@ -1,0 +1,73 @@
+import { Component } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { SelectItemGroup } from '@wawjs/ngx-prime/api';
+import { MultiSelectModule } from '@wawjs/ngx-prime/multiselect';
+import { AppCodeModule } from '@/app/shared/doc/app.code';
+import { AppDocSectionText } from '@/app/shared/doc/app.docsectiontext';
+
+interface City {
+    name: string;
+    code: string;
+}
+
+@Component({
+    selector: 'app-group-doc',
+    standalone: true,
+    imports: [FormsModule, MultiSelectModule, AppCodeModule, AppDocSectionText],
+    template: `
+        <app-docsectiontext>
+            <p>Options can be grouped when a nested data structures is provided.</p>
+        </app-docsectiontext>
+        <div class="card flex justify-center">
+            <p-multiselect [options]="groupedCities" [group]="true" [(ngModel)]="selectedCities" placeholder="Select Cities" scrollHeight="250px" display="chip" class="w-full md:w-80">
+                <ng-template let-group #group>
+                    <div class="flex items-center">
+                        <img src="/images/flag/placeholder.svg" [class]="'mr-2 flag flag-' + group.value" style="width: 20px" />
+                        <span>{{ group.label }}</span>
+                    </div>
+                </ng-template>
+            </p-multiselect>
+        </div>
+        <app-code></app-code>
+    `
+})
+export class GroupDoc {
+    groupedCities!: SelectItemGroup[];
+
+    selectedCities!: City[];
+
+    constructor() {
+        this.groupedCities = [
+            {
+                label: 'Germany',
+                value: 'de',
+                items: [
+                    { label: 'Berlin', value: 'Berlin' },
+                    { label: 'Frankfurt', value: 'Frankfurt' },
+                    { label: 'Hamburg', value: 'Hamburg' },
+                    { label: 'Munich', value: 'Munich' }
+                ]
+            },
+            {
+                label: 'USA',
+                value: 'us',
+                items: [
+                    { label: 'Chicago', value: 'Chicago' },
+                    { label: 'Los Angeles', value: 'Los Angeles' },
+                    { label: 'New York', value: 'New York' },
+                    { label: 'San Francisco', value: 'San Francisco' }
+                ]
+            },
+            {
+                label: 'Japan',
+                value: 'jp',
+                items: [
+                    { label: 'Kyoto', value: 'Kyoto' },
+                    { label: 'Osaka', value: 'Osaka' },
+                    { label: 'Tokyo', value: 'Tokyo' },
+                    { label: 'Yokohama', value: 'Yokohama' }
+                ]
+            }
+        ];
+    }
+}

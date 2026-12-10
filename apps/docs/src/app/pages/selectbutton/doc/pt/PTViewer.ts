@@ -1,0 +1,28 @@
+import { AppDocPtViewer } from '@/app/shared/doc/app.docptviewer';
+
+import { Component } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { SelectButtonModule } from '@wawjs/ngx-prime/selectbutton';
+
+@Component({
+    selector: 'app-selectbutton-pt-viewer',
+    standalone: true,
+    imports: [FormsModule, AppDocPtViewer, SelectButtonModule],
+    template: `
+        <app-docptviewer [docs]="docs">
+            <p-selectbutton [(ngModel)]="value" [options]="options" />
+        </app-docptviewer>
+    `
+})
+export class PTViewer {
+    value: string = 'One-Way';
+
+    options: string[] = ['One-Way', 'Return'];
+
+    docs = [
+        {
+            data: 'SelectButton',
+            key: 'SelectButton'
+        }
+    ];
+}

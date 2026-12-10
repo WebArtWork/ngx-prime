@@ -1,0 +1,16 @@
+import { Component } from '@angular/core';
+import { AppCodeModule } from '@/app/shared/doc/app.code';
+import { AppDocSectionText } from '@/app/shared/doc/app.docsectiontext';
+
+@Component({
+    selector: 'app-bootstrap-doc',
+    standalone: true,
+    imports: [AppDocSectionText, AppCodeModule],
+    template: `
+        <app-docsectiontext>
+            <p>Bootstrap has a <i>reboot</i> utility to reset the CSS of the standard elements. If you are including this utility, you may give it a layer while importing it.</p>
+            <app-code [hideToggleCode]="true" [hideCodeSandbox]="true" [hideStackBlitz]="true"></app-code>
+        </app-docsectiontext>
+    `
+})
+export class BootstrapDoc {}

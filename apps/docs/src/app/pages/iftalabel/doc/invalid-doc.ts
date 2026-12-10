@@ -1,0 +1,27 @@
+import { Component } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { IftaLabelModule } from '@wawjs/ngx-prime/iftalabel';
+import { InputTextModule } from '@wawjs/ngx-prime/inputtext';
+import { AppCodeModule } from '@/app/shared/doc/app.code';
+import { AppDocSectionText } from '@/app/shared/doc/app.docsectiontext';
+
+@Component({
+    selector: 'app-invalid-doc',
+    standalone: true,
+    imports: [AppDocSectionText, AppCodeModule, FormsModule, IftaLabelModule, InputTextModule],
+    template: `
+        <app-docsectiontext>
+            <p>When the form element is invalid, the label is also highlighted.</p>
+        </app-docsectiontext>
+        <div class="card flex justify-center">
+            <p-iftalabel>
+                <input pInputText id="username" [(ngModel)]="value" [invalid]="!value" autocomplete="off" />
+                <label for="username">Username</label>
+            </p-iftalabel>
+        </div>
+        <app-code></app-code>
+    `
+})
+export class InvalidDoc {
+    value: string | undefined;
+}

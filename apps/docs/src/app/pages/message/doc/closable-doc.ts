@@ -1,0 +1,20 @@
+import { Component } from '@angular/core';
+import { MessageModule } from '@wawjs/ngx-prime/message';
+import { AppCodeModule } from '@/app/shared/doc/app.code';
+import { AppDocSectionText } from '@/app/shared/doc/app.docsectiontext';
+
+@Component({
+    selector: 'app-closable-doc',
+    standalone: true,
+    imports: [MessageModule, AppCodeModule, AppDocSectionText],
+    template: `
+        <app-docsectiontext>
+            <p>Enable <i>closable</i> option to display an icon to remove a message.</p>
+        </app-docsectiontext>
+        <div class="card">
+            <p-message closable>Closable Message</p-message>
+        </div>
+        <app-code></app-code>
+    `
+})
+export class ClosableDoc {}

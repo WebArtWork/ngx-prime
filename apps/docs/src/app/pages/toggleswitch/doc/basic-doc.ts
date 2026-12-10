@@ -1,0 +1,23 @@
+import { Component } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { ToggleSwitchModule } from '@wawjs/ngx-prime/toggleswitch';
+import { AppCode } from '@/app/shared/doc/app.code';
+import { AppDocSectionText } from '@/app/shared/doc/app.docsectiontext';
+
+@Component({
+    selector: 'app-basic-doc',
+    standalone: true,
+    imports: [FormsModule, ToggleSwitchModule, AppCode, AppDocSectionText],
+    template: `
+        <app-docsectiontext>
+            <p>Two-way value binding is defined using <i>ngModel</i>.</p>
+        </app-docsectiontext>
+        <div class="card flex justify-center">
+            <p-toggleswitch [(ngModel)]="checked" />
+        </div>
+        <app-code></app-code>
+    `
+})
+export class BasicDoc {
+    checked: boolean = false;
+}

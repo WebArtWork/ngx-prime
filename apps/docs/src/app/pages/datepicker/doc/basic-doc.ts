@@ -1,0 +1,23 @@
+import { AppCode } from '@/app/shared/doc/app.code';
+import { AppDocSectionText } from '@/app/shared/doc/app.docsectiontext';
+import { Component } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { DatePickerModule } from '@wawjs/ngx-prime/datepicker';
+
+@Component({
+    selector: 'app-basic-doc',
+    standalone: true,
+    imports: [FormsModule, DatePickerModule, AppCode, AppDocSectionText],
+    template: `
+        <app-docsectiontext>
+            <p>Two-way value binding is defined using the standard <i>ngModel</i> directive referencing to a <i>Date</i> property.</p>
+        </app-docsectiontext>
+        <div class="card flex justify-center">
+            <p-datepicker [(ngModel)]="date" />
+        </div>
+        <app-code></app-code>
+    `
+})
+export class BasicDoc {
+    date: Date | undefined;
+}

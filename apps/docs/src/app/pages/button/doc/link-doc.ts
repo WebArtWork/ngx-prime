@@ -1,0 +1,27 @@
+import { Component } from '@angular/core';
+import { AppCode } from '@/app/shared/doc/app.code';
+import { AppDocSectionText } from '@/app/shared/doc/app.docsectiontext';
+import { ButtonModule } from '@wawjs/ngx-prime/button';
+import { RouterModule } from '@angular/router';
+
+@Component({
+    selector: 'app-link-doc',
+    standalone: true,
+    imports: [AppCode, AppDocSectionText, ButtonModule, RouterModule],
+    template: `
+        <app-docsectiontext>
+            <p>A button can be rendered as a link when <i>link</i> property is present, while the <i>pButton</i> directive can be applied on an anchor element to style the link as a button.</p>
+        </app-docsectiontext>
+        <div class="card flex justify-center gap-4">
+            <p-button label="Link" link />
+            <a href="https://angular.dev/" pButton target="_blank" rel="noopener noreferrer">
+                <span pButtonLabel>Angular Website</span>
+            </a>
+            <a routerLink="/" pButton>
+                <span pButtonLabel>Router Link</span>
+            </a>
+        </div>
+        <app-code></app-code>
+    `
+})
+export class LinkDoc {}

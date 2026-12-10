@@ -4,6 +4,21 @@ Long Term Support releases: [CHANGELOG-LTS](./changelog-lts/CHANGELOG-LTS.md)
 
 ## [Unreleased]
 
+Documentation site rewritten as `apps/docs` (replaces `apps/showcase`): same pages and design, demo code
+and API docs load per page, every page is prerendered, and it deploys to GitHub Pages.
+
+Fixes:
+
+- Accordion: `multiple` defaults to `false` again (it took the `@angular/aria` group default, `true`, so every
+  accordion let several panels stay open), and a panel opened by `value` no longer closes itself on load.
+- MultiSelect: no endless change detection loop when `options` is not set.
+- VirtualScroller: in `both` orientation it no longer renders every item before its first measure
+  (on the server that was 1,000,000 cells for a 1000 x 1000 grid).
+- VirtualScroller: rows render when no `trackBy` is given.
+- `pPasswordToggleMask` and `pPasswordClear` buttons use the classes `p-password-toggle-mask` and
+  `p-password-clear`; the component's `-icon` classes positioned them at the page edge.
+- Stepper (`p-step`, `p-step-panel`) and Inplace: templates render (`NgTemplateOutlet` was not imported).
+
 ## [22.0.7](https://github.com/WebArtWork/ngx-prime/releases/tag/v22.0.7) (2026-12-05)
 
 Angular peer dependencies widened from an exact `22.1.5` to `>=22.0.0`, so apps can update Angular

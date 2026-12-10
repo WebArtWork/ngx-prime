@@ -1,0 +1,23 @@
+import { Component } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { ToggleSwitchModule } from '@wawjs/ngx-prime/toggleswitch';
+import { AppCode } from '@/app/shared/doc/app.code';
+import { AppDocSectionText } from '@/app/shared/doc/app.docsectiontext';
+
+@Component({
+    selector: 'app-disabled-doc',
+    standalone: true,
+    imports: [FormsModule, ToggleSwitchModule, AppCode, AppDocSectionText],
+    template: `
+        <app-docsectiontext>
+            <p>When <i>disabled</i> is present, the element cannot be edited and focused.</p>
+        </app-docsectiontext>
+        <div class="card flex justify-center">
+            <p-toggleswitch [(ngModel)]="checked" [disabled]="true" />
+        </div>
+        <app-code></app-code>
+    `
+})
+export class DisabledDoc {
+    checked: boolean = false;
+}

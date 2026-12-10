@@ -1,0 +1,35 @@
+import { AppCode } from '@/app/shared/doc/app.code';
+import { AppDocSectionText } from '@/app/shared/doc/app.docsectiontext';
+
+import { Component, computed, signal } from '@angular/core';
+import { BindModule } from '@wawjs/ngx-prime/bind';
+import { TooltipModule } from '@wawjs/ngx-prime/tooltip';
+
+@Component({
+    selector: 'app-examples-doc',
+    standalone: true,
+    imports: [AppCode, BindModule, TooltipModule, AppDocSectionText],
+    template: `
+        <app-docsectiontext>
+            <p>The <i>pBind</i> is a directive that accepts an object of HTML attributes.</p>
+        </app-docsectiontext>
+        <div class="card flex flex-wrap justify-center gap-4">
+            <div [pBind]="{ 'aria-label': 'basic-box', class: 'bg-primary text-primary-contrast flex items-center justify-center p-4 rounded-lg w-32 font-medium' }">Static</div>
+
+            <div [pBind]="boxBinding()" pTooltip="Click to change color">Dynamic</div>
+        </div>
+        <app-code></app-code>
+    `
+})
+export class ExamplesDoc {
+    isActive = signal<boolean>(false);
+
+    boxBinding = computed(() => ({
+        class: ['flex items-center justify-center p-4 rounded-lg select-none w-[7rem] border border-primary font-medium', this.isActive() ? 'bg-primary text-primary-contrast' : 'bg-transparent text-primary-600 dark:text-primary-400'],
+        style: { cursor: 'pointer', transition: 'all 0.3s' },
+        'data-state': this.isActive() ? 'active' : 'inactive',
+        onclick: () => {
+            this.isActive.set(!this.isActive());
+        }
+    }));
+}

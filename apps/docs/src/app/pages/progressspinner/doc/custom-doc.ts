@@ -1,0 +1,24 @@
+import { Component, Input } from '@angular/core';
+import { ProgressSpinnerModule } from '@wawjs/ngx-prime/progressspinner';
+import { AppCode } from '@/app/shared/doc/app.code';
+import { AppDocSectionText } from '@/app/shared/doc/app.docsectiontext';
+
+@Component({
+    selector: 'app-custom-doc',
+    standalone: true,
+    imports: [ProgressSpinnerModule, AppCode, AppDocSectionText],
+    template: `
+        <app-docsectiontext>
+            <p>ProgressSpinner can be customized with styling property like <i>strokeWidth</i> and <i>fill</i>.</p>
+        </app-docsectiontext>
+        <div class="card flex justify-center">
+            <p-progress-spinner strokeWidth="8" fill="transparent" animationDuration=".5s" [style]="{ width: '50px', height: '50px' }" />
+        </div>
+        <app-code></app-code>
+    `
+})
+export class CustomDoc {
+    @Input() id: string;
+
+    @Input() title: string;
+}

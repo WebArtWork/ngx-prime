@@ -45,10 +45,6 @@ export class TopbarComponent {
         this._config.toggleMenu();
     }
 
-    toggleDesigner(): void {
-        this._config.toggleDesigner();
-    }
-
     toggleDarkMode(): void {
         this._config.toggleDarkMode();
     }

@@ -1,0 +1,1 @@
+{"components":{},"interfaces":{"description":"Defines the custom interfaces used by the module.","values":[{"name":"SortMeta","description":"Represents metadata for sorting.","props":[{"name":"field","optional":false,"readonly":false,"type":"string"},{"name":"order","optional":false,"readonly":false,"type":"number"}]}]}}

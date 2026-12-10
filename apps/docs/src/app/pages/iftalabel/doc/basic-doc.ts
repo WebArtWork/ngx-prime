@@ -1,0 +1,27 @@
+import { Component } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { IftaLabelModule } from '@wawjs/ngx-prime/iftalabel';
+import { InputTextModule } from '@wawjs/ngx-prime/inputtext';
+import { AppCodeModule } from '@/app/shared/doc/app.code';
+import { AppDocSectionText } from '@/app/shared/doc/app.docsectiontext';
+
+@Component({
+    selector: 'app-basic-doc',
+    standalone: true,
+    imports: [AppDocSectionText, AppCodeModule, FormsModule, IftaLabelModule, InputTextModule],
+    template: `
+        <app-docsectiontext>
+            <p>IftaLabel is used by wrapping the input and its label.</p>
+        </app-docsectiontext>
+        <div class="card flex justify-center">
+            <p-iftalabel>
+                <input pInputText id="username" [(ngModel)]="value" autocomplete="off" />
+                <label for="username">Username</label>
+            </p-iftalabel>
+        </div>
+        <app-code></app-code>
+    `
+})
+export class BasicDoc {
+    value: string | undefined;
+}

@@ -1,0 +1,21 @@
+import { Component } from '@angular/core';
+import { AppCode } from '@/app/shared/doc/app.code';
+import { AppDocSectionText } from '@/app/shared/doc/app.docsectiontext';
+import { ButtonModule } from '@wawjs/ngx-prime/button';
+import { TooltipModule } from '@wawjs/ngx-prime/tooltip';
+
+@Component({
+    selector: 'app-delay-doc',
+    standalone: true,
+    imports: [AppCode, AppDocSectionText, ButtonModule, TooltipModule],
+    template: `
+        <app-docsectiontext>
+            <p>Adding delays to the show and hide events are defined with <i>showDelay</i> and <i>hideDelay</i> options respectively.</p>
+        </app-docsectiontext>
+        <div class="card flex justify-center">
+            <p-button pTooltip="Confirm to proceed" showDelay="1000" hideDelay="300" label="Save" />
+        </div>
+        <app-code></app-code>
+    `
+})
+export class DelayDoc {}

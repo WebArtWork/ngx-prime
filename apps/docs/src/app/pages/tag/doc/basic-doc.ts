@@ -1,0 +1,20 @@
+import { Component } from '@angular/core';
+import { AppCode } from '@/app/shared/doc/app.code';
+import { AppDocSectionText } from '@/app/shared/doc/app.docsectiontext';
+import { TagModule } from '@wawjs/ngx-prime/tag';
+
+@Component({
+    selector: 'app-basic-doc',
+    standalone: true,
+    imports: [AppCode, AppDocSectionText, TagModule],
+    template: `
+        <app-docsectiontext>
+            <p>Label of the tag is defined with the <i>value</i> property.</p>
+        </app-docsectiontext>
+        <div class="card flex justify-center">
+            <p-tag value="New" />
+        </div>
+        <app-code></app-code>
+    `
+})
+export class BasicDoc {}

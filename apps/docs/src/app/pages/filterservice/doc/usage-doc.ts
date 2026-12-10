@@ -1,0 +1,16 @@
+import { Component } from '@angular/core';
+import { AppCode } from '@/app/shared/doc/app.code';
+import { AppDocSectionText } from '@/app/shared/doc/app.docsectiontext';
+
+@Component({
+    selector: 'app-usage-doc',
+    standalone: true,
+    imports: [AppCode, AppDocSectionText],
+    template: `
+        <app-docsectiontext>
+            <p><i>FilterService</i> needs to be injected into your component. Filters are accessed with <i>FilterService.filters</i>.</p>
+        </app-docsectiontext>
+        <app-code [hideToggleCode]="true"></app-code>
+    `
+})
+export class UsageDoc {}

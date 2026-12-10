@@ -1,0 +1,111 @@
+import { DeferredDemo } from '@/app/shared/demo/deferreddemo';
+import { AppCode } from '@/app/shared/doc/app.code';
+import { AppDocSectionText } from '@/app/shared/doc/app.docsectiontext';
+import { Product } from '@/app/feature/demo-data/product';
+import { ProductService } from '@/app/feature/demo-data/productservice';
+import { ChangeDetectionStrategy, Component, ViewChild, inject } from '@angular/core';
+import { SortEvent } from '@wawjs/ngx-prime/api';
+import { Table, TableModule } from '@wawjs/ngx-prime/table';
+
+@Component({
+    selector: 'app-removablesort-doc',
+    standalone: true,
+    imports: [TableModule, AppDocSectionText, AppCode, DeferredDemo],
+    template: `
+        <app-docsectiontext>
+            <p>The removable sort can be implemented using the <i>customSort</i> property.</p>
+        </app-docsectiontext>
+        <app-p-deferred-demo (demoLoad)="loadDemoData()">
+            <div class="card">
+                <p-table #dt [value]="products" (sortFunction)="customSort($event)" [customSort]="true">
+                    <ng-template #header>
+                        <tr>
+                            <th pSortableColumn="code">
+                                <div class="flex items-center gap-2">
+                                    Code
+                                    <p-sortIcon field="code" />
+                                </div>
+                            </th>
+                            <th pSortableColumn="name">
+                                <div class="flex items-center gap-2">
+                                    Name
+                                    <p-sortIcon field="name" />
+                                </div>
+                            </th>
+                            <th pSortableColumn="category">
+                                <div class="flex items-center gap-2">
+                                    Category
+                                    <p-sortIcon field="category" />
+                                </div>
+                            </th>
+                            <th pSortableColumn="quantity">
+                                <div class="flex items-center gap-2">
+                                    Quantity
+                                    <p-sortIcon field="quantity" />
+                                </div>
+                            </th>
+                        </tr>
+                    </ng-template>
+                    <ng-template #body let-product>
+                        <tr>
+                            <td>{{ product.code }}</td>
+                            <td>{{ product.name }}</td>
+                            <td>{{ product.category }}</td>
+                            <td>{{ product.quantity }}</td>
+                        </tr>
+                    </ng-template>
+                </p-table>
+            </div>
+        </app-p-deferred-demo>
+        <app-code [extFiles]="['Product']"></app-code>
+    `,
+    changeDetection: ChangeDetectionStrategy.OnPush
+})
+export class RemovableSortDoc {
+    private productService = inject(ProductService);
+
+    @ViewChild('dt') dt: Table;
+
+    products: Product[];
+
+    initialValue: Product[];
+
+    isSorted: boolean = null;
+
+    loadDemoData() {
+        this.productService.getProductsMini().then((data) => {
+            this.products = data;
+            this.initialValue = [...data];
+        });
+    }
+
+    customSort(event: SortEvent) {
+        if (this.isSorted == null || this.isSorted === undefined) {
+            this.isSorted = true;
+            this.sortTableData(event);
+        } else if (this.isSorted == true) {
+            this.isSorted = false;
+            this.sortTableData(event);
+        } else if (this.isSorted == false) {
+            this.isSorted = null;
+            this.products = [...this.initialValue];
+            this.dt.reset();
+        }
+    }
+
+    sortTableData(event) {
+        event.data.sort((data1, data2) => {
+            let value1 = data1[event.field];
+            let value2 = data2[event.field];
+            let result = null;
+
+            if (value1 == null && value2 != null) result = -1;
+            else if (value1 != null && value2 == null) result = 1;
+            else if (value1 == null && value2 == null) result = 0;
+            else if (typeof value1 === 'string' && typeof value2 === 'string') result = value1.localeCompare(value2);
+            else result = value1 < value2 ? -1 : value1 > value2 ? 1 : 0;
+
+            return event.order * result;
+        });
+    }
+}

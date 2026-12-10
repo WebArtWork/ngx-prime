@@ -1,0 +1,29 @@
+import { Component } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { RouterModule } from '@angular/router';
+import { InputMaskModule } from '@wawjs/ngx-prime/inputmask';
+import { InputText } from '@wawjs/ngx-prime/inputtext';
+import { IftaLabelModule } from '@wawjs/ngx-prime/iftalabel';
+import { AppCodeModule } from '@/app/shared/doc/app.code';
+import { AppDocSectionText } from '@/app/shared/doc/app.docsectiontext';
+
+@Component({
+    selector: 'app-iftalabel-doc',
+    standalone: true,
+    imports: [FormsModule, RouterModule, InputMaskModule, InputText, IftaLabelModule, AppCodeModule, AppDocSectionText],
+    template: `
+        <app-docsectiontext>
+            <p>IftaLabel is used to create infield top aligned labels. Visit <a routerLink="/iftalabel">IftaLabel</a> documentation for more information.</p>
+        </app-docsectiontext>
+        <div class="card flex justify-center">
+            <p-iftalabel>
+                <input pInputText id="ssn" [(ngModel)]="value" pInputMask="999-99-9999" autocomplete="off" />
+                <label for="ssn">SSN</label>
+            </p-iftalabel>
+        </div>
+        <app-code></app-code>
+    `
+})
+export class IftaLabelDoc {
+    value: string | undefined;
+}

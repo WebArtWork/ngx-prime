@@ -1,0 +1,23 @@
+import { AppCode } from '@/app/shared/doc/app.code';
+import { AppDocSectionText } from '@/app/shared/doc/app.docsectiontext';
+import { Component } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { DatePickerModule } from '@wawjs/ngx-prime/datepicker';
+
+@Component({
+    selector: 'app-touchui-doc',
+    standalone: true,
+    imports: [FormsModule, DatePickerModule, AppCode, AppDocSectionText],
+    template: `
+        <app-docsectiontext>
+            <p>When <i>touchUI</i> is enabled, overlay is displayed as optimized for touch devices.</p>
+        </app-docsectiontext>
+        <div class="card flex justify-center">
+            <p-datepicker [(ngModel)]="date" [touchUI]="true" [readonlyInput]="true" />
+        </div>
+        <app-code></app-code>
+    `
+})
+export class TouchUIDoc {
+    date: Date[] | undefined;
+}

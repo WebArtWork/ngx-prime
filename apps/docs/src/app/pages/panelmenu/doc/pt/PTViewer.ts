@@ -1,0 +1,63 @@
+import { AppDocPtViewer } from '@/app/shared/doc/app.docptviewer';
+
+import { Component } from '@angular/core';
+import { PanelMenuModule } from '@wawjs/ngx-prime/panelmenu';
+
+@Component({
+    selector: 'app-panelmenu-pt-viewer',
+    standalone: true,
+    imports: [AppDocPtViewer, PanelMenuModule],
+    template: `
+        <app-docptviewer [docs]="docs">
+            <p-panelmenu [model]="items" styleClass="w-full md:w-80" />
+        </app-docptviewer>
+    `
+})
+export class PTViewer {
+    items = [
+        {
+            label: 'Documents',
+            icon: 'pi pi-file',
+            items: [
+                {
+                    label: 'New',
+                    icon: 'pi pi-plus',
+                    shortcut: 'âŒ˜+N'
+                },
+                {
+                    label: 'Search',
+                    icon: 'pi pi-search',
+                    shortcut: 'âŒ˜+S'
+                }
+            ]
+        },
+        {
+            label: 'Profile',
+            icon: 'pi pi-user',
+            items: [
+                {
+                    label: 'Settings',
+                    icon: 'pi pi-cog',
+                    shortcut: 'âŒ˜+O'
+                },
+                {
+                    label: 'Messages',
+                    icon: 'pi pi-inbox',
+                    badge: '2'
+                },
+                {
+                    label: 'Logout',
+                    icon: 'pi pi-sign-out',
+                    shortcut: 'âŒ˜+Q'
+                }
+            ]
+        }
+    ];
+
+    docs = [
+        {
+            data: 'PanelMenu',
+            key: 'PanelMenu'
+        }
+    ];
+}

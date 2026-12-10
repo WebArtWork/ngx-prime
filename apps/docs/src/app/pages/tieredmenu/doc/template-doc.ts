@@ -1,0 +1,124 @@
+import { AppCode } from '@/app/shared/doc/app.code';
+import { AppDocSectionText } from '@/app/shared/doc/app.docsectiontext';
+
+import { Component, OnInit } from '@angular/core';
+import { MenuItem } from '@wawjs/ngx-prime/api';
+import { BadgeModule } from '@wawjs/ngx-prime/badge';
+import { RippleModule } from '@wawjs/ngx-prime/ripple';
+import { TieredMenuModule } from '@wawjs/ngx-prime/tieredmenu';
+
+@Component({
+    selector: 'app-template-doc',
+    standalone: true,
+    imports: [AppDocSectionText, AppCode, TieredMenuModule, BadgeModule, RippleModule],
+    template: `
+        <app-docsectiontext>
+            <p>TieredMenu offers item customization with the <i>item</i> template that receives the menuitem instance from the model as a parameter.</p>
+        </app-docsectiontext>
+        <div class="card flex justify-center">
+            <p-tieredmenu [model]="items">
+                <ng-template #item let-item let-hasSubmenu="hasSubmenu">
+                    <a pRipple class="flex items-center px-4 py-3 cursor-pointer">
+                        <span [class]="item.icon"></span>
+                        <span class="ms-2">{{ item.label }}</span>
+                        @if (item.badge) {
+                            <p-badge class="ml-auto" [value]="item.badge" />
+                        }
+                        @if (item.shortcut) {
+                            <span class="ml-auto border border-surface rounded bg-emphasis text-muted-color text-xs p-1">{{ item.shortcut }}</span>
+                        }
+                        @if (hasSubmenu) {
+                            <i class="pi pi-angle-right ms-auto rotate-90 lg:rotate-0"></i>
+                        }
+                    </a>
+                </ng-template>
+            </p-tieredmenu>
+        </div>
+        <app-code></app-code>
+    `
+})
+export class TemplateDoc implements OnInit {
+    items: MenuItem[] | undefined;
+
+    ngOnInit() {
+        this.items = [
+            {
+                label: 'File',
+                icon: 'pi pi-file',
+                items: [
+                    {
+                        label: 'New',
+                        icon: 'pi pi-plus',
+                        items: [
+                            {
+                                label: 'Docs',
+                                icon: 'pi pi-file',
+                                shortcut: 'âŒ˜+N'
+                            },
+                            {
+                                label: 'Image',
+                                icon: 'pi pi-image',
+                                shortcut: 'âŒ˜+I'
+                            },
+                            {
+                                label: 'Video',
+                                icon: 'pi pi-video',
+                                shortcut: 'âŒ˜+L'
+                            }
+                        ]
+                    },
+                    {
+                        label: 'Open',
+                        icon: 'pi pi-folder-open',
+                        shortcut: 'âŒ˜+O'
+                    },
+                    {
+                        label: 'Print',
+                        icon: 'pi pi-print',
+                        shortcut: 'âŒ˜+P'
+                    }
+                ]
+            },
+            {
+                label: 'Edit',
+                icon: 'pi pi-file-edit',
+                items: [
+                    {
+                        label: 'Copy',
+                        icon: 'pi pi-copy',
+                        shortcut: 'âŒ˜+C'
+                    },
+                    {
+                        label: 'Delete',
+                        icon: 'pi pi-times',
+                        shortcut: 'âŒ˜+D'
+                    }
+                ]
+            },
+            {
+                label: 'Search',
+                icon: 'pi pi-search',
+                shortcut: 'âŒ˜+S'
+            },
+            {
+                separator: true
+            },
+            {
+                label: 'Share',
+                icon: 'pi pi-share-alt',
+                items: [
+                    {
+                        label: 'Slack',
+                        icon: 'pi pi-slack',
+                        badge: '2'
+                    },
+                    {
+                        label: 'Whatsapp',
+                        icon: 'pi pi-whatsapp',
+                        badge: '3'
+                    }
+                ]
+            }
+        ];
+    }
+}

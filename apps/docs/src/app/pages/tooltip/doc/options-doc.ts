@@ -1,0 +1,28 @@
+import { Component } from '@angular/core';
+import { AppCode } from '@/app/shared/doc/app.code';
+import { AppDocSectionText } from '@/app/shared/doc/app.docsectiontext';
+import { InputTextModule } from '@wawjs/ngx-prime/inputtext';
+import { TooltipModule } from '@wawjs/ngx-prime/tooltip';
+
+@Component({
+    selector: 'app-options-doc',
+    standalone: true,
+    imports: [AppCode, AppDocSectionText, InputTextModule, TooltipModule],
+    template: `
+        <app-docsectiontext>
+            <p>Tooltip is also configurable by using <i>tooltipOptions</i> property.</p>
+        </app-docsectiontext>
+        <div class="card flex justify-center">
+            <input type="text" pInputText pTooltip="Enter your username" [tooltipOptions]="tooltipOptions" placeholder="hover to display tooltip" />
+        </div>
+        <app-code></app-code>
+    `
+})
+export class OptionsDoc {
+    tooltipOptions = {
+        showDelay: 150,
+        autoHide: false,
+        tooltipEvent: 'hover',
+        tooltipPosition: 'left'
+    };
+}

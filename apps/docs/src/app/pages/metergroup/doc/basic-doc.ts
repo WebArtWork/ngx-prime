@@ -1,0 +1,22 @@
+import { Component } from '@angular/core';
+import { MeterGroupModule } from '@wawjs/ngx-prime/metergroup';
+import { AppCodeModule } from '@/app/shared/doc/app.code';
+import { AppDocSectionText } from '@/app/shared/doc/app.docsectiontext';
+
+@Component({
+    selector: 'app-basic-doc',
+    standalone: true,
+    imports: [MeterGroupModule, AppCodeModule, AppDocSectionText],
+    template: `
+        <app-docsectiontext>
+            <p>MeterGroup requires a <i>value</i> as the data to display where each item in the collection should be a type of <i>MeterItem</i>.</p>
+        </app-docsectiontext>
+        <div class="card">
+            <p-metergroup [value]="value" />
+        </div>
+        <app-code></app-code>
+    `
+})
+export class BasicDoc {
+    value = [{ label: 'Space used', value: 15, color: 'var(--p-primary-color)' }];
+}

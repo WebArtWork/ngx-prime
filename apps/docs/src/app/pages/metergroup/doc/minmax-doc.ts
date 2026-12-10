@@ -1,0 +1,27 @@
+import { Component } from '@angular/core';
+import { MeterGroupModule } from '@wawjs/ngx-prime/metergroup';
+import { AppCodeModule } from '@/app/shared/doc/app.code';
+import { AppDocSectionText } from '@/app/shared/doc/app.docsectiontext';
+
+@Component({
+    selector: 'app-minmax-doc',
+    standalone: true,
+    imports: [MeterGroupModule, AppCodeModule, AppDocSectionText],
+    template: `
+        <app-docsectiontext>
+            <p>Boundaries are configured with the <i>min</i> and <i>max</i> values whose defaults are 0 and 100 respectively.</p>
+        </app-docsectiontext>
+        <div class="card">
+            <p-metergroup [value]="value" [max]="200" />
+        </div>
+        <app-code></app-code>
+    `
+})
+export class MinMaxDoc {
+    value = [
+        { label: 'Apps', color: '#34d399', value: 16 },
+        { label: 'Messages', color: '#fbbf24', value: 8 },
+        { label: 'Media', color: '#60a5fa', value: 24 },
+        { label: 'System', color: '#c084fc', value: 10 }
+    ];
+}

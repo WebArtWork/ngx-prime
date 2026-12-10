@@ -514,20 +514,12 @@
                     "name": "Accessibility",
                     "routerLink": "/guides/accessibility"
                 },
-                       {
+                {
                     "name": "Animations",
                     "routerLink": "/guides/animations",
                     "badge": "NEW"
                 },
                 {
-                    "name": "PrimeFlex",
-                    "routerLink": "/guides/primeflex"
-                },
-                {
-                    "name": "PrimeTV",
-                    "href": "https://www.youtube.com/channel/UCTgmp69aBOlLnPEqlUyetWw"
-                },
-                   {
                     "name": "RTL",
                     "routerLink": "/guides/rtl"
                 }
@@ -548,94 +540,21 @@
             ]
         },
         {
-            "name": "Figma UI Kit",
-            "icon": "pi pi-pencil",
-            "children": [
-                {
-                    "name": "Overview",
-                    "routerLink": "/uikit"
-                },
-               {
-                    "name": "Guide v4",
-                    "routerLink": "/uikit/guide/v4"
-                },
-                {
-                    "name": "Guide v3",
-                    "routerLink": "/uikit/guide/v3"
-                }
-            ]
-        },
-        {
-            "name": "Theme Designer",
-            "icon": "pi pi-sparkles",
-            "children": [
-                {
-                    "name": "Overview",
-                    "routerLink": "/designer"
-                },
-                {
-                    "name": "Guide",
-                    "routerLink": "/designer/guide"
-                },
-                           {
-                    "name": "Figma Plugin",
-                    "href": "https://www.figma.com/community/plugin/1592914021886732603/primeui-theme-generator"
-                },
-                {
-                    "name": "CI Pipeline",
-                    "routerLink": "/designer/ci"
-                }
-            ]
-
-        },
-        {
             "name": "Templates",
             "icon": "pi pi-star",
             "routerLink": "/templates"
-        },
-        {
-            "name": "PrimeBlocks",
-            "icon": "pi pi-server",
-            "href": "https://primeblocks.org",
-            "badge": "NEW"
-        },
-        {
-            "name": "Migration",
-            "icon": "pi pi-arrow-up",
-            "children": [
-                {
-                    "name": "Updating to v21",
-                    "routerLink": "/migration/v21"
-                },
-                {
-                    "name": "Updating to v20",
-                    "routerLink": "/migration/v20"
-                },
-                {
-                    "name": "Updating to v19",
-                    "routerLink": "/migration/v19"
-                }
-            ]
         },
         {
             "name": "Support",
             "icon": "pi pi-question",
             "children": [
                 {
-                    "name": "Discord Server",
-                    "href": "https://discord.gg/gzKFYnpmCY"
+                    "name": "Issues",
+                    "href": "https://github.com/WebArtWork/ngx-prime/issues"
                 },
                 {
-                    "name": "Forum",
-                    "href": "https://github.com/orgs/primefaces/discussions"
-                },
-                {
-                    "name": "Long Term Support",
-                    "routerLink": "/lts"
-                },
-                {
-                    "name": "PRO Support",
-                    "routerLink": "/support"
+                    "name": "Web Art Work",
+                    "href": "https://webart.work"
                 }
             ]
         },
@@ -644,41 +563,17 @@
             "icon": "pi pi-search",
             "children": [
                 {
-                    "name": "About Us",
-                    "routerLink": "/team"
-                },
-                {
-                    "name": "Roadmap",
-                    "routerLink": "/roadmap"
-                },
-                {
                     "name": "Source Code",
-                    "href": "https://github.com/primefaces/ngx-prime"
+                    "href": "https://github.com/WebArtWork/ngx-prime"
                 },
                 {
                     "name": "Changelog",
-                    "href": "https://github.com/primefaces/ngx-prime/blob/master/CHANGELOG.md"
+                    "href": "https://github.com/WebArtWork/ngx-prime/blob/master/CHANGELOG.md"
                 },
                 {
                     "name": "Contribution",
                     "routerLink": "/contribution",
                     "icon": "pi pi-users"
-                },
-                {
-                    "name": "Store",
-                    "href": "https://primeui.store"
-                },
-                {
-                    "name": "Twitter",
-                    "href": "https://twitter.com/prime_ng"
-                },
-                {
-                    "name": "Newsletter",
-                    "href": "https://www.primefaces.org/newsletter"
-                },
-                {
-                    "name": "PrimeGear",
-                    "href": "https://gear.primefaces.org"
                 }
             ]
         }

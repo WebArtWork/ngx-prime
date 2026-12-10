@@ -17,8 +17,6 @@ export class ConfigService {
         RTL: false
     });
 
-    readonly designerActive = signal(false);
-
     /** True for one tick after a palette or scheme change, so the configurator can skip transitions. */
     readonly transitionComplete = signal(false);
 
@@ -63,9 +61,5 @@ export class ConfigService {
         } else {
             this.showMenu();
         }
-    }
-
-    toggleDesigner(): void {
-        this.designerActive.update((active) => !active);
     }
 }

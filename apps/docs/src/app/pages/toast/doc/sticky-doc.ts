@@ -1,0 +1,38 @@
+import { Component, inject } from '@angular/core';
+import { MessageService } from '@wawjs/ngx-prime/api';
+import { AppDocSectionText } from '@/app/shared/doc/app.docsectiontext';
+import { AppCode } from '@/app/shared/doc/app.code';
+import { ToastModule } from '@wawjs/ngx-prime/toast';
+import { ButtonModule } from '@wawjs/ngx-prime/button';
+import { Ripple } from '@wawjs/ngx-prime/ripple';
+
+@Component({
+    selector: 'app-sticky-doc',
+    standalone: true,
+    imports: [AppDocSectionText, AppCode, ToastModule, ButtonModule, Ripple],
+    template: `
+        <app-docsectiontext>
+            <p>A toast disappears after the time defined by the <i>life</i> option, set <i>sticky</i> option <i>true</i> on the message to override this and not hide the toast automatically.</p>
+        </app-docsectiontext>
+        <div class="card flex justify-center">
+            <p-toast />
+            <div class="flex flex-wrap gap-2">
+                <p-button pRipple (click)="show()" label="Sticky" />
+                <p-button pRipple (click)="clear()" severity="secondary" label="Clear" />
+            </div>
+        </div>
+        <app-code></app-code>
+    `,
+    providers: [MessageService]
+})
+export class StickyDoc {
+    private messageService = inject(MessageService);
+
+    show() {
+        this.messageService.add({ severity: 'info', summary: 'Sticky', detail: 'Message Content', sticky: true });
+    }
+
+    clear() {
+        this.messageService.clear();
+    }
+}

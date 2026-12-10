@@ -1,0 +1,24 @@
+import { AppCodeModule } from '@/app/shared/doc/app.code';
+import { AppDocSectionText } from '@/app/shared/doc/app.docsectiontext';
+import { Component } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { InputMaskModule } from '@wawjs/ngx-prime/inputmask';
+import { InputText } from '@wawjs/ngx-prime/inputtext';
+
+@Component({
+    selector: 'app-basic-doc',
+    standalone: true,
+    imports: [FormsModule, InputMaskModule, InputText, AppCodeModule, AppDocSectionText],
+    template: `
+        <app-docsectiontext>
+            <p>InputMask is used as a controlled input with <i>ngModel</i> properties.</p>
+        </app-docsectiontext>
+        <div class="card flex justify-center">
+            <input pInputText pInputMask="99-999999" [(ngModel)]="value" placeholder="99-999999" />
+        </div>
+        <app-code></app-code>
+    `
+})
+export class BasicDoc {
+    value: string | undefined;
+}

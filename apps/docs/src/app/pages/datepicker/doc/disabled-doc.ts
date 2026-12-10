@@ -1,0 +1,23 @@
+import { AppCode } from '@/app/shared/doc/app.code';
+import { AppDocSectionText } from '@/app/shared/doc/app.docsectiontext';
+import { Component } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { DatePickerModule } from '@wawjs/ngx-prime/datepicker';
+
+@Component({
+    selector: 'app-disabled-doc',
+    standalone: true,
+    imports: [FormsModule, DatePickerModule, AppCode, AppDocSectionText],
+    template: `
+        <app-docsectiontext>
+            <p>When <i>disabled</i> is present, the element cannot be edited and focused.</p>
+        </app-docsectiontext>
+        <div class="card flex justify-center">
+            <p-datepicker [(ngModel)]="date" [disabled]="true" />
+        </div>
+        <app-code></app-code>
+    `
+})
+export class DisabledDoc {
+    date: Date | undefined;
+}

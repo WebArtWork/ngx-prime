@@ -1,0 +1,28 @@
+import { AppCode } from '@/app/shared/doc/app.code';
+import { AppDocSectionText } from '@/app/shared/doc/app.docsectiontext';
+import { Component } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { RouterModule } from '@angular/router';
+import { DatePickerModule } from '@wawjs/ngx-prime/datepicker';
+import { IftaLabelModule } from '@wawjs/ngx-prime/iftalabel';
+
+@Component({
+    selector: 'app-iftalabel-doc',
+    standalone: true,
+    imports: [FormsModule, RouterModule, DatePickerModule, IftaLabelModule, AppCode, AppDocSectionText],
+    template: `
+        <app-docsectiontext>
+            <p>IftaLabel is used to create infield top aligned labels. Visit <a routerLink="/iftalabel">IftaLabel</a> documentation for more information.</p>
+        </app-docsectiontext>
+        <div class="card flex justify-center">
+            <p-iftalabel>
+                <p-datepicker [(ngModel)]="value" inputId="date" showIcon iconDisplay="input" />
+                <label for="date">Date</label>
+            </p-iftalabel>
+        </div>
+        <app-code></app-code>
+    `
+})
+export class IftaLabelDoc {
+    value: Date | undefined;
+}

@@ -1,0 +1,25 @@
+import { Component } from '@angular/core';
+import { AppCode } from '@/app/shared/doc/app.code';
+import { AppDocSectionText } from '@/app/shared/doc/app.docsectiontext';
+import { TagModule } from '@wawjs/ngx-prime/tag';
+
+@Component({
+    selector: 'app-template-doc',
+    standalone: true,
+    imports: [AppCode, AppDocSectionText, TagModule],
+    template: `
+        <app-docsectiontext>
+            <p>Children of the component are passed as the content for templating.</p>
+        </app-docsectiontext>
+        <div class="card flex justify-center">
+            <p-tag [style]="{ border: '2px solid var(--border-color)', background: 'transparent', color: 'var(--text-color)' }">
+                <div class="flex items-center gap-2 px-1">
+                    <img alt="Country" src="/images/flag/placeholder.svg" class="flag flag-it" style="width: 18px" />
+                    <span class="text-base">Italy</span>
+                </div>
+            </p-tag>
+        </div>
+        <app-code></app-code>
+    `
+})
+export class TemplateDoc {}

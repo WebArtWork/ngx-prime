@@ -1,0 +1,66 @@
+import { Component, OnInit, inject } from '@angular/core';
+import { MenuItem, MessageService } from '@wawjs/ngx-prime/api';
+import { AppDocSectionText } from '@/app/shared/doc/app.docsectiontext';
+import { AppCode } from '@/app/shared/doc/app.code';
+import { SpeedDialModule } from '@wawjs/ngx-prime/speeddial';
+import { ToastModule } from '@wawjs/ngx-prime/toast';
+import { RouterModule } from '@angular/router';
+
+@Component({
+    selector: 'app-semicircle-doc',
+    standalone: true,
+    imports: [AppDocSectionText, AppCode, SpeedDialModule, ToastModule, RouterModule],
+    template: `
+        <app-docsectiontext>
+            <p>When <i>type</i> is defined as <i>semi-circle</i>, items are displayed in a half-circle around the button.</p>
+        </app-docsectiontext>
+        <div class="card">
+            <div style="position: relative; height: 500px">
+                <p-toast />
+                <p-speeddial [model]="items" [radius]="80" type="semi-circle" direction="down" [style]="{ position: 'absolute', left: 'calc(50% - 2rem)', top: 0 }" />
+                <p-speeddial [model]="items" [radius]="80" type="semi-circle" direction="right" [style]="{ position: 'absolute', top: 'calc(50% - 2rem)', left: 0 }" />
+                <p-speeddial [model]="items" [radius]="80" type="semi-circle" direction="left" [style]="{ position: 'absolute', top: 'calc(50% - 2rem)', right: 0 }" />
+                <p-speeddial [model]="items" [radius]="80" type="semi-circle" direction="up" [style]="{ position: 'absolute', left: 'calc(50% - 2rem)', bottom: 0 }" />
+            </div>
+        </div>
+        <app-code></app-code>
+    `,
+    providers: [MessageService]
+})
+export class SemiCircleDoc implements OnInit {
+    private messageService = inject(MessageService);
+
+    items: MenuItem[] | undefined;
+
+    ngOnInit() {
+        this.items = [
+            {
+                icon: 'pi pi-pencil',
+                command: () => {
+                    this.messageService.add({ severity: 'info', summary: 'Add', detail: 'Data Added' });
+                }
+            },
+            {
+                icon: 'pi pi-refresh',
+                command: () => {
+                    this.messageService.add({ severity: 'success', summary: 'Update', detail: 'Data Updated' });
+                }
+            },
+            {
+                icon: 'pi pi-trash',
+                command: () => {
+                    this.messageService.add({ severity: 'error', summary: 'Delete', detail: 'Data Deleted' });
+                }
+            },
+            {
+                icon: 'pi pi-upload',
+                routerLink: ['/fileupload']
+            },
+            {
+                icon: 'pi pi-external-link',
+                target: '_blank',
+                url: 'https://angular.dev'
+            }
+        ];
+    }
+}

@@ -17,122 +17,6 @@
                 }
             }
         },
-        "showcase": {
-            "projectType": "application",
-            "root": "apps/showcase",
-            "sourceRoot": "apps/showcase",
-            "prefix": "app",
-            "schematics": {
-                "@schematics/angular:component": {
-                    "style": "scss"
-                }
-            },
-            "architect": {
-                "build": {
-                    "builder": "@angular/build:application",
-                    "options": {
-                        "outputPath": "apps/showcase/dist/showcase",
-                        "index": "apps/showcase/index.html",
-                        "browser": "apps/showcase/app/main.ts",
-                        "tsConfig": "apps/showcase/tsconfig.json",
-                        "inlineStyleLanguage": "scss",
-                        "assets": [
-                            "apps/showcase/assets",
-                            {
-                                "glob": "**/*",
-                                "input": "apps/showcase/public",
-                                "output": "/"
-                            }
-                        ],
-                        "stylePreprocessorOptions": {
-                            "sass": {
-                                "silenceDeprecations": [
-                                    "import"
-                                ]
-                            }
-                        },
-                        "styles": [
-                            "apps/showcase/assets/styles/global.scss"
-                        ],
-                        "scripts": [
-                            "./node_modules/prismjs/prism.js",
-                            "./node_modules/prismjs/components/prism-typescript.js",
-                            "./node_modules/prismjs/components/prism-scss.js",
-                            "./node_modules/prismjs/components/prism-bash.js"
-                        ],
-                        "allowedCommonJsDependencies": [
-                            "chart.js",
-                            "jspdf-autotable",
-                            "file-saver",
-                            "jspdf",
-                            "quill",
-                            "quill-delta",
-                            "core-js",
-                            "raf",
-                            "rgbcolor"
-                        ]
-                    },
-                    "configurations": {
-                        "production": {
-                            "outputHashing": "all",
-                            "outputMode": "static",
-                            "server": "apps/showcase/server/main.server.ts"
-                        },
-                        "development": {
-                            "optimization": false,
-                            "extractLicenses": false,
-                            "sourceMap": false,
-                            "namedChunks": false,
-                            "fileReplacements": [
-                                {
-                                    "replace": "apps/showcase/environments/environment.ts",
-                                    "with": "apps/showcase/environments/environment.development.ts"
-                                }
-                            ]
-                        },
-                        "development-ssr": {
-                            "optimization": false,
-                            "extractLicenses": false,
-                            "sourceMap": false,
-                            "namedChunks": false,
-                            "fileReplacements": [
-                                {
-                                    "replace": "apps/showcase/environments/environment.ts",
-                                    "with": "apps/showcase/environments/environment.development.ts"
-                                }
-                            ],
-                            "outputMode": "static",
-                            "server": "apps/showcase/server/main.server.ts"
-                        }
-                    },
-                    "defaultConfiguration": "production"
-                },
-                "serve": {
-                    "builder": "@angular/build:dev-server",
-                    "options": {
-                        "port": 4200
-                    },
-                    "configurations": {
-                        "production": {
-                            "buildTarget": "showcase:build:production"
-                        },
-                        "development": {
-                            "buildTarget": "showcase:build:development"
-                        },
-                        "development-ssr": {
-                            "buildTarget": "showcase:build:development-ssr"
-                        }
-                    },
-                    "defaultConfiguration": "development"
-                },
-                "extract-i18n": {
-                    "builder": "@angular/build:extract-i18n",
-                    "options": {
-                        "buildTarget": "showcase:build"
-                    }
-                }
-            }
-        },
         "docs": {
             "projectType": "application",
             "root": "apps/docs",
@@ -169,6 +53,8 @@
                             "node_modules/@fontsource/roboto/700.css",
                             "node_modules/primeicons/primeicons.css",
                             "apps/docs/src/styles/tailwind.css",
+                            "node_modules/quill/dist/quill.snow.css",
+                            "apps/docs/src/styles/flags.css",
                             "apps/docs/src/styles.scss"
                         ],
                         "stylePreprocessorOptions": {
@@ -188,6 +74,12 @@
                             "core-js",
                             "raf",
                             "rgbcolor"
+                        ],
+                        "scripts": [
+                            "node_modules/prismjs/prism.js",
+                            "node_modules/prismjs/components/prism-typescript.js",
+                            "node_modules/prismjs/components/prism-scss.js",
+                            "node_modules/prismjs/components/prism-bash.js"
                         ]
                     },
                     "configurations": {
@@ -196,8 +88,8 @@
                             "budgets": [
                                 {
                                     "type": "initial",
-                                    "maximumWarning": "900kB",
-                                    "maximumError": "1.5MB"
+                                    "maximumWarning": "1.2MB",
+                                    "maximumError": "1.6MB"
                                 },
                                 {
                                     "type": "anyComponentStyle",

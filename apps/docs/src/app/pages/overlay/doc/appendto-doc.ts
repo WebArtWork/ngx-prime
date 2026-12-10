@@ -1,0 +1,14 @@
+import { Component } from '@angular/core';
+import { AppCode } from '@/app/shared/doc/app.code';
+import { AppDocSectionText } from '@/app/shared/doc/app.docsectiontext';
+
+@Component({
+    selector: 'app-appendto-doc',
+    standalone: true,
+    imports: [AppCode, AppDocSectionText],
+    template: ` <app-docsectiontext>
+            <p>Overlay can be mounted into its location, body or DOM element instance using this option.</p>
+        </app-docsectiontext>
+        <app-code [hideToggleCode]="true"></app-code>`
+})
+export class AppendToDoc {}

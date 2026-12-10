@@ -1,7 +1,7 @@
 @import 'tailwindcss/theme.css';
 @import 'tailwindcss/preflight.css';
 @import 'tailwindcss/utilities.css';
-@import './tailwind-prime/index.css';
+@import '@wawjs/css-prime-tailwind';
 
 @source '../app';
 

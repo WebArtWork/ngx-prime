@@ -1,0 +1,39 @@
+import { AppDocPtViewer } from '@/app/shared/doc/app.docptviewer';
+
+import { Component } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { Listbox } from '@wawjs/ngx-prime/listbox';
+
+interface City {
+    name: string;
+    code: string;
+}
+
+@Component({
+    selector: 'app-listbox-pt-viewer',
+    standalone: true,
+    imports: [AppDocPtViewer, Listbox, FormsModule],
+    template: `
+        <app-docptviewer [docs]="docs">
+            <p-listbox [(ngModel)]="selectedCity" [options]="cities" [multiple]="true" [checkbox]="true" [filter]="true" optionLabel="name" class="w-full md:w-56" />
+        </app-docptviewer>
+    `
+})
+export class PTViewer {
+    cities: City[] = [
+        { name: 'New York', code: 'NY' },
+        { name: 'Rome', code: 'RM' },
+        { name: 'London', code: 'LDN' },
+        { name: 'Istanbul', code: 'IST' },
+        { name: 'Paris', code: 'PRS' }
+    ];
+
+    selectedCity!: City;
+
+    docs = [
+        {
+            data: 'Listbox',
+            key: 'Listbox'
+        }
+    ];
+}

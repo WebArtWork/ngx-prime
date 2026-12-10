@@ -1,0 +1,30 @@
+import { AppDocPtViewer } from '@/app/shared/doc/app.docptviewer';
+
+import { Component } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { FloatLabelModule } from '@wawjs/ngx-prime/floatlabel';
+import { InputTextModule } from '@wawjs/ngx-prime/inputtext';
+
+@Component({
+    selector: 'app-floatlabel-pt-viewer',
+    standalone: true,
+    imports: [FormsModule, AppDocPtViewer, FloatLabelModule, InputTextModule],
+    template: `
+        <app-docptviewer [docs]="docs">
+            <p-floatlabel>
+                <input pInputText id="username" [(ngModel)]="value" autocomplete="off" />
+                <label for="username">Username</label>
+            </p-floatlabel>
+        </app-docptviewer>
+    `
+})
+export class PTViewer {
+    value: string | null = null;
+
+    docs = [
+        {
+            data: 'FloatLabel',
+            key: 'FloatLabel'
+        }
+    ];
+}

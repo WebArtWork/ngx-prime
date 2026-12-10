@@ -1,0 +1,26 @@
+import { Component } from '@angular/core';
+import { AppCode } from '@/app/shared/doc/app.code';
+import { AppDocSectionText } from '@/app/shared/doc/app.docsectiontext';
+import { ChipModule } from '@wawjs/ngx-prime/chip';
+
+@Component({
+    selector: 'app-basic-doc',
+    standalone: true,
+    imports: [AppCode, AppDocSectionText, ChipModule],
+    template: `
+        <app-docsectiontext>
+            <p>
+                A basic chip with a text is created with the <i>label</i> property. In addition when <i>removable</i> is added, a delete icon is displayed to remove a chip, the optional <i>onRemove</i> event is available to get notified when a chip
+                is hidden.
+            </p>
+        </app-docsectiontext>
+        <div class="card flex items-center gap-2 flex-wrap">
+            <p-chip label="Action" />
+            <p-chip label="Comedy" />
+            <p-chip label="Mystery" />
+            <p-chip label="Thriller" [removable]="true" />
+        </div>
+        <app-code></app-code>
+    `
+})
+export class BasicDoc {}

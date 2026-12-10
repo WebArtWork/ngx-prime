@@ -1,0 +1,25 @@
+import { Component } from '@angular/core';
+import { MessageModule } from '@wawjs/ngx-prime/message';
+import { AppCodeModule } from '@/app/shared/doc/app.code';
+import { AppDocSectionText } from '@/app/shared/doc/app.docsectiontext';
+
+@Component({
+    selector: 'app-severity-doc',
+    standalone: true,
+    imports: [MessageModule, AppCodeModule, AppDocSectionText],
+    template: `
+        <app-docsectiontext>
+            <p>The <i>severity</i> option specifies the type of the message.</p>
+        </app-docsectiontext>
+        <div class="card flex flex-wrap gap-4 justify-center">
+            <p-message severity="success">Success Message</p-message>
+            <p-message severity="info">Info Message</p-message>
+            <p-message severity="warn">Warn Message</p-message>
+            <p-message severity="error">Error Message</p-message>
+            <p-message severity="secondary">Secondary Message</p-message>
+            <p-message severity="contrast">Contrast Message</p-message>
+        </div>
+        <app-code></app-code>
+    `
+})
+export class SeverityDoc {}

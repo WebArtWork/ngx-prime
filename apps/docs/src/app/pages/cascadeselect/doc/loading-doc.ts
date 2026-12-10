@@ -1,0 +1,20 @@
+import { Component } from '@angular/core';
+import { CascadeSelectModule } from '@wawjs/ngx-prime/cascadeselect';
+import { AppCode } from '@/app/shared/doc/app.code';
+import { AppDocSectionText } from '@/app/shared/doc/app.docsectiontext';
+
+@Component({
+    selector: 'app-loading-doc',
+    standalone: true,
+    imports: [CascadeSelectModule, AppCode, AppDocSectionText],
+    template: `
+        <app-docsectiontext>
+            <p>Loading state can be used <i>loading</i> property.</p>
+        </app-docsectiontext>
+        <div class="card flex justify-center">
+            <p-cascadeselect [loading]="true" [style]="{ minWidth: '14rem' }" placeholder="Loading..." />
+        </div>
+        <app-code></app-code>
+    `
+})
+export class LoadingDoc {}

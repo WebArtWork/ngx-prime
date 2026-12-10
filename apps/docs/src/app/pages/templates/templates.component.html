@@ -1,0 +1,28 @@
+<div>
+    <div class="doc-intro">
+        <h1>Templates</h1>
+        <p>Free, open source application templates built on ngx-prime by Web Art Work. Start from one and make it your own.</p>
+    </div>
+
+    <div class="grid grid-cols-12 gap-4">
+        @for (template of templates; track template.name) {
+            <div class="col-span-12 lg:col-span-6 xl:col-span-4">
+                <div class="card mb-0 h-full flex flex-col">
+                    <img [alt]="template.name" [src]="template.image" width="1280" height="800" loading="lazy" class="w-full h-auto rounded" />
+                    <h2 class="text-xl font-semibold mt-4 mb-2">{{ template.name }}</h2>
+                    <p class="leading-normal flex-1">{{ template.description }}</p>
+                    <div class="flex gap-4 mt-4">
+                        @if (template.preview) {
+                            <a pButton [href]="template.preview" class="flex-1" rel="noopener noreferrer" target="_blank">
+                                <span pButtonLabel class="whitespace-nowrap">Preview</span>
+                            </a>
+                        }
+                        <a pButton [href]="template.source" outlined class="flex-1" rel="noopener noreferrer" target="_blank">
+                            <span pButtonLabel class="whitespace-nowrap">Source</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>

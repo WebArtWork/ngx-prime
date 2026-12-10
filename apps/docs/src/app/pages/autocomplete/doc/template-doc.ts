@@ -1,0 +1,71 @@
+import { CountryService } from '@/app/feature/demo-data/countryservice';
+import { Component, OnInit, inject } from '@angular/core';
+
+import { FormsModule } from '@angular/forms';
+import { AutoCompleteModule } from '@wawjs/ngx-prime/autocomplete';
+import { ButtonModule } from '@wawjs/ngx-prime/button';
+import { AppDocSectionText } from '@/app/shared/doc/app.docsectiontext';
+import { AppCode } from '@/app/shared/doc/app.code';
+
+interface AutoCompleteCompleteEvent {
+    originalEvent: Event;
+    query: string;
+}
+
+@Component({
+    selector: 'app-template-doc',
+    standalone: true,
+    imports: [FormsModule, AutoCompleteModule, ButtonModule, AppDocSectionText, AppCode],
+    template: ` <app-docsectiontext>
+            <p>AutoComplete offers multiple templates for customization through templating.</p>
+        </app-docsectiontext>
+        <div class="card flex justify-center">
+            <p-autocomplete [(ngModel)]="selectedCountryAdvanced" [suggestions]="filteredCountries" (completeMethod)="filterCountry($event)" optionLabel="name">
+                <ng-template let-country #item>
+                    <div class="flex items-center gap-2">
+                        <img src="/images/flag/placeholder.svg" [class]="'flag flag-' + country.code.toLowerCase()" style="width: 18px" />
+                        <div>{{ country.name }}</div>
+                    </div>
+                </ng-template>
+                <ng-template #header>
+                    <div class="font-medium px-3 py-2">Available Countries</div>
+                </ng-template>
+                <ng-template #footer>
+                    <div class="px-3 py-3">
+                        <p-button label="Add New" fluid severity="secondary" text size="small" icon="pi pi-plus" />
+                    </div>
+                </ng-template>
+            </p-autocomplete>
+        </div>
+        <app-code></app-code>`
+})
+export class TemplateDoc implements OnInit {
+    private countryService = inject(CountryService);
+
+    countries: any[] | undefined;
+
+    selectedCountryAdvanced: any[] | undefined;
+
+    filteredCountries: any[] | undefined;
+
+    ngOnInit() {
+        this.countryService.getCountries().then((countries) => {
+            this.countries = countries;
+        });
+    }
+
+    filterCountry(event: AutoCompleteCompleteEvent) {
+        let filtered: any[] = [];
+        let query = event.query;
+
+        for (let i = 0; i < (this.countries as any[]).length; i++) {
+            let country = (this.countries as any[])[i];
+
+            if (country.name.toLowerCase().indexOf(query.toLowerCase()) == 0) {
+                filtered.push(country);
+            }
+        }
+
+        this.filteredCountries = filtered;
+    }
+}

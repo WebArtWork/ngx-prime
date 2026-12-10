@@ -1,0 +1,24 @@
+import { Component } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { InputMaskModule } from '@wawjs/ngx-prime/inputmask';
+import { InputText } from '@wawjs/ngx-prime/inputtext';
+import { AppCodeModule } from '@/app/shared/doc/app.code';
+import { AppDocSectionText } from '@/app/shared/doc/app.docsectiontext';
+
+@Component({
+    selector: 'app-slotchar-doc',
+    standalone: true,
+    imports: [FormsModule, InputMaskModule, InputText, AppCodeModule, AppDocSectionText],
+    template: `
+        <app-docsectiontext>
+            <p>Default placeholder for a mask is underscore that can be customized using <i>slotChar</i> property.</p>
+        </app-docsectiontext>
+        <div class="card flex justify-center">
+            <input pInputText [(ngModel)]="value" pInputMask="99/99/9999" placeholder="99/99/9999" slotChar="mm/dd/yyyy" />
+        </div>
+        <app-code></app-code>
+    `
+})
+export class SlotCharDoc {
+    value: string | undefined;
+}

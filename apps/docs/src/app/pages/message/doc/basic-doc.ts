@@ -1,0 +1,20 @@
+import { Component } from '@angular/core';
+import { MessageModule } from '@wawjs/ngx-prime/message';
+import { AppCodeModule } from '@/app/shared/doc/app.code';
+import { AppDocSectionText } from '@/app/shared/doc/app.docsectiontext';
+
+@Component({
+    selector: 'app-basic-doc',
+    standalone: true,
+    imports: [MessageModule, AppCodeModule, AppDocSectionText],
+    template: `
+        <app-docsectiontext>
+            <p>Message component requires a content to display.</p>
+        </app-docsectiontext>
+        <div class="card">
+            <p-message>Message Content</p-message>
+        </div>
+        <app-code></app-code>
+    `
+})
+export class BasicDoc {}

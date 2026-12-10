@@ -1,0 +1,55 @@
+import { AppDocPtViewer } from '@/app/shared/doc/app.docptviewer';
+
+import { Component } from '@angular/core';
+import { MenuModule } from '@wawjs/ngx-prime/menu';
+
+@Component({
+    selector: 'app-menu-pt-viewer',
+    standalone: true,
+    imports: [AppDocPtViewer, MenuModule],
+    template: `
+        <app-docptviewer [docs]="docs">
+            <p-menu [model]="items" />
+        </app-docptviewer>
+    `
+})
+export class PTViewer {
+    items = [
+        {
+            label: 'Documents',
+            items: [
+                {
+                    label: 'New',
+                    icon: 'pi pi-plus'
+                },
+                {
+                    label: 'Search',
+                    icon: 'pi pi-search'
+                }
+            ]
+        },
+        {
+            separator: true
+        },
+        {
+            label: 'Profile',
+            items: [
+                {
+                    label: 'Settings',
+                    icon: 'pi pi-cog'
+                },
+                {
+                    label: 'Logout',
+                    icon: 'pi pi-sign-out'
+                }
+            ]
+        }
+    ];
+
+    docs = [
+        {
+            data: 'Menu',
+            key: 'Menu'
+        }
+    ];
+}

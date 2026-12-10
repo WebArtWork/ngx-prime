@@ -1,0 +1,14 @@
+import { Component } from '@angular/core';
+import { AppDocSectionText } from '@/app/shared/doc/app.docsectiontext';
+
+@Component({
+    selector: 'app-font-doc',
+    standalone: true,
+    imports: [AppDocSectionText],
+    template: `
+        <app-docsectiontext>
+            <p>There is no design for fonts as UI components inherit their font settings from the application.</p>
+        </app-docsectiontext>
+    `
+})
+export class FontDoc {}
