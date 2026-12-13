@@ -70,6 +70,12 @@ Useful commands:
 
 The documentation site deploys to GitHub Pages from `master`.
 
+### Releases
+
+Every change ships through a pull request with a changeset. Merging the "chore(release): publish" pull
+request that Changesets opens publishes the packages to npm with provenance, tags them and creates a GitHub
+release per package. See [CONTRIBUTING.md](CONTRIBUTING.md).
+
 ### Origin & attribution
 
 * Based on [ngx-prime v21.1.9](https://github.com/primefaces/ngx-prime).
