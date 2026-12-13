@@ -6,3 +6,7 @@ const { __dirname, __workspace, OUTPUT_DIR } = resolvePath(import.meta.url);
 
 fs.copySync(path.resolve(__dirname, '../README.md'), `${OUTPUT_DIR}/README.md`);
 fs.copySync(path.resolve(__workspace, './LICENSE.md'), `${OUTPUT_DIR}/LICENSE`);
+
+// Written by Changesets; missing until the first release from a pull request.
+const changelog = path.resolve(__dirname, '../CHANGELOG.md');
+if (fs.existsSync(changelog)) fs.copySync(changelog, `${OUTPUT_DIR}/CHANGELOG.md`);

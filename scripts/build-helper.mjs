@@ -38,7 +38,7 @@ export function updatePackageJson(localPackageJson, callback) {
     const packageJson = JSON.parse(fs.readFileSync(path.resolve(__workspace, './package.json'), { encoding: 'utf8', flag: 'r' }));
     const pkg = JSON.parse(fs.readFileSync(localPackageJson, { encoding: 'utf8', flag: 'r' }));
 
-    pkg.version = packageJson.version;
+    // The version is not copied from the root: every package has its own, written by Changesets.
     pkg.author = packageJson.author;
     pkg.homepage = packageJson.homepage;
     pkg.license = packageJson.license;
