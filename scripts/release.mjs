@@ -44,7 +44,7 @@ const _run = (command, args, options = {}) => {
 
 const _npm = _isWindows ? 'npm.cmd' : 'npm';
 
-const _readJson = (file) => JSON.parse(readFileSync(path.join(_rootDir, file), 'utf8').replace(/^﻿/, ''));
+const _readJson = (file) => JSON.parse(readFileSync(path.join(_rootDir, file), 'utf8').replace(/^\uFEFF/, ''));
 
 const _isPublished = (name, version) => {
     const result = _run(_npm, ['view', `${name}@${version}`, 'version']);
