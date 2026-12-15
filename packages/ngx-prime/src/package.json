@@ -28,19 +28,21 @@
     },
     "files": [
         "README.md",
+        "AI.md",
+        "BREAKING.md",
         "CHANGELOG.md",
         "LICENSE",
         "fesm2022",
         "types"
     ],
     "peerDependencies": {
-        "@angular/aria": ">=22.0.0",
-        "@angular/cdk": ">=22.0.0",
-        "@angular/common": ">=22.0.0",
-        "@angular/core": ">=22.0.0",
-        "@angular/forms": ">=22.0.0",
-        "@angular/router": ">=22.0.0",
-        "@angular/platform-browser": ">=22.0.0",
+        "@angular/aria": "^22.0.0",
+        "@angular/cdk": "^22.0.0",
+        "@angular/common": "^22.0.0",
+        "@angular/core": "^22.0.0",
+        "@angular/forms": "^22.0.0",
+        "@angular/router": "^22.0.0",
+        "@angular/platform-browser": "^22.0.0",
         "rxjs": "^6.0.0 || ^7.8.1"
     },
     "dependencies": {
