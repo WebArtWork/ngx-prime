@@ -72,4 +72,13 @@ describe('Listbox with PrimeNG markup', () => {
         await fixture.whenStable();
         expect((fixture.componentInstance.selected as City[]).length).toBe(3);
     });
+
+    it('does not change the value with Shift+Arrow range selection when readonly', async () => {
+        const { fixture, list } = await render(true, true);
+        list.dispatchEvent(new FocusEvent('focus'));
+        list.dispatchEvent(new KeyboardEvent('keydown', { code: 'ArrowDown', shiftKey: true, bubbles: true, cancelable: true }));
+        list.dispatchEvent(new KeyboardEvent('keydown', { code: 'ArrowDown', shiftKey: true, bubbles: true, cancelable: true }));
+        await fixture.whenStable();
+        expect(fixture.componentInstance.selected).toBeUndefined();
+    });
 });

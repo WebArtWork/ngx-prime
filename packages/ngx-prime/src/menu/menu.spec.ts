@@ -17,6 +17,22 @@ class Host {
     ];
 }
 
+// PrimeNG Menu markup with a custom item template made of plain text.
+@Component({
+    imports: [MenuModule],
+    template: `
+        <p-menu [model]="items">
+            <ng-template #item let-item
+                ><span class="custom">{{ item.label }}</span></ng-template
+            >
+        </p-menu>
+    `
+})
+class TemplateHost {
+    clicked: string[] = [];
+    items: MenuItem[] = [{ label: 'New', command: () => this.clicked.push('New') }];
+}
+
 async function render() {
     TestBed.configureTestingModule({ providers: [provideZonelessChangeDetection()] });
     const fixture = TestBed.createComponent(Host);
@@ -58,6 +74,21 @@ describe('Menu with PrimeNG markup', () => {
         const { fixture, items } = await render();
         (items[0].querySelector('a') as HTMLElement).click();
         await fixture.whenStable();
+        expect(fixture.componentInstance.clicked).toEqual(['New']);
+    });
+
+    it('runs the command with Enter when a custom item template has no link', async () => {
+        TestBed.configureTestingModule({ providers: [provideZonelessChangeDetection()] });
+        const fixture = TestBed.createComponent(TemplateHost);
+        await fixture.whenStable();
+        const list = fixture.nativeElement.querySelector('[role="menu"]') as HTMLElement;
+
+        list.focus();
+        list.dispatchEvent(new FocusEvent('focus'));
+        await fixture.whenStable();
+        key(list, 'Enter');
+        await fixture.whenStable();
+
         expect(fixture.componentInstance.clicked).toEqual(['New']);
     });
 });

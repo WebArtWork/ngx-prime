@@ -7,3 +7,5 @@ Accordion, Tabs, Listbox, Menu and Toolbar have the PrimeNG API and behavior aga
 `@angular/aria` is now an optional peer dependency: PrimeNG apps install without it, and only the native `pSelectButton` directive needs it.
 
 Accordion now emits `onOpen` and `onClose` when a header is toggled with Enter, Space or `selectOnFocus`, and no longer blocks arrow, Home and End keys typed in panel content. A readonly multiple Listbox ignores Ctrl+A.
+
+A readonly Listbox also ignores Shift+Arrow range selection, and Enter or Space runs a Menu item whose custom template has no link.

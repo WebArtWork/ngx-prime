@@ -1109,6 +1109,10 @@ export class Listbox extends BaseEditableHolder<ListBoxPassThrough> {
     }
 
     onOptionSelectRange(event, start = -1, end = -1) {
+        if (this.readonly()) {
+            return;
+        }
+
         start === -1 && (start = this.findNearestSelectedOptionIndex(end, true));
         end === -1 && (end = this.findNearestSelectedOptionIndex(start));
 

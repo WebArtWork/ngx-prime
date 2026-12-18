@@ -755,7 +755,10 @@ export class Menu extends BaseComponent<MenuPassThrough> {
         const anchorElement = element && (<any>findSingle(element, '[data-pc-section="itemlink"]') || findSingle(element, 'a,button'));
 
         this.popup() && focus(this.target);
-        anchorElement ? anchorElement.click() : element && element.click();
+        // A custom #item template may have no link: click the content, where MenuItemContent listens.
+        const target = anchorElement || (element && (findSingle(element, '[data-pc-section="itemcontent"]') || element));
+
+        target?.click();
 
         event.preventDefault();
     }
