@@ -11,7 +11,7 @@ interface City {
 // PrimeNG Listbox markup with ngModel.
 @Component({
     imports: [ListboxModule, FormsModule],
-    template: `<p-listbox [options]="cities" [(ngModel)]="selected" optionLabel="name" [multiple]="multiple" [readonly]="readonly" />`
+    template: `<p-listbox [options]="cities" [(ngModel)]="selected" optionLabel="name" [multiple]="multiple" [readonly]="readonly" [selectOnFocus]="selectOnFocus" />`
 })
 class Host {
     cities: City[] = [
@@ -22,6 +22,7 @@ class Host {
     selected: City | City[] | undefined;
     multiple = false;
     readonly = false;
+    selectOnFocus = false;
 }
 
 async function render(multiple = false, readonly = false) {
@@ -80,5 +81,19 @@ describe('Listbox with PrimeNG markup', () => {
         list.dispatchEvent(new KeyboardEvent('keydown', { code: 'ArrowDown', shiftKey: true, bubbles: true, cancelable: true }));
         await fixture.whenStable();
         expect(fixture.componentInstance.selected).toBeUndefined();
+    });
+
+    it('selects a clicked option once when selectOnFocus is set', async () => {
+        TestBed.configureTestingModule({ providers: [provideZonelessChangeDetection()] });
+        const fixture = TestBed.createComponent(Host);
+        fixture.componentInstance.selectOnFocus = true;
+        await fixture.whenStable();
+        const options = Array.from(fixture.nativeElement.querySelectorAll('[role="option"]')) as HTMLElement[];
+
+        options[1].dispatchEvent(new MouseEvent('mousedown', { bubbles: true }));
+        options[1].click();
+        await fixture.whenStable();
+
+        expect(fixture.componentInstance.selected).toEqual({ name: 'Rome', code: 'RM' });
     });
 });
