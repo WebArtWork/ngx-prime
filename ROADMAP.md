@@ -10,6 +10,40 @@ Source: Angular 22 conformance audit (Angular CLI MCP `get_best_practices` /
 `search_documentation`, cross-referenced against a pattern census of the working
 tree). No code was changed as part of that audit.
 
+## Owner rule: PrimeNG API and design stay (2026-12-19)
+
+ngx-prime keeps the PrimeNG component API, markup and design, so an app moves from PrimeNG by changing
+its imports. Every item below follows that rule: a change may add inputs, outputs, directives or
+Signal Forms support, but it never removes or renames an input, never makes an input required, never
+narrows an input type and never changes the look. A change that cannot keep that promise waits for the
+next Angular major and goes into `BREAKING.md` first.
+
+What this rule changed (pull request `fix/primeng-api-accordion-tabs`, released as 22.0.9):
+
+- The `@angular/aria` rewrites of Accordion, Tabs, Listbox, Menu and Toolbar (22.0.6 to 22.0.8) broke
+  PrimeNG markup (`[panel]` required on `p-accordion-header`, string-only tab values, `selectOnFocus`
+  removed) and looped Listbox change detection. They are PrimeNG's again; the 22.0.x accordion markup
+  still compiles and is deprecated. `pSelectButton` (`nativeselectbutton.ts`) keeps `@angular/aria`,
+  since it is an ngx-prime addition with no PrimeNG API to keep.
+- Vitest specs (`npm test`, run in CI) mount each component with markup copied from the PrimeNG docs.
+  Every component touched by a later change gets one, so CI catches an API break.
+- Six strict TypeScript checks are on in the library.
+
+### Open work, in order
+
+1. **Specs for every component** with PrimeNG markup, starting with the composite widgets of the
+   accessibility plan below (select, multiselect, autocomplete, cascadeselect, tree, treeselect, table,
+   treetable, the menus, orderlist, picklist, dataview).
+2. **`noImplicitAny` and `strictPropertyInitialization`** (1068 and 88 errors on 2026-12-19), component by
+   component with real types, never `any`. Then `strict: true` and `strictTemplates` in the library and
+   the docs app. These checks would have caught the Tab Home/End bug (a signal read as a property).
+3. **Accessibility Part B**, per component, with its spec: keyboard, focus, names and states checked
+   against WAI-ARIA APG, keeping the PrimeNG DOM. Part A (`@angular/aria`) is used only where a component
+   keeps its API and markup; it is no goal by itself.
+4. **Hydration of the docs demo sections** (`ngSkipHydration` on `app-docsection`).
+5. **Admin templates** (`ngx-prime-default`, `ngx-prime-butterfly`, `ngx-prime-sakai`) to the App ITKP
+   rules (`../AGENTS.md`), after `ngx-default`, `ngx-bos` and `ngx-horeca` are aligned.
+
 ## Already conformant (no action needed)
 
 - Standalone components throughout â€” no `NgModule`-based components, and
@@ -2430,6 +2464,9 @@ of a CDK/`@angular/aria` primitive. Most interactive widgets already have
 `timeline`, `inputotp`.
 
 ### Part A â€” adopt `@angular/aria` (headless WAI-ARIA pattern directives)
+
+> 2026-12-19: Part A is subject to the owner rule at the top of this file. The rewrites of Accordion,
+> Tabs, Listbox, Menu and Toolbar onto `@angular/aria` were reverted because they changed the PrimeNG API.
 
 `npm install @angular/aria`. Provides headless directives implementing
 common WAI-ARIA APG patterns (keyboard interaction, ARIA attributes, focus

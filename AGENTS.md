@@ -6,6 +6,11 @@
 continuation of the MIT-licensed PrimeNG v21 codebase; styles and themes come from `@wawjs/css-prime-*`
 (`../css-prime`).
 
+**PrimeNG API and design stay (owner rule 2026-12-19).** Apps move from PrimeNG by changing imports, so a
+change never removes or renames an input, makes one required, narrows its type or changes the look. New
+inputs, outputs and directives are fine. Every component you change gets a spec with markup copied from
+the PrimeNG docs (`npm test`). Details: `ROADMAP.md`, "Owner rule".
+
 Rule order: `../../AGENTS.md`, then `../AGENTS.md` (App ITKP), then this file. Progress and open work:
 `../roadmap.md` ("ngx-prime state") and `ROADMAP.md` here.
 
@@ -16,7 +21,7 @@ a pull request, never merge the release pull request and never tag or publish by
 
 1. `git switch master && git pull`, then `git switch -c <type>/<topic>` (`fix/`, `feat/`, `docs/`,
    `chore/`).
-2. Make the change with its docs (package `README.md`, the docs site page). Run `npm run build:packages`,
+2. Make the change with its docs (package `README.md`, the docs site page). Run `npm test`, `npm run build:packages`,
    and `npm run build:docs` when the site changed, and `npm run format:check`.
 3. Write the changeset by hand as `.changeset/<topic>.md` (the interactive `npm run changeset` needs a
    terminal), one entry per changed package:
@@ -56,6 +61,6 @@ package build scripts no longer copy the root `package.json` version into the pa
 
 ## Checks before a commit
 
-`npm run format:check` and `npm run build:packages` pass, and a changeset is added for every package whose
+`npm run format:check`, `npm test` and `npm run build:packages` pass, and a changeset is added for every package whose
 shipped files changed. Husky runs Prettier on staged files and commitlint on the message. Never commit
 `node_modules`, `dist`, `.angular` or `.claude/settings.local.json`. `package-lock.json` is committed.
