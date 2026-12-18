@@ -1165,16 +1165,20 @@ export class Listbox extends BaseEditableHolder<ListBoxPassThrough> {
     }
 
     onOptionMouseDown(event: MouseEvent, index: number) {
-        // Only move the focus: the click that follows selects, so selectOnFocus does not select twice.
-        if (this.focusedOptionIndex() !== index) {
-            this.focusedOptionIndex.set(index);
-            this.scrollInView();
-        }
+        this.moveFocusWithPointer(index);
     }
 
     onOptionMouseEnter(event: MouseEvent, index: number) {
         if (this.focusOnHover() && this.focused) {
-            this.changeFocusedOptionIndex(event, index);
+            this.moveFocusWithPointer(index);
+        }
+    }
+
+    // The pointer only moves the focus: the click selects, so selectOnFocus never selects an option twice.
+    private moveFocusWithPointer(index: number) {
+        if (this.focusedOptionIndex() !== index) {
+            this.focusedOptionIndex.set(index);
+            this.scrollInView();
         }
     }
 

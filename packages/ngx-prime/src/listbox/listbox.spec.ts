@@ -96,4 +96,22 @@ describe('Listbox with PrimeNG markup', () => {
 
         expect(fixture.componentInstance.selected).toEqual({ name: 'Rome', code: 'RM' });
     });
+
+    it('selects a hovered and clicked option once when selectOnFocus is set', async () => {
+        TestBed.configureTestingModule({ providers: [provideZonelessChangeDetection()] });
+        const fixture = TestBed.createComponent(Host);
+        fixture.componentInstance.selectOnFocus = true;
+        await fixture.whenStable();
+        const list = fixture.nativeElement.querySelector('[role="listbox"]') as HTMLElement;
+        const options = Array.from(fixture.nativeElement.querySelectorAll('[role="option"]')) as HTMLElement[];
+
+        list.dispatchEvent(new FocusEvent('focus'));
+        await fixture.whenStable();
+        options[2].dispatchEvent(new MouseEvent('mouseenter'));
+        options[2].dispatchEvent(new MouseEvent('mousedown', { bubbles: true }));
+        options[2].click();
+        await fixture.whenStable();
+
+        expect(fixture.componentInstance.selected).toEqual({ name: 'London', code: 'LDN' });
+    });
 });
