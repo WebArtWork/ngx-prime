@@ -60,11 +60,6 @@
         "@angular/platform-browser": "^22.0.0",
         "rxjs": "^6.0.0 || ^7.8.1"
     },
-    "peerDependenciesMeta": {
-        "@angular/aria": {
-            "optional": true
-        }
-    },
     "dependencies": {
         "@wawjs/css-prime-styled": "^1.1.0",
         "@wawjs/css-prime-utils": "^1.1.0",
