@@ -1,4 +1,5 @@
 ---
+'@wawjs/ngx-prime': patch
 '@wawjs/ngx-prime-mcp': patch
 ---
 
