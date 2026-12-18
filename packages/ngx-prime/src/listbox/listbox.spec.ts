@@ -11,7 +11,7 @@ interface City {
 // PrimeNG Listbox markup with ngModel.
 @Component({
     imports: [ListboxModule, FormsModule],
-    template: `<p-listbox [options]="cities" [(ngModel)]="selected" optionLabel="name" [multiple]="multiple" />`
+    template: `<p-listbox [options]="cities" [(ngModel)]="selected" optionLabel="name" [multiple]="multiple" [readonly]="readonly" />`
 })
 class Host {
     cities: City[] = [
@@ -21,12 +21,14 @@ class Host {
     ];
     selected: City | City[] | undefined;
     multiple = false;
+    readonly = false;
 }
 
-async function render(multiple = false) {
+async function render(multiple = false, readonly = false) {
     TestBed.configureTestingModule({ providers: [provideZonelessChangeDetection()] });
     const fixture = TestBed.createComponent(Host);
     fixture.componentInstance.multiple = multiple;
+    fixture.componentInstance.readonly = readonly;
     await fixture.whenStable();
     const list = fixture.nativeElement.querySelector('[role="listbox"]') as HTMLElement;
     const options = Array.from(fixture.nativeElement.querySelectorAll('[role="option"]')) as HTMLElement[];
@@ -55,5 +57,19 @@ describe('Listbox with PrimeNG markup', () => {
         options[2].click();
         await fixture.whenStable();
         expect((fixture.componentInstance.selected as City[]).map((c) => c.code)).toEqual(['NY', 'LDN']);
+    });
+
+    it('does not select all with Ctrl+A when readonly', async () => {
+        const { fixture, list } = await render(true, true);
+        list.dispatchEvent(new KeyboardEvent('keydown', { code: 'KeyA', key: 'a', ctrlKey: true, bubbles: true, cancelable: true }));
+        await fixture.whenStable();
+        expect(fixture.componentInstance.selected).toBeUndefined();
+    });
+
+    it('selects all with Ctrl+A when not readonly', async () => {
+        const { fixture, list } = await render(true);
+        list.dispatchEvent(new KeyboardEvent('keydown', { code: 'KeyA', key: 'a', ctrlKey: true, bubbles: true, cancelable: true }));
+        await fixture.whenStable();
+        expect((fixture.componentInstance.selected as City[]).length).toBe(3);
     });
 });

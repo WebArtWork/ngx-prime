@@ -228,8 +228,8 @@ export class AccordionHeader extends BaseComponent<AccordionHeaderPassThrough> {
     }
 
     onFocus() {
-        if (!this.disabled() && this.pcAccordion.selectOnFocus()) {
-            this.changeActiveValue();
+        if (this.pcAccordion.selectOnFocus()) {
+            this.onClick();
         }
     }
 
@@ -324,9 +324,8 @@ export class AccordionHeader extends BaseComponent<AccordionHeaderPassThrough> {
     }
 
     private onEnterKey(event: KeyboardEvent) {
-        if (!this.disabled()) {
-            this.changeActiveValue();
-        }
+        // Same path as a click, so keyboard users also trigger onOpen and onClose.
+        this.onClick(event);
 
         event.preventDefault();
     }
@@ -493,6 +492,11 @@ export class Accordion extends BaseComponent<AccordionPassThrough> implements Bl
     _componentStyle = inject(AccordionStyle);
 
     onKeydown(event) {
+        // Keys typed in panel content (an input, a textarea) are not header navigation.
+        if (!(event.target as HTMLElement)?.closest?.('p-accordion-header, p-accordionheader')) {
+            return;
+        }
+
         switch (event.code) {
             case 'ArrowDown':
                 this.onTabArrowDownKey(event);

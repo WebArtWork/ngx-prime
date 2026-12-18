@@ -1329,6 +1329,11 @@ export class Listbox extends BaseEditableHolder<ListBoxPassThrough> {
 
             default:
                 if (this.multiple() && event.code === 'KeyA' && metaKey) {
+                    if (this.readonly()) {
+                        event.preventDefault();
+                        break;
+                    }
+
                     const value = this.visibleOptions()
                         .filter((option) => this.isValidOption(option))
                         .map((option) => this.getOptionValue(option));

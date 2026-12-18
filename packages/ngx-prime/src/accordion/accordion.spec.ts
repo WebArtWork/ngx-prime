@@ -14,7 +14,7 @@ import { AccordionModule } from '@wawjs/ngx-prime/accordion';
             </p-accordion-panel>
             <p-accordion-panel value="1">
                 <p-accordion-header>Header II</p-accordion-header>
-                <p-accordion-content>Content II</p-accordion-content>
+                <p-accordion-content><input id="field" /></p-accordion-content>
             </p-accordion-panel>
             <p-accordion-panel value="2" [disabled]="true">
                 <p-accordion-header>Header III</p-accordion-header>
@@ -124,6 +124,32 @@ describe('Accordion with PrimeNG markup', () => {
         key(headers[1], 'Enter');
         await fixture.whenStable();
         expect(expanded()).toEqual(['false', 'true', 'false']);
+    });
+    it('emits onOpen and onClose when a header is toggled with the keyboard', async () => {
+        const { fixture, headers } = await render(PrimeNgMarkupHost);
+        headers[1].focus();
+
+        key(headers[1], 'Enter');
+        await fixture.whenStable();
+
+        expect(fixture.componentInstance.opened).toEqual(['1']);
+        expect(fixture.componentInstance.closed).toEqual([]);
+
+        key(headers[1], 'Space');
+        await fixture.whenStable();
+
+        expect(fixture.componentInstance.closed).toEqual(['1']);
+    });
+
+    it('leaves arrow and Home/End keys alone inside panel content', async () => {
+        const { fixture } = await render(PrimeNgMarkupHost);
+        const input = fixture.nativeElement.querySelector('#field') as HTMLInputElement;
+
+        for (const code of ['ArrowDown', 'ArrowUp', 'Home', 'End']) {
+            const event = new KeyboardEvent('keydown', { code, bubbles: true, cancelable: true });
+            input.dispatchEvent(event);
+            expect(event.defaultPrevented).toBe(false);
+        }
     });
 });
 
