@@ -17,12 +17,12 @@ import { AppCode } from '@/app/shared/doc/app.code';
 export class DownloadDoc {
     code: Code = {
         command: `# Using npm
-npm install ngx-prime @wawjs/css-prime-themes
+npm install @wawjs/ngx-prime @wawjs/css-prime-themes
 
 # Using yarn
-yarn add ngx-prime @wawjs/css-prime-themes
+yarn add @wawjs/ngx-prime @wawjs/css-prime-themes
 
 # Using pnpm
-pnpm add ngx-prime @wawjs/css-prime-themes`
+pnpm add @wawjs/ngx-prime @wawjs/css-prime-themes`
     };
 }

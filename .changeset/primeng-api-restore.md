@@ -1,0 +1,5 @@
+---
+'@wawjs/ngx-prime': patch
+---
+
+Accordion, Tabs, Listbox, Menu and Toolbar have the PrimeNG API and behavior again, so PrimeNG markup works unchanged. `<p-accordion-header>` no longer needs `[panel]`, `p-tab` and `p-tabpanel` take number values again, and `selectOnFocus` is back on Accordion and Tabs. Apps written for 22.0.0 to 22.0.8 keep compiling: `[panel]`, `[disabled]` on the header and `#ref="ngAccordionPanel"` still work and are deprecated. The Listbox change-detection loop is gone, and `p-step-item` without a `p-step-panel` no longer throws.

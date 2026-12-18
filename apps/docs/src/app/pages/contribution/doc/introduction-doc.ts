@@ -10,8 +10,8 @@ import { Component } from '@angular/core';
     template: `
         <app-docsectiontext>
             <p>
-                ngx-prime is an open source Angular UI library maintained by <a href="https://webart.work" target="_blank" rel="noopener noreferrer">Web Art Work</a> and released under the MIT license. It is built on Angular 22 with signals, zoneless
-                change detection and <i>@angular/aria</i>, and its styles and themes come from the css-prime packages.
+                ngx-prime is an open source Angular UI library maintained by <a href="https://webart.work" target="_blank" rel="noopener noreferrer">Web Art Work</a> and released under the MIT license. It is built on Angular 22 with signals and
+                zoneless change detection, and its styles and themes come from the css-prime packages. It keeps the PrimeNG component API and design, so an app moves from PrimeNG by changing its imports.
             </p>
             <h3>Development Setup</h3>
             <p>To begin with, clone the ngx-prime repository from GitHub:</p>

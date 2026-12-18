@@ -14,6 +14,20 @@
                         "project": "packages/ngx-prime/src/ng-package.json",
                         "tsConfig": "packages/ngx-prime/tsconfig.json"
                     }
+                },
+                "test": {
+                    "builder": "@angular/build:unit-test",
+                    "options": {
+                        "buildTarget": "docs:build:development",
+                        "tsConfig": "packages/ngx-prime/tsconfig.spec.json",
+                        "runner": "vitest",
+                        "include": [
+                            "**/*.spec.ts"
+                        ],
+                        "setupFiles": [
+                            "packages/ngx-prime/test-setup.ts"
+                        ]
+                    }
                 }
             }
         },

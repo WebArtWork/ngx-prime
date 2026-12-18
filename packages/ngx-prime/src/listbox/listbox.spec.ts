@@ -1,0 +1,59 @@
+import { Component, provideZonelessChangeDetection } from '@angular/core';
+import { TestBed } from '@angular/core/testing';
+import { FormsModule } from '@angular/forms';
+import { ListboxModule } from '@wawjs/ngx-prime/listbox';
+
+interface City {
+    name: string;
+    code: string;
+}
+
+// PrimeNG Listbox markup with ngModel.
+@Component({
+    imports: [ListboxModule, FormsModule],
+    template: `<p-listbox [options]="cities" [(ngModel)]="selected" optionLabel="name" [multiple]="multiple" />`
+})
+class Host {
+    cities: City[] = [
+        { name: 'New York', code: 'NY' },
+        { name: 'Rome', code: 'RM' },
+        { name: 'London', code: 'LDN' }
+    ];
+    selected: City | City[] | undefined;
+    multiple = false;
+}
+
+async function render(multiple = false) {
+    TestBed.configureTestingModule({ providers: [provideZonelessChangeDetection()] });
+    const fixture = TestBed.createComponent(Host);
+    fixture.componentInstance.multiple = multiple;
+    await fixture.whenStable();
+    const list = fixture.nativeElement.querySelector('[role="listbox"]') as HTMLElement;
+    const options = Array.from(fixture.nativeElement.querySelectorAll('[role="option"]')) as HTMLElement[];
+    return { fixture, list, options };
+}
+
+describe('Listbox with PrimeNG markup', () => {
+    it('renders a listbox with one option per item and settles', async () => {
+        const { list, options } = await render();
+        expect(list).toBeTruthy();
+        expect(options.map((o) => o.textContent?.trim())).toEqual(['New York', 'Rome', 'London']);
+    });
+
+    it('writes the clicked option to ngModel and marks it selected', async () => {
+        const { fixture, options } = await render();
+        options[1].click();
+        await fixture.whenStable();
+        expect(fixture.componentInstance.selected).toEqual({ name: 'Rome', code: 'RM' });
+        expect(options[1].getAttribute('aria-selected')).toBe('true');
+    });
+
+    it('collects several options when multiple is set', async () => {
+        const { fixture, options, list } = await render(true);
+        expect(list.getAttribute('aria-multiselectable')).toBe('true');
+        options[0].click();
+        options[2].click();
+        await fixture.whenStable();
+        expect((fixture.componentInstance.selected as City[]).map((c) => c.code)).toEqual(['NY', 'LDN']);
+    });
+});

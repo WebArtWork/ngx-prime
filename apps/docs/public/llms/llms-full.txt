@@ -1,6 +1,6 @@
 # ngx-prime Documentation
 
-Generated: 2026-12-10
+Generated: 2026-12-18
 
 ---
 
@@ -742,7 +742,7 @@ Colors on a web page should aim a contrast ratio of at least 4.5:1 and consider 
 
 ## Conformance-
 
-Target ngx-prime's accessibility implementation target is: WCAG 2.2 Level AA &ndash; the success-criteria checklist components are implemented and reviewed against. EN 301 549 &ndash; the harmonised European ICT accessibility standard. The currently harmonised version is v3.2.1 (incorporating WCAG 2.1 AA); WCAG 2.2 AA is backward-compatible with 2.1 AA, so targeting it satisfies that baseline today and the newer v4.1.0 draft (which incorporates WCAG 2.2 AA directly) if it supersedes v3.2.1. WAI-ARIA Authoring Practices Guide (APG) &ndash; the reference for each composite widget's roles, states, and keyboard interaction pattern. The European Accessibility Act (Directive (EU) 2019/882) and the Web Accessibility Directive (Directive (EU) 2016/2102) are legislation, not technical specifications &ndash; ngx-prime aims to help applications satisfy them, rather than implementing them directly. Scope and disclaimer ngx-prime does not, by itself, make a consuming application legally compliant with WCAG, EN 301 549, the EAA, or the Web Accessibility Directive. Final compliance also depends on the consuming application's structure, content, configuration, and usage &ndash; for example, images still need meaningful alt text supplied by the application, custom compositions of components still need to be assembled correctly, and content authored inside a component (labels, descriptions, templates) is the application's responsibility. ngx-prime aims to support building conformant applications, not to guarantee conformance on its own. Current status An accessibility pass covering roughly 70 components is complete: missing accessible names, incorrect or missing ARIA roles/states/properties, keyboard-operability gaps, and several pre-existing correctness bugs (broken aria-describedby / aria-labelledby relationships, missing focus restoration on dialog/overlay close, and similar) have been identified and fixed. A further phase &ndash; migrating composite widgets such as tabs, select, menu, listbox, and tree onto Angular's official @angular/aria headless directive package &ndash; is planned but not yet started, pending test coverage this library does not currently have. See each component's own "Accessibility" documentation tab for what is and isn't covered for that specific component, and the project's own roadmap for the detailed, up-to-date phase-by-phase status. Reporting an issue If you find an accessibility issue in a specific component, please open an issue on the project's repository with the component name, the assistive technology/browser combination used, and the expected vs. actual behavior.
+Target ngx-prime's accessibility implementation target is: WCAG 2.2 Level AA &ndash; the success-criteria checklist components are implemented and reviewed against. EN 301 549 &ndash; the harmonised European ICT accessibility standard. The currently harmonised version is v3.2.1 (incorporating WCAG 2.1 AA); WCAG 2.2 AA is backward-compatible with 2.1 AA, so targeting it satisfies that baseline today and the newer v4.1.0 draft (which incorporates WCAG 2.2 AA directly) if it supersedes v3.2.1. WAI-ARIA Authoring Practices Guide (APG) &ndash; the reference for each composite widget's roles, states, and keyboard interaction pattern. The European Accessibility Act (Directive (EU) 2019/882) and the Web Accessibility Directive (Directive (EU) 2016/2102) are legislation, not technical specifications &ndash; ngx-prime aims to help applications satisfy them, rather than implementing them directly. Scope and disclaimer ngx-prime does not, by itself, make a consuming application legally compliant with WCAG, EN 301 549, the EAA, or the Web Accessibility Directive. Final compliance also depends on the consuming application's structure, content, configuration, and usage &ndash; for example, images still need meaningful alt text supplied by the application, custom compositions of components still need to be assembled correctly, and content authored inside a component (labels, descriptions, templates) is the application's responsibility. ngx-prime aims to support building conformant applications, not to guarantee conformance on its own. Current status An accessibility pass covering roughly 70 components is complete: missing accessible names, incorrect or missing ARIA roles/states/properties, keyboard-operability gaps, and several pre-existing correctness bugs (broken aria-describedby / aria-labelledby relationships, missing focus restoration on dialog/overlay close, and similar) have been identified and fixed. Composite widgets such as accordion, tabs, select, menu, listbox and tree keep the WAI-ARIA keyboard patterns of PrimeNG. ngx-prime adopts Angular's @angular/aria package only where it keeps the PrimeNG API and markup unchanged, so apps written for PrimeNG keep working. See each component's own "Accessibility" documentation tab for what is and isn't covered for that specific component, and the project's own roadmap for the detailed, up-to-date phase-by-phase status. Reporting an issue If you find an accessibility issue in a specific component, please open an issue on the project's repository with the component name, the assistive technology/browser combination used, and the expected vs. actual behavior.
 
 ## Formcontrols-
 
@@ -835,8 +835,8 @@ import { AccordionModule } from '@wawjs/ngx-prime/accordion';
         <div class="card flex justify-center">
             <p-accordion value="0">
                 <p-accordion-panel value="0">
-                    <p-accordion-header [panel]="c0">Header I</p-accordion-header>
-                    <p-accordion-content #c0="ngAccordionPanel">
+                    <p-accordion-header>Header I</p-accordion-header>
+                    <p-accordion-content>
                         <p class="m-0">
                             Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo
                             consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est
@@ -845,8 +845,8 @@ import { AccordionModule } from '@wawjs/ngx-prime/accordion';
                     </p-accordion-content>
                 </p-accordion-panel>
                 <p-accordion-panel value="1">
-                    <p-accordion-header [panel]="c1">Header II</p-accordion-header>
-                    <p-accordion-content #c1="ngAccordionPanel">
+                    <p-accordion-header>Header II</p-accordion-header>
+                    <p-accordion-content>
                         <p class="m-0">
                             Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo. Nemo
                             enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt. Consectetur, adipisci velit, sed quia non numquam eius modi.
@@ -854,8 +854,8 @@ import { AccordionModule } from '@wawjs/ngx-prime/accordion';
                     </p-accordion-content>
                 </p-accordion-panel>
                 <p-accordion-panel value="2">
-                    <p-accordion-header [panel]="c2">Header III</p-accordion-header>
-                    <p-accordion-content #c2="ngAccordionPanel">
+                    <p-accordion-header>Header III</p-accordion-header>
+                    <p-accordion-content>
                         <p class="m-0">
                             Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo. Nemo
                             enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt. Consectetur, adipisci velit, sed quia non numquam eius modi.
@@ -892,8 +892,8 @@ import { ButtonModule } from '@wawjs/ngx-prime/button';
             </div>
             <p-accordion [(value)]="active">
                 <p-accordion-panel value="0">
-                    <p-accordion-header [panel]="c0">Header I</p-accordion-header>
-                    <p-accordion-content #c0="ngAccordionPanel">
+                    <p-accordion-header>Header I</p-accordion-header>
+                    <p-accordion-content>
                         <p class="m-0">
                             Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo
                             consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est
@@ -902,8 +902,8 @@ import { ButtonModule } from '@wawjs/ngx-prime/button';
                     </p-accordion-content>
                 </p-accordion-panel>
                 <p-accordion-panel value="1">
-                    <p-accordion-header [panel]="c1">Header II</p-accordion-header>
-                    <p-accordion-content #c1="ngAccordionPanel">
+                    <p-accordion-header>Header II</p-accordion-header>
+                    <p-accordion-content>
                         <p class="m-0">
                             Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo. Nemo
                             enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt. Consectetur, adipisci velit, sed quia non numquam eius modi.
@@ -911,8 +911,8 @@ import { ButtonModule } from '@wawjs/ngx-prime/button';
                     </p-accordion-content>
                 </p-accordion-panel>
                 <p-accordion-panel value="2">
-                    <p-accordion-header [panel]="c2">Header III</p-accordion-header>
-                    <p-accordion-content #c2="ngAccordionPanel">
+                    <p-accordion-header>Header III</p-accordion-header>
+                    <p-accordion-content>
                         <p class="m-0">
                             At vero eos et accusamus et iusto odio dignissimos ducimus qui blanditiis praesentium voluptatum deleniti atque corrupti quos dolores et quas molestias excepturi sint occaecati cupiditate non provident, similique sunt in
                             culpa qui officia deserunt mollitia animi, id est laborum et dolorum fuga. Et harum quidem rerum facilis est et expedita distinctio. Nam libero tempore, cum soluta nobis est eligendi optio cumque nihil impedit quo minus.
@@ -945,8 +945,8 @@ import { AccordionModule } from '@wawjs/ngx-prime/accordion';
         <div class="card flex justify-content-center">
             <p-accordion [value]="['0']" [multiple]="true">
                 <p-accordion-panel value="0">
-                    <p-accordion-header [panel]="c0">Header I</p-accordion-header>
-                    <p-accordion-content #c0="ngAccordionPanel">
+                    <p-accordion-header>Header I</p-accordion-header>
+                    <p-accordion-content>
                         <p class="m-0">
                             Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo
                             consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est
@@ -955,8 +955,8 @@ import { AccordionModule } from '@wawjs/ngx-prime/accordion';
                     </p-accordion-content>
                 </p-accordion-panel>
                 <p-accordion-panel value="1">
-                    <p-accordion-header [panel]="c1">Header II</p-accordion-header>
-                    <p-accordion-content #c1="ngAccordionPanel">
+                    <p-accordion-header>Header II</p-accordion-header>
+                    <p-accordion-content>
                         <p class="m-0">
                             Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo. Nemo
                             enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt. Consectetur, adipisci velit, sed quia non numquam eius modi.
@@ -964,8 +964,8 @@ import { AccordionModule } from '@wawjs/ngx-prime/accordion';
                     </p-accordion-content>
                 </p-accordion-panel>
                 <p-accordion-panel value="2">
-                    <p-accordion-header [panel]="c2">Header III</p-accordion-header>
-                    <p-accordion-content #c2="ngAccordionPanel">
+                    <p-accordion-header>Header III</p-accordion-header>
+                    <p-accordion-content>
                         <p class="m-0">
                             At vero eos et accusamus et iusto odio dignissimos ducimus qui blanditiis praesentium voluptatum deleniti atque corrupti quos dolores et quas molestias excepturi sint occaecati cupiditate non provident, similique sunt in
                             culpa qui officia deserunt mollitia animi, id est laborum et dolorum fuga. Et harum quidem rerum facilis est et expedita distinctio. Nam libero tempore, cum soluta nobis est eligendi optio cumque nihil impedit quo minus.
@@ -973,8 +973,8 @@ import { AccordionModule } from '@wawjs/ngx-prime/accordion';
                     </p-accordion-content>
                 </p-accordion-panel>
                 <p-accordion-panel value="3" [disabled]="true">
-                    <p-accordion-header [panel]="c3" [disabled]="true">Header IV</p-accordion-header>
-                    <p-accordion-content #c3="ngAccordionPanel" />
+                    <p-accordion-header>Header IV</p-accordion-header>
+                    <p-accordion-content />
                 </p-accordion-panel>
             </p-accordion>
         </div>
@@ -1001,8 +1001,8 @@ import { AccordionModule } from '@wawjs/ngx-prime/accordion';
             <p-accordion [value]="['0']">
                 @for (tab of tabs; track tab.title) {
                     <p-accordion-panel [value]="tab.value">
-                        <p-accordion-header [panel]="content">{{ tab.title }}</p-accordion-header>
-                        <p-accordion-content #content="ngAccordionPanel">
+                        <p-accordion-header>{{ tab.title }}</p-accordion-header>
+                        <p-accordion-content>
                             <p class="m-0">{{ tab.content }}</p>
                         </p-accordion-content>
                     </p-accordion-panel>
@@ -1033,8 +1033,8 @@ import { AccordionModule } from '@wawjs/ngx-prime/accordion';
         <div class="card flex justify-content-center">
             <p-accordion [value]="['0']" [multiple]="true">
                 <p-accordion-panel value="0">
-                    <p-accordion-header [panel]="c0">Header I</p-accordion-header>
-                    <p-accordion-content #c0="ngAccordionPanel">
+                    <p-accordion-header>Header I</p-accordion-header>
+                    <p-accordion-content>
                         <p class="m-0">
                             Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo
                             consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est
@@ -1043,8 +1043,8 @@ import { AccordionModule } from '@wawjs/ngx-prime/accordion';
                     </p-accordion-content>
                 </p-accordion-panel>
                 <p-accordion-panel value="1">
-                    <p-accordion-header [panel]="c1">Header II</p-accordion-header>
-                    <p-accordion-content #c1="ngAccordionPanel">
+                    <p-accordion-header>Header II</p-accordion-header>
+                    <p-accordion-content>
                         <p class="m-0">
                             Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo. Nemo
                             enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt. Consectetur, adipisci velit, sed quia non numquam eius modi.
@@ -1052,8 +1052,8 @@ import { AccordionModule } from '@wawjs/ngx-prime/accordion';
                     </p-accordion-content>
                 </p-accordion-panel>
                 <p-accordion-panel value="2">
-                    <p-accordion-header [panel]="c2">Header III</p-accordion-header>
-                    <p-accordion-content #c2="ngAccordionPanel">
+                    <p-accordion-header>Header III</p-accordion-header>
+                    <p-accordion-content>
                         <p class="m-0">
                             At vero eos et accusamus et iusto odio dignissimos ducimus qui blanditiis praesentium voluptatum deleniti atque corrupti quos dolores et quas molestias excepturi sint occaecati cupiditate non provident, similique sunt in
                             culpa qui officia deserunt mollitia animi, id est laborum et dolorum fuga. Et harum quidem rerum facilis est et expedita distinctio. Nam libero tempore, cum soluta nobis est eligendi optio cumque nihil impedit quo minus.
@@ -1086,7 +1086,7 @@ import { BadgeModule } from '@wawjs/ngx-prime/badge';
         <div class="card flex justify-content-center">
             <p-accordion value="0">
                 <p-accordion-panel value="0">
-                    <p-accordion-header [panel]="c0">
+                    <p-accordion-header>
                         <ng-template #toggleicon let-active="active">
                             @if (active) {
                                 <i class="pi pi-minus"></i>
@@ -1100,7 +1100,7 @@ import { BadgeModule } from '@wawjs/ngx-prime/badge';
                             <p-badge value="3" class="ml-auto mr-2" />
                         </span>
                     </p-accordion-header>
-                    <p-accordion-content #c0="ngAccordionPanel">
+                    <p-accordion-content>
                         <p class="m-0">
                             Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo
                             consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est
@@ -1109,7 +1109,7 @@ import { BadgeModule } from '@wawjs/ngx-prime/badge';
                     </p-accordion-content>
                 </p-accordion-panel>
                 <p-accordion-panel value="1">
-                    <p-accordion-header [panel]="c1">
+                    <p-accordion-header>
                         <ng-template #toggleicon let-active="active">
                             @if (active) {
                                 <i class="pi pi-minus"></i>
@@ -1123,7 +1123,7 @@ import { BadgeModule } from '@wawjs/ngx-prime/badge';
                             <p-badge value="4" class="ml-auto mr-2" />
                         </span>
                     </p-accordion-header>
-                    <p-accordion-content #c1="ngAccordionPanel">
+                    <p-accordion-content>
                         <p class="m-0">
                             Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo. Nemo
                             enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt. Consectetur, adipisci velit, sed quia non numquam eius modi.
@@ -1131,7 +1131,7 @@ import { BadgeModule } from '@wawjs/ngx-prime/badge';
                     </p-accordion-content>
                 </p-accordion-panel>
                 <p-accordion-panel value="2">
-                    <p-accordion-header [panel]="c2">
+                    <p-accordion-header>
                         <ng-template #toggleicon let-active="active">
                             @if (active) {
                                 <i class="pi pi-minus"></i>
@@ -1145,7 +1145,7 @@ import { BadgeModule } from '@wawjs/ngx-prime/badge';
                             <p-badge value="2" class="ml-auto mr-2" />
                         </span>
                     </p-accordion-header>
-                    <p-accordion-content #c2="ngAccordionPanel">
+                    <p-accordion-content>
                         <p class="m-0">
                             At vero eos et accusamus et iusto odio dignissimos ducimus qui blanditiis praesentium voluptatum deleniti atque corrupti quos dolores et quas molestias excepturi sint occaecati cupiditate non provident, similique sunt in
                             culpa qui officia deserunt mollitia animi, id est laborum et dolorum fuga. Et harum quidem rerum facilis est et expedita distinctio. Nam libero tempore, cum soluta nobis est eligendi optio cumque nihil impedit quo minus.
@@ -28954,6 +28954,10 @@ export class ProgressbarDynamicDemo implements OnInit {
     interval: any;
 
     ngOnInit() {
+        // A running interval keeps the page from ever becoming stable, so prerender would never finish.
+        if (!isPlatformBrowser(this.platformId)) {
+            return;
+        }
         this.ngZone.runOutsideAngular(() => {
             this.interval = setInterval(() => {
                 this.ngZone.run(() => {

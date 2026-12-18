@@ -177,11 +177,11 @@ export class StepItem extends BaseComponent<StepItemPassThrough> {
     constructor() {
         super();
         effect(() => {
-            this.step().value.set(this.value());
+            this.step()?.value.set(this.value());
         });
 
         effect(() => {
-            this.stepPanel().value.set(this.value());
+            this.stepPanel()?.value.set(this.value());
         });
     }
 }
