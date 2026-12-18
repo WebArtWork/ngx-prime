@@ -8,6 +8,6 @@ Accordion now emits `onOpen` and `onClose` when a header is toggled with Enter, 
 
 A readonly Listbox also ignores Shift+Arrow range selection, and Enter or Space runs a Menu item whose custom template has no link.
 
-Tabs keeps the first enabled tab reachable by keyboard when no tab is selected, and a popup Menu marks its first item active when it opens, so Enter runs it.
+Tabs keeps the first enabled tab reachable by keyboard when no tab is selected, and a popup Menu marks its first item active each time it opens, so Enter runs it.
 
 A click on a Listbox option with `selectOnFocus` selects it once instead of selecting and clearing it, also after the pointer hovered it.

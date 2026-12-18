@@ -658,9 +658,13 @@ export class Menu extends BaseComponent<MenuPassThrough> {
     }
 
     onListFocus(event: Event) {
+        // Every real focus needs an active item, also when a popup reopens after a keyboard activation.
+        if (this.focusedOptionIndex() === -1) {
+            this.changeFocusedOptionIndex(0);
+        }
+
         if (!this.focused) {
             this.focused = true;
-            this.changeFocusedOptionIndex(0);
             this.onFocus.emit(event);
         }
     }

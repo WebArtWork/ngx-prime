@@ -124,4 +124,26 @@ describe('Menu with PrimeNG markup', () => {
         await fixture.whenStable();
         expect(fixture.componentInstance.clicked).toEqual(['New']);
     });
+
+    it('marks an active item again when a popup reopens after Enter ran an item', async () => {
+        TestBed.configureTestingModule({ providers: [provideZonelessChangeDetection()] });
+        const fixture = TestBed.createComponent(PopupHost);
+        await fixture.whenStable();
+        const trigger = fixture.nativeElement.querySelector('#trigger') as HTMLElement;
+
+        for (let round = 0; round < 2; round++) {
+            trigger.click();
+            await fixture.whenStable();
+            const list = document.querySelector('[role="menu"]') as HTMLElement;
+            list.focus();
+            list.dispatchEvent(new FocusEvent('focus'));
+            await fixture.whenStable();
+            expect(list.getAttribute('aria-activedescendant')).toBeTruthy();
+
+            key(list, 'Enter');
+            await fixture.whenStable();
+        }
+
+        expect(fixture.componentInstance.clicked).toEqual(['New', 'New']);
+    });
 });
