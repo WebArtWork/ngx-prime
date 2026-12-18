@@ -36,6 +36,7 @@ as they are. Change the imports:
 | `primeng/config`: `providePrimeNG(...)` | `@wawjs/ngx-prime/config`: `provideNgxPrime(...)` |
 | `@primeuix/themes/<preset>` | `@wawjs/css-prime-themes/<preset>` |
 
+`@angular/aria` is an optional peer: install it only when you use the native `pSelectButton` directive.
 Where ngx-prime adds something (Signal Forms support, directives on native elements), the PrimeNG way keeps
 working next to it. See `BREAKING.md` for the few differences between majors.
 
