@@ -660,7 +660,7 @@ export class Menu extends BaseComponent<MenuPassThrough> {
     onListFocus(event: Event) {
         if (!this.focused) {
             this.focused = true;
-            !this.popup() && this.changeFocusedOptionIndex(0);
+            this.changeFocusedOptionIndex(0);
             this.onFocus.emit(event);
         }
     }

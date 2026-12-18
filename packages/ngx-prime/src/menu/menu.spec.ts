@@ -33,6 +33,19 @@ class TemplateHost {
     items: MenuItem[] = [{ label: 'New', command: () => this.clicked.push('New') }];
 }
 
+// PrimeNG popup Menu markup.
+@Component({
+    imports: [MenuModule],
+    template: `
+        <button id="trigger" (click)="menu.toggle($event)">Open</button>
+        <p-menu #menu [model]="items" [popup]="true" />
+    `
+})
+class PopupHost {
+    clicked: string[] = [];
+    items: MenuItem[] = [{ label: 'New', command: () => this.clicked.push('New') }, { label: 'Delete' }];
+}
+
 async function render() {
     TestBed.configureTestingModule({ providers: [provideZonelessChangeDetection()] });
     const fixture = TestBed.createComponent(Host);
@@ -89,6 +102,26 @@ describe('Menu with PrimeNG markup', () => {
         key(list, 'Enter');
         await fixture.whenStable();
 
+        expect(fixture.componentInstance.clicked).toEqual(['New']);
+    });
+
+    it('marks the first item active when a popup menu receives focus, so Enter runs it', async () => {
+        TestBed.configureTestingModule({ providers: [provideZonelessChangeDetection()] });
+        const fixture = TestBed.createComponent(PopupHost);
+        await fixture.whenStable();
+
+        (fixture.nativeElement.querySelector('#trigger') as HTMLElement).click();
+        await fixture.whenStable();
+        const list = document.querySelector('[role="menu"]') as HTMLElement;
+        const items = Array.from(document.querySelectorAll('[role="menuitem"]')) as HTMLElement[];
+
+        list.focus();
+        list.dispatchEvent(new FocusEvent('focus'));
+        await fixture.whenStable();
+        expect(list.getAttribute('aria-activedescendant')).toBe(items[0].id);
+
+        key(list, 'Enter');
+        await fixture.whenStable();
         expect(fixture.componentInstance.clicked).toEqual(['New']);
     });
 });

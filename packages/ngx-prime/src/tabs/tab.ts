@@ -68,6 +68,11 @@ export class Tab extends BaseComponent<TabPassThrough> {
 
     pcTabList = inject(forwardRef(() => TabList));
 
+    constructor() {
+        super();
+        this.pcTabList?.registerTab(this);
+    }
+
     el = inject(ElementRef);
 
     _componentStyle = inject(TabStyle);
@@ -80,7 +85,14 @@ export class Tab extends BaseComponent<TabPassThrough> {
 
     active = computed(() => equals(this.pcTabs.value(), this.value()));
 
-    tabindex = computed(() => (this.disabled() ? -1 : this.active() ? this.pcTabs.tabindex() : -1));
+    // With no enabled tab selected, the first enabled tab is the tab stop, so keyboard users can enter the list.
+    isFallbackTabStop = computed(() => {
+        const tabs = this.pcTabList?.tabItems() ?? [];
+
+        return !tabs.some((tab) => tab.active() && !tab.disabled()) && tabs.find((tab) => !tab.disabled()) === this;
+    });
+
+    tabindex = computed(() => (this.disabled() ? -1 : this.active() || this.isFallbackTabStop() ? this.pcTabs.tabindex() : -1));
 
     mutationObserver: MutationObserver | undefined;
 
@@ -236,6 +248,7 @@ export class Tab extends BaseComponent<TabPassThrough> {
     }
 
     onDestroy() {
+        this.pcTabList?.unregisterTab(this);
         if (this.mutationObserver) {
             this.unbindMutationObserver();
         }

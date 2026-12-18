@@ -121,6 +121,17 @@ export class TabList extends BaseComponent<TabListPassThrough> {
 
     tabindex = computed(() => this.pcTabs.tabindex());
 
+    /** The tabs inside this list, in creation order, so one stays reachable by keyboard when none is selected. */
+    readonly tabItems = signal<{ active: () => boolean; disabled: () => boolean }[]>([]);
+
+    registerTab(tab: { active: () => boolean; disabled: () => boolean }) {
+        this.tabItems.update((tabs) => [...tabs, tab]);
+    }
+
+    unregisterTab(tab: { active: () => boolean; disabled: () => boolean }) {
+        this.tabItems.update((tabs) => tabs.filter((item) => item !== tab));
+    }
+
     scrollable = computed(() => this.pcTabs.scrollable());
 
     _componentStyle = inject(TabListStyle);

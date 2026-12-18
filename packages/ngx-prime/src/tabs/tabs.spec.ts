@@ -96,4 +96,14 @@ describe('Tabs with PrimeNG markup', () => {
         await fixture.whenStable();
         expect(fixture.componentInstance.value()).toBe(1);
     });
+
+    it('keeps the first enabled tab reachable when no tab is selected', async () => {
+        TestBed.configureTestingModule({ providers: [provideZonelessChangeDetection()] });
+        const fixture = TestBed.createComponent(Host);
+        fixture.componentInstance.value.set(undefined);
+        await fixture.whenStable();
+        const tabs = Array.from(fixture.nativeElement.querySelectorAll('p-tab')) as HTMLElement[];
+
+        expect(tabs.map((t) => t.getAttribute('tabindex'))).toEqual(['0', '-1', '-1', '-1']);
+    });
 });
