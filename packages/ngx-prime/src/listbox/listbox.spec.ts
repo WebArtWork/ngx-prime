@@ -11,7 +11,7 @@ interface City {
 // PrimeNG Listbox markup with ngModel.
 @Component({
     imports: [ListboxModule, FormsModule],
-    template: `<p-listbox [options]="cities" [(ngModel)]="selected" optionLabel="name" [multiple]="multiple" [readonly]="readonly" [selectOnFocus]="selectOnFocus" />`
+    template: `<p-listbox [options]="cities" [(ngModel)]="selected" optionLabel="name" [multiple]="multiple" [readonly]="readonly" [disabled]="disabled" [selectOnFocus]="selectOnFocus" />`
 })
 class Host {
     cities: City[] = [
@@ -23,6 +23,7 @@ class Host {
     multiple = false;
     readonly = false;
     selectOnFocus = false;
+    disabled = false;
 }
 
 async function render(multiple = false, readonly = false) {
@@ -113,5 +114,21 @@ describe('Listbox with PrimeNG markup', () => {
         await fixture.whenStable();
 
         expect(fixture.componentInstance.selected).toEqual({ name: 'London', code: 'LDN' });
+    });
+
+    it('ignores Ctrl+A and Shift+Arrow when disabled', async () => {
+        TestBed.configureTestingModule({ providers: [provideZonelessChangeDetection()] });
+        const fixture = TestBed.createComponent(Host);
+        fixture.componentInstance.multiple = true;
+        fixture.componentInstance.disabled = true;
+        await fixture.whenStable();
+        const list = fixture.nativeElement.querySelector('[role="listbox"]') as HTMLElement;
+
+        list.dispatchEvent(new FocusEvent('focus'));
+        list.dispatchEvent(new KeyboardEvent('keydown', { code: 'KeyA', key: 'a', ctrlKey: true, bubbles: true, cancelable: true }));
+        list.dispatchEvent(new KeyboardEvent('keydown', { code: 'ArrowDown', shiftKey: true, bubbles: true, cancelable: true }));
+        await fixture.whenStable();
+
+        expect(fixture.componentInstance.selected).toBeUndefined();
     });
 });

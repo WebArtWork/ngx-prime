@@ -6,7 +6,7 @@ Accordion, Tabs, Listbox, Menu and Toolbar have the PrimeNG API and behavior aga
 
 Accordion now emits `onOpen` and `onClose` when a header is toggled with Enter, Space or `selectOnFocus`, and no longer blocks arrow, Home and End keys typed in panel content. A readonly multiple Listbox ignores Ctrl+A.
 
-A readonly Listbox also ignores Shift+Arrow range selection, and Enter or Space runs a Menu item whose custom template has no link.
+A readonly or disabled Listbox also ignores Ctrl+A and Shift+Arrow range selection, and Enter or Space runs a Menu item whose custom template has no link.
 
 Tabs keeps the first enabled tab reachable by keyboard when no tab is selected, and a popup Menu marks its first item active each time it opens, so Enter runs it.
 

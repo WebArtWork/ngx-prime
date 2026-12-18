@@ -1109,7 +1109,7 @@ export class Listbox extends BaseEditableHolder<ListBoxPassThrough> {
     }
 
     onOptionSelectRange(event, start = -1, end = -1) {
-        if (this.readonly()) {
+        if (this.$disabled() || this.readonly()) {
             return;
         }
 
@@ -1341,7 +1341,7 @@ export class Listbox extends BaseEditableHolder<ListBoxPassThrough> {
 
             default:
                 if (this.multiple() && event.code === 'KeyA' && metaKey) {
-                    if (this.readonly()) {
+                    if (this.$disabled() || this.readonly()) {
                         event.preventDefault();
                         break;
                     }
