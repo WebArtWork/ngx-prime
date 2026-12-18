@@ -369,8 +369,8 @@ export class DomHandler {
             p.webkitMatchesSelector ||
             p['mozMatchesSelector'] ||
             p['msMatchesSelector'] ||
-            function (s) {
-                return [].indexOf.call(document.querySelectorAll(s), this) !== -1;
+            function (this: Element, s: string) {
+                return Array.prototype.indexOf.call(document.querySelectorAll(s), this) !== -1;
             };
 
         return f.call(element, selector);

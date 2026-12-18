@@ -2,7 +2,7 @@
     "name": "@wawjs/ngx-prime",
     "version": "22.0.8",
     "author": "Web Art Work",
-    "description": "ngx-prime is an independent MIT-licensed Angular UI component library continuing from the ngx-prime v21.1.9 codebase.",
+    "description": "ngx-prime is an independent MIT-licensed Angular UI component library continuing from the PrimeNG 21.1.9 codebase.",
     "homepage": "https://github.com/WebArtWork/ngx-prime",
     "license": "MIT",
     "repository": {
