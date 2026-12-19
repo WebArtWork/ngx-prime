@@ -1,6 +1,6 @@
 {
     "name": "@wawjs/ngx-prime-mcp",
-    "version": "22.0.8",
+    "version": "22.0.9",
     "author": "Web Art Work",
     "description": "Model Context Protocol (MCP) server for ngx-prime Angular component documentation.",
     "homepage": "https://ngx-prime.webart.work",

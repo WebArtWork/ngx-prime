@@ -1,5 +1,11 @@
 # @wawjs/ngx-prime-mcp
 
+## 22.0.9
+
+### Patch Changes
+
+- [#4](https://github.com/WebArtWork/ngx-prime/pull/4) [`5070c19`](https://github.com/WebArtWork/ngx-prime/commit/5070c19de412b73e7fb6431bb8118cb774f7cdcb) Thanks [@CrackerakiUA](https://github.com/CrackerakiUA)! - The package homepage on npm now opens the documentation site, ngx-prime.webart.work.
+
 ## 22.0.8
 
 ### Patch Changes
