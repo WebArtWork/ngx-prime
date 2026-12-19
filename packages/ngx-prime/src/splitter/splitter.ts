@@ -1,5 +1,5 @@
 import { CommonModule, isPlatformBrowser } from '@angular/common';
-import { ChangeDetectionStrategy, Component, computed, contentChild, effect, ElementRef, forwardRef, inject, InjectionToken, input, NgModule, numberAttribute, output, ViewEncapsulation, contentChildren } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, contentChild, effect, ElementRef, forwardRef, inject, InjectionToken, input, NgModule, numberAttribute, output, signal, ViewEncapsulation, contentChildren } from '@angular/core';
 import { addClass, getHeight, getOuterHeight, getOuterWidth, getWidth, isRTL, removeClass } from '@wawjs/css-prime-utils';
 import { PrimeTemplate, SharedModule } from '@wawjs/ngx-prime/api';
 import { BaseComponent, PARENT_INSTANCE } from '@wawjs/ngx-prime/basecomponent';
@@ -176,7 +176,16 @@ export class Splitter extends BaseComponent<SplitterPassThrough> {
 
     timer: any;
 
-    prevSize: any;
+    // A signal underneath, so the separator's aria-valuenow updates when the size is set after the first check.
+    private readonly _prevSize = signal<any>(undefined);
+
+    get prevSize(): any {
+        return this._prevSize();
+    }
+
+    set prevSize(value: any) {
+        this._prevSize.set(value);
+    }
 
     _componentStyle = inject(SplitterStyle);
 
