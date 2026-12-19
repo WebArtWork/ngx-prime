@@ -3,7 +3,7 @@
     "version": "22.0.8",
     "author": "Web Art Work",
     "description": "Model Context Protocol (MCP) server for ngx-prime Angular component documentation.",
-    "homepage": "https://github.com/WebArtWork/ngx-prime",
+    "homepage": "https://ngx-prime.webart.work",
     "license": "MIT",
     "repository": {
         "type": "git",

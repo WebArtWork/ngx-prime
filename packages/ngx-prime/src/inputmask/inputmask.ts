@@ -169,7 +169,7 @@ export class InputMaskDirective extends BaseComponent<InputMaskPassThrough> {
         if (!this._inputElement) {
             const host = this.el.nativeElement;
 
-            this._inputElement = host.querySelector('[data-p-maskable]') || Array.from(host.querySelectorAll('input')).find((input: HTMLInputElement) => this.isInputVisible(input)) || host;
+            this._inputElement = host.querySelector('[data-p-maskable]') || Array.from<HTMLInputElement>(host.querySelectorAll('input')).find((input) => this.isInputVisible(input)) || host;
         }
 
         return this._inputElement as HTMLInputElement;

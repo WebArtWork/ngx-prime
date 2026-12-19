@@ -34,8 +34,8 @@ import { AppDocSectionText } from '@/app/shared/doc/app.docsectiontext';
             <h3>Current status</h3>
             <p>
                 An accessibility pass covering roughly 70 components is complete: missing accessible names, incorrect or missing ARIA roles/states/properties, keyboard-operability gaps, and several pre-existing correctness bugs (broken
-                <code>aria-describedby</code>/<code>aria-labelledby</code> relationships, missing focus restoration on dialog/overlay close, and similar) have been identified and fixed. A further phase &ndash; migrating composite widgets such as
-                tabs, select, menu, listbox, and tree onto Angular's official <code>@angular/aria</code> headless directive package &ndash; is planned but not yet started, pending test coverage this library does not currently have. See each
+                <code>aria-describedby</code>/<code>aria-labelledby</code> relationships, missing focus restoration on dialog/overlay close, and similar) have been identified and fixed. Composite widgets such as accordion, tabs, select, menu, listbox
+                and tree keep the WAI-ARIA keyboard patterns of PrimeNG. ngx-prime adopts Angular's <code>@angular/aria</code> package only where it keeps the PrimeNG API and markup unchanged, so apps written for PrimeNG keep working. See each
                 component's own "Accessibility" documentation tab for what is and isn't covered for that specific component, and the project's own roadmap for the detailed, up-to-date phase-by-phase status.
             </p>
 

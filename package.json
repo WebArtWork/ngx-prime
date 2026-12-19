@@ -3,7 +3,7 @@
     "version": "22.0.7",
     "author": "Web Art Work",
     "description": "ngx-prime is an independent MIT-licensed Angular UI component library continuing from the ngx-prime v21.1.9 codebase.",
-    "homepage": "https://github.com/WebArtWork/ngx-prime",
+    "homepage": "https://ngx-prime.webart.work",
     "repository": {
         "type": "git",
         "url": "https://github.com/WebArtWork/ngx-prime.git"
@@ -39,7 +39,8 @@
         "dev": "npm run start --workspace=apps/docs",
         "security:check": "npm audit --omit=dev --audit-level=high",
         "format": "prettier --write \"packages/**/*.{js,mjs,ts,mts,d.ts,html}\" \"apps/**/*.{js,mjs,ts,mts,d.ts,html}\" --cache",
-        "format:check": "prettier --check \"packages/**/*.{js,mjs,ts,mts,d.ts,html}\" \"apps/**/*.{js,mjs,ts,mts,d.ts,html}\""
+        "format:check": "prettier --check \"packages/**/*.{js,mjs,ts,mts,d.ts,html}\" \"apps/**/*.{js,mjs,ts,mts,d.ts,html}\"",
+        "test": "ng test ngx-prime --watch=false"
     },
     "devDependencies": {
         "@angular-devkit/build-angular": "22.3.0",
@@ -64,12 +65,14 @@
         "fs-extra": "^11.2.0",
         "glob": "^10.4.2",
         "husky": "^9.1.6",
+        "jsdom": "31.3.0",
         "lint-staged": "^12.0.0",
         "ng-packagr": "22.1.1",
         "pkg-pr-new": "0.0.95",
         "prettier": "^3.0.0",
         "tsup": "^8.1.0",
-        "typescript": "6.0.3"
+        "typescript": "6.0.3",
+        "vitest": "5.1.2"
     },
     "overrides": {
         "hono": ">=4.12.25",

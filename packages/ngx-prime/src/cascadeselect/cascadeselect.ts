@@ -1451,7 +1451,7 @@ export class CascadeSelect extends BaseEditableHolder<CascadeSelectPassThrough> 
     }
 
     isOptionGroup(option, level) {
-        return Object.prototype.hasOwnProperty.call(option, this.optionGroupChildren()?.[level]);
+        return Object.prototype.hasOwnProperty.call(option, this.optionGroupChildren()?.[level] as PropertyKey);
     }
 
     isProccessedOptionGroup(processedOption) {

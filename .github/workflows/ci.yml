@@ -71,6 +71,8 @@ jobs:
         run: npm run format:check
       - name: Check the production dependencies for advisories
         run: npm run security:check
+      - name: Run the unit tests
+        run: npm test
       - name: Build the packages
         run: npm run build:packages
       - name: Check what the release would publish

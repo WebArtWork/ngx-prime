@@ -78,7 +78,7 @@ release per package. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ### Origin & attribution
 
-* Based on [ngx-prime v21.1.9](https://github.com/primefaces/ngx-prime).
+* Based on [PrimeNG v21.1.9](https://github.com/primefaces/primeng).
 * Original ngx-prime work remains attributed to its original authors and contributors.
 * ngx-prime modifications and ongoing development are maintained by Web Art Work and contributors.
 * All legally required original copyright and license notices are retained.

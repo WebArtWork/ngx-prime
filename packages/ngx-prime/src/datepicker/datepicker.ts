@@ -3247,7 +3247,7 @@ export class DatePicker extends BaseInput<DatePickerPassThrough> {
     }
 
     onUserInput(event: KeyboardEvent | any) {
-        // IE 11 Workaround for input placeholder : https://github.com/primefaces/ngx-prime/issues/2026
+        // IE 11 Workaround for input placeholder : https://github.com/primefaces/primeng/issues/2026
 
         if (!this.isKeydown) {
             return;

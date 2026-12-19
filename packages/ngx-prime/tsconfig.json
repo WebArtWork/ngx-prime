@@ -18,6 +18,12 @@
         "forceConsistentCasingInFileNames": true,
         "strict": false,
         "strictNullChecks": true,
+        "strictFunctionTypes": true,
+        "strictBindCallApply": true,
+        "noImplicitThis": true,
+        "useUnknownInCatchVariables": true,
+        "alwaysStrict": true,
+        "strictBuiltinIteratorReturn": true,
         "skipLibCheck": true
     },
     "exclude": [

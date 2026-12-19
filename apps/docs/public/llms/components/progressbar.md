@@ -53,6 +53,10 @@ export class ProgressbarDynamicDemo implements OnInit {
     interval: any;
 
     ngOnInit() {
+        // A running interval keeps the page from ever becoming stable, so prerender would never finish.
+        if (!isPlatformBrowser(this.platformId)) {
+            return;
+        }
         this.ngZone.runOutsideAngular(() => {
             this.interval = setInterval(() => {
                 this.ngZone.run(() => {

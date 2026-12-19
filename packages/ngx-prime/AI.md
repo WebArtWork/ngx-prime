@@ -26,6 +26,8 @@ Copy these notes into the project's `AGENTS.md` or `CLAUDE.md`:
   overriding `.p-*` class internals.
 - `p-chart` needs `chart.js` and `p-editor` needs `quill` installed in the app (they are loaded on use, not
   bundled).
+- The component API and markup are PrimeNG's: write templates as the PrimeNG 21 docs show them, with the
+  imports changed to `@wawjs/ngx-prime/<name>`. `<p-accordion-header>` needs no `[panel]`.
 - Angular `^22` only. The package major is the Angular major (`22.x.y`).
 ```
 
