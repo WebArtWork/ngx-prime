@@ -11,3 +11,5 @@ A readonly or disabled Listbox also ignores Ctrl+A and Shift+Arrow range selecti
 Tabs keeps the first enabled tab reachable by keyboard when no tab is selected, and a popup Menu marks its first item active each time it opens, so Enter runs it.
 
 A click on a Listbox option with `selectOnFocus` selects it once instead of selecting and clearing it, also after the pointer hovered it.
+
+With `selectOnFocus`, Accordion focus only opens a header, and a mouse click on a collapsed header opens it once instead of opening and closing it.

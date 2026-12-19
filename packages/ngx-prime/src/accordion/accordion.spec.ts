@@ -159,3 +159,60 @@ describe('Accordion with the 22.0.x markup', () => {
         expect(headers[0].getAttribute('aria-disabled')).toBe('true');
     });
 });
+
+describe('Accordion with selectOnFocus', () => {
+    @Component({
+        imports: [AccordionModule],
+        template: `
+            <p-accordion value="0" [selectOnFocus]="true" (onOpen)="opened.push($event.index)" (onClose)="closed.push($event.index)">
+                <p-accordion-panel value="0">
+                    <p-accordion-header>Header I</p-accordion-header>
+                    <p-accordion-content>Content I</p-accordion-content>
+                </p-accordion-panel>
+                <p-accordion-panel value="1">
+                    <p-accordion-header>Header II</p-accordion-header>
+                    <p-accordion-content>Content II</p-accordion-content>
+                </p-accordion-panel>
+            </p-accordion>
+        `
+    })
+    class SelectOnFocusHost {
+        opened: unknown[] = [];
+        closed: unknown[] = [];
+    }
+
+    async function setup() {
+        TestBed.configureTestingModule({ providers: [provideZonelessChangeDetection()] });
+        const fixture = TestBed.createComponent(SelectOnFocusHost);
+        await fixture.whenStable();
+        const headers = Array.from(fixture.nativeElement.querySelectorAll('p-accordion-header')) as HTMLElement[];
+        return { fixture, headers };
+    }
+
+    it('opens a collapsed header once on a mouse click', async () => {
+        const { fixture, headers } = await setup();
+
+        headers[1].dispatchEvent(new MouseEvent('mousedown', { bubbles: true }));
+        headers[1].focus();
+        headers[1].click();
+        await fixture.whenStable();
+
+        expect(headers[1].getAttribute('aria-expanded')).toBe('true');
+        expect(fixture.componentInstance.opened).toEqual(['1']);
+        expect(fixture.componentInstance.closed).toEqual([]);
+    });
+
+    it('opens on keyboard focus and keeps an open header open', async () => {
+        const { fixture, headers } = await setup();
+
+        headers[1].focus();
+        await fixture.whenStable();
+        expect(headers[1].getAttribute('aria-expanded')).toBe('true');
+
+        headers[0].focus();
+        headers[1].focus();
+        await fixture.whenStable();
+        expect(headers[1].getAttribute('aria-expanded')).toBe('true');
+        expect(fixture.componentInstance.closed).toEqual([]);
+    });
+});

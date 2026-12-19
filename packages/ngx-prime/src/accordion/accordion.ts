@@ -153,6 +153,7 @@ export class AccordionPanel extends BaseComponent<AccordionPanelPassThrough> {
         '[style.user-select]': '"none"',
         '[attr.data-p]': 'dataP',
         '(click)': 'onClick($event)',
+        '(mousedown)': 'onMouseDown()',
         '(focus)': 'onFocus()',
         '(keydown)': 'onKeydown($event)'
     },
@@ -227,8 +228,18 @@ export class AccordionHeader extends BaseComponent<AccordionHeaderPassThrough> {
         }
     }
 
+    private focusFromPointer = false;
+
+    onMouseDown() {
+        this.focusFromPointer = true;
+    }
+
+    // Focus only opens: the click that follows a pointer focus does the toggling, so one click never toggles twice.
     onFocus() {
-        if (this.pcAccordion.selectOnFocus()) {
+        const fromPointer = this.focusFromPointer;
+        this.focusFromPointer = false;
+
+        if (!fromPointer && this.pcAccordion.selectOnFocus() && !this.active()) {
             this.onClick();
         }
     }
