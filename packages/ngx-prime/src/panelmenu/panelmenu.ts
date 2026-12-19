@@ -844,7 +844,7 @@ export class PanelMenuList extends BaseComponent {
                         [tabindex]="0"
                         role="button"
                         [tooltipOptions]="getItemProp(item, 'tooltipOptions')"
-                        [attr.aria-expanded]="isItemActive(item)"
+                        [attr.aria-expanded]="!!isItemActive(item)"
                         [attr.aria-label]="getItemProp(item, 'label')"
                         [attr.aria-controls]="getContentId(item, i)"
                         [attr.aria-disabled]="isItemDisabled(item)"

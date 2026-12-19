@@ -4020,8 +4020,11 @@ export class TTRow extends BaseComponent {
         return this.rowNode()?.node['styleClass'] || '';
     }
 
+    // A parent row says whether it is open; a leaf row has no aria-expanded.
     get expanded() {
-        return this.rowNode()?.node['expanded'];
+        const node = this.rowNode()?.node;
+
+        return node && (node.children?.length || node.leaf === false) ? !!node.expanded : null;
     }
 
     readonly rowNode = input<any>(undefined, { alias: 'ttRow' });

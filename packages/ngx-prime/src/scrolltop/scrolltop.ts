@@ -32,7 +32,7 @@ const SCROLLTOP_INSTANCE = new InjectionToken<ScrollTop>('SCROLLTOP_INSTANCE');
                 (pMotionOnBeforeEnter)="onBeforeEnter($event)"
                 (pMotionOnBeforeLeave)="onBeforeLeave()"
                 (pMotionOnAfterLeave)="onAfterLeave()"
-                [attr.aria-label]="buttonAriaLabel()"
+                [attr.aria-label]="resolvedAriaLabel"
                 (click)="onClick()"
                 [pt]="ptm('pcButton')"
                 [styleClass]="cn(cx('root'), styleClass())"
@@ -50,7 +50,8 @@ const SCROLLTOP_INSTANCE = new InjectionToken<ScrollTop>('SCROLLTOP_INSTANCE');
                             <svg data-p-icon="chevron-up" [class]="cx('icon')" aria-hidden="true" />
                         }
                     }
-                    @if (!icon()) {
+                    <!-- _icon, not icon(): the #icon template reference hides the input here. -->
+                    @if (!_icon) {
                         <ng-template *ngTemplateOutlet="iconTemplate() || _iconTemplate; context: { styleClass: cx('icon') }"></ng-template>
                     }
                 </ng-template>
@@ -146,6 +147,11 @@ export class ScrollTop extends BaseComponent<ScrollTopPassThrough> {
     readonly templates = contentChildren(PrimeTemplate);
 
     _iconTemplate: TemplateRef<ScrollTopIconTemplateContext> | undefined;
+
+    // An icon-only button needs a name: fall back to the translated aria.scrollTop label.
+    get resolvedAriaLabel(): string | undefined {
+        return this.buttonAriaLabel() || this.config.translation.aria?.scrollTop;
+    }
 
     _icon: string | undefined;
 

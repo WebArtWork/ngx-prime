@@ -5,6 +5,6 @@
         "types": ["vitest/globals"]
     },
     "files": [],
-    "include": ["src/**/*.spec.ts", "src/**/*.d.ts", "test-setup.ts"],
+    "include": ["src/**/*.spec.ts", "src/**/*.d.ts", "test-setup.ts", "testing.ts"],
     "exclude": ["node_modules", "**/dist"]
 }

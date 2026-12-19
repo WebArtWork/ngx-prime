@@ -75,7 +75,7 @@ const TREENODE_INSTANCE = new InjectionToken<UITreeNode>('TREENODE_INSTANCE');
                 [attr.aria-checked]="checked"
                 [attr.aria-setsize]="node().children ? node().children.length : 0"
                 [attr.aria-selected]="selected"
-                [attr.aria-expanded]="node().expanded"
+                [attr.aria-expanded]="isLeaf() ? null : !!node().expanded"
                 [attr.aria-posinset]="index() + 1"
                 [attr.aria-level]="level() + 1"
                 [attr.tabindex]="index() === 0 ? 0 : -1"

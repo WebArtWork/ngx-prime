@@ -17,6 +17,7 @@ import {
     signal,
     TemplateRef,
     ViewChild,
+    untracked,
     ViewEncapsulation,
     ViewRef,
     viewChild,
@@ -675,7 +676,18 @@ export class ContextMenu extends BaseComponent<ContextMenuPassThrough> {
         });
 
         effect(() => {
-            this._target = this.target();
+            const target = this.target();
+
+            // onInit binds before this effect first runs, so bind here as well, and rebind when the target changes.
+            untracked(() => {
+                if (target !== this._target) {
+                    this.unbindTriggerEventListener();
+                    this.touchEndListener?.();
+                    this.touchEndListener = null;
+                    this._target = target;
+                    this.bindTriggerEventListener();
+                }
+            });
         });
     }
 
