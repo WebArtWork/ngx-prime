@@ -131,4 +131,13 @@ describe('Listbox with PrimeNG markup', () => {
 
         expect(fixture.componentInstance.selected).toBeUndefined();
     });
+
+    it('sets aria-multiselectable from multiple', async () => {
+        const single = await render();
+        expect(single.list.getAttribute('aria-multiselectable')).toBe('false');
+        TestBed.resetTestingModule();
+
+        const multi = await render(true);
+        expect(multi.list.getAttribute('aria-multiselectable')).toBe('true');
+    });
 });
