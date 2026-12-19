@@ -210,6 +210,9 @@ export class AccordionHeader extends BaseComponent<AccordionHeaderPassThrough> {
     @ContentChild('toggleicon') toggleicon: TemplateRef<AccordionToggleIconTemplateContext> | undefined;
 
     onClick(event?: MouseEvent | KeyboardEvent) {
+        // The mouse interaction ends with its click, so a later keyboard focus is never skipped.
+        this.focusFromPointer = false;
+
         if (this.disabled()) {
             return;
         }

@@ -215,4 +215,20 @@ describe('Accordion with selectOnFocus', () => {
         expect(headers[1].getAttribute('aria-expanded')).toBe('true');
         expect(fixture.componentInstance.closed).toEqual([]);
     });
+
+    it('opens on a later keyboard focus after a click on the focused header closed it', async () => {
+        const { fixture, headers } = await setup();
+        headers[0].focus();
+        await fixture.whenStable();
+
+        headers[0].dispatchEvent(new MouseEvent('mousedown', { bubbles: true }));
+        headers[0].click();
+        await fixture.whenStable();
+        expect(headers[0].getAttribute('aria-expanded')).toBe('false');
+
+        headers[1].focus();
+        headers[0].focus();
+        await fixture.whenStable();
+        expect(headers[0].getAttribute('aria-expanded')).toBe('true');
+    });
 });
