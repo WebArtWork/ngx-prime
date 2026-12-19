@@ -1,4 +1,4 @@
-import { provideZonelessChangeDetection, Type } from '@angular/core';
+import { ChangeDetectorRef, provideZonelessChangeDetection, Type } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 /** Renders a host component the way an app does: zoneless, settled after the first change detection. */
@@ -36,4 +36,22 @@ export function key(target: Element, code: string, init: KeyboardEventInit = {})
 export function type(input: HTMLInputElement | HTMLTextAreaElement, value: string) {
     input.value = value;
     input.dispatchEvent(new Event('input', { bubbles: true }));
+}
+
+/** Waits until a condition holds, for things that finish on a timer (toasts, overlays). */
+export async function waitFor(fixture: ComponentFixture<unknown>, condition: () => boolean, timeout = 1000) {
+    const start = Date.now();
+    while (!condition()) {
+        if (Date.now() - start > timeout) throw new Error('waitFor timed out');
+        await new Promise((resolve) => setTimeout(resolve, 20));
+        await settle(fixture);
+    }
+}
+
+/** Changes plain host fields: Angular 22 components are OnPush by default, so the host view is marked for check. */
+export async function update<T>(fixture: ComponentFixture<T>, change: (host: T) => void) {
+    change(fixture.componentInstance);
+    // The component's own view, not the host view that componentRef.changeDetectorRef points at.
+    fixture.componentRef.injector.get(ChangeDetectorRef).markForCheck();
+    await settle(fixture);
 }

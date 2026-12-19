@@ -174,9 +174,11 @@ export class BlockUI extends BaseComponent<BlockUIPassThrough> {
         const maskEl = (this.el as ElementRef).nativeElement as HTMLElement;
         const container: HTMLElement = this.target() ? this.target().getBlockableElement() : this.document.body;
 
-        this._inertedSiblings = Array.from(container.children).filter((child) => child !== maskEl && !(child as HTMLElement).hasAttribute('inert')) as HTMLElement[];
+        const siblings = Array.from(container.children).filter((child) => child !== maskEl && !(child as HTMLElement).hasAttribute('inert')) as HTMLElement[];
 
-        this._inertedSiblings.forEach((sibling) => this.renderer.setAttribute(sibling, 'inert', ''));
+        siblings.forEach((sibling) => this.renderer.setAttribute(sibling, 'inert', ''));
+        // block() can run twice (the blocked effect, then after view init): keep what the first run made inert.
+        this._inertedSiblings = [...this._inertedSiblings, ...siblings];
     }
 
     private clearSiblingsInert(): void {
