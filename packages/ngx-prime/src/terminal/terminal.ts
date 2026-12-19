@@ -121,6 +121,8 @@ export class Terminal extends BaseComponent<TerminalPassThrough> implements Afte
         this.subscription = terminalService.responseHandler.subscribe((response) => {
             this.commands[this.commands.length - 1].response = response;
             this.commandProcessed = true;
+            // A response can arrive later (from a request), outside any event of this view.
+            this.cd.markForCheck();
         });
 
         effect(() => {
@@ -147,7 +149,7 @@ export class Terminal extends BaseComponent<TerminalPassThrough> implements Afte
     }
 
     handleCommand(event: KeyboardEvent) {
-        if (event.keyCode == 13) {
+        if (event.key === 'Enter' || event.keyCode == 13) {
             this.commands.push({ text: this.command });
             this.terminalService.sendCommand(this.command);
             this.command = '';

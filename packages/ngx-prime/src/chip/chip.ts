@@ -191,6 +191,8 @@ export class Chip extends BaseComponent<ChipPassThrough> {
 
     close(event: MouseEvent) {
         this.visible = false;
+        // visible is a plain field, so the OnPush view has to be told it changed.
+        this.cd.markForCheck();
         this.onRemove.emit(event);
     }
 
