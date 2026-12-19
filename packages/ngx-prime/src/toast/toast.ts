@@ -164,7 +164,7 @@ export class ToastItem extends BaseComponent<ToastPassThrough> {
 
         effect(() => {
             if (this.clearAll()) {
-                this.visible.set(false);
+                this.close();
             }
         });
     }
@@ -181,6 +181,7 @@ export class ToastItem extends BaseComponent<ToastPassThrough> {
                 this.visible.set(true);
                 this.timeout = setTimeout(
                     () => {
+                        this.isClosing = true;
                         this.visible.set(false);
                     },
                     this.message()?.life || this.life() || 3000
@@ -207,11 +208,15 @@ export class ToastItem extends BaseComponent<ToastPassThrough> {
     }
 
     onCloseIconClick = (event: Event) => {
+        this.close();
+        event.preventDefault();
+    };
+
+    close() {
         this.isClosing = true;
         this.clearTimeout();
         this.visible.set(false);
-        event.preventDefault();
-    };
+    }
 
     get closeAriaLabel() {
         return this.config.translation.aria ? this.config.translation.aria.close : undefined;
@@ -250,7 +255,7 @@ export class ToastItem extends BaseComponent<ToastPassThrough> {
                 (onAnimationStart)="onAnimationStart()"
                 [template]="template() || _template"
                 [headlessTemplate]="headlessTemplate() || _headlessTemplate"
-                [pt]="pt"
+                [pt]="pt()"
                 [unstyled]="unstyled()"
                 [motionOptions]="computedMotionOptions()"
             ></p-toast-item>
@@ -461,6 +466,9 @@ export class Toast extends BaseComponent<ToastPassThrough> {
     }
 
     add(messages: ToastMessageOptions[]): void {
+        // A clear() before must not also close the messages that come after it.
+        this.clearAllTrigger.set(null);
+
         this.messages = this.messages ? [...this.messages, ...messages] : [...messages];
 
         if (this.preventDuplicates()) {
@@ -541,7 +549,7 @@ export class Toast extends BaseComponent<ToastPassThrough> {
                 `;
             }
 
-            this.renderer.setProperty(this.styleElement, 'innerHTML', innerHTML);
+            this.renderer.setProperty(this.styleElement, 'textContent', innerHTML);
             setAttribute(this.styleElement, 'nonce', this.config?.csp()?.nonce);
         }
     }

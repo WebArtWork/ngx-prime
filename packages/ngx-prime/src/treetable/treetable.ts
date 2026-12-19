@@ -1390,7 +1390,7 @@ export class TreeTable extends BaseComponent<TreeTablePassThrough> implements Bl
 
         if (this.customSort()) {
             this.sortFunction.emit({
-                data: this._value,
+                data: nodes,
                 mode: this.sortMode(),
                 multiSortMeta: this._multiSortMeta
             });
@@ -2163,6 +2163,12 @@ export class TreeTable extends BaseComponent<TreeTablePassThrough> implements Bl
             }
 
             this.selectionKeysChange.emit(this._selectionKeys);
+
+            if (check) {
+                this.onNodeSelect.emit({ originalEvent, node });
+            } else {
+                this.onNodeUnselect.emit({ originalEvent, node });
+            }
         } else {
             this.toggleNodeWithCheckbox({ originalEvent, rowNode });
         }

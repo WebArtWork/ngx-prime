@@ -173,6 +173,7 @@ const TREESELECT_INSTANCE = new InjectionToken<TreeSelect>('TREESELECT_INSTANCE'
                             [filterPlaceholder]="filterPlaceholder()"
                             [filterLocale]="filterLocale()"
                             [filteredNodes]="filteredNodes"
+                            [scrollHeight]="virtualScroll() ? scrollHeight() : undefined"
                             [virtualScroll]="virtualScroll()"
                             [virtualScrollItemSize]="virtualScrollItemSize()"
                             [virtualScrollOptions]="virtualScrollOptions()"
@@ -524,7 +525,7 @@ export class TreeSelect extends BaseEditableHolder<TreeSelectPassThrough> {
      */
     onNodeSelect = output<TreeNodeSelectEvent>();
 
-    $appendTo = computed(() => this.appendTo() || this.config.overlayAppendTo());
+    $appendTo = computed(() => this.appendTo() || this.overlayOptions()?.appendTo || this.config.overlayAppendTo());
 
     readonly focusInput = viewChild<Nullable<ElementRef>>('focusInput');
 
@@ -899,6 +900,7 @@ export class TreeSelect extends BaseEditableHolder<TreeSelectPassThrough> {
 
         this.onHide.emit(event);
         this.cd.markForCheck();
+        this.onModelTouched();
     }
 
     clear(event: Event) {
@@ -1093,7 +1095,11 @@ export class TreeSelect extends BaseEditableHolder<TreeSelectPassThrough> {
     onInputBlur(event: Event) {
         this.focused = false;
         this.onBlur.emit(event);
-        this.onModelTouched();
+
+        // Focus moves into the open overlay: it is marked touched when the overlay hides.
+        if (!this.overlayVisible) {
+            this.onModelTouched();
+        }
     }
 
     /**

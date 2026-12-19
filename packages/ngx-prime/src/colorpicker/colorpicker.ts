@@ -259,7 +259,7 @@ export class ColorPicker extends BaseEditableHolder<ColorPickerPassThrough> impl
 
     readonly overlayViewChild = viewChild.required<ElementRef<HTMLDivElement>>('overlay');
 
-    $appendTo = computed(() => this.appendTo() || this.config.overlayAppendTo());
+    $appendTo = computed(() => this.appendTo() || this.overlayOptions()?.appendTo || this.config.overlayAppendTo());
 
     value: any = { h: 0, s: 100, b: 100 };
 

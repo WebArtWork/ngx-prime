@@ -115,6 +115,9 @@ const PANELMENUSUB_INSTANCE = new InjectionToken<PanelMenuSub>('PANELMENUSUB_INS
                                             [pBind]="getPTOptions(processedItem, index, 'itemLabel')"
                                         ></span>
                                     }
+                                    @if (getItemProp(processedItem, 'badge')) {
+                                        <span [class]="cn(cx('badge'), getItemProp(processedItem, 'badgeStyleClass'))">{{ getItemProp(processedItem, 'badge') }}</span>
+                                    }
                                 </a>
                             }
                             @if (getItemProp(processedItem, 'routerLink')) {
@@ -173,8 +176,8 @@ const PANELMENUSUB_INSTANCE = new InjectionToken<PanelMenuSub>('PANELMENUSUB_INS
                                             [pBind]="getPTOptions(processedItem, index, 'itemLabel')"
                                         ></span>
                                     }
-                                    @if (processedItem.badge) {
-                                        <span [class]="cn(cx('badge'), getItemProp(processedItem, 'badgeStyleClass'))">{{ processedItem.badge }}</span>
+                                    @if (getItemProp(processedItem, 'badge')) {
+                                        <span [class]="cn(cx('badge'), getItemProp(processedItem, 'badgeStyleClass'))">{{ getItemProp(processedItem, 'badge') }}</span>
                                     }
                                 </a>
                             }
@@ -846,7 +849,7 @@ export class PanelMenuList extends BaseComponent {
                         [tooltipOptions]="getItemProp(item, 'tooltipOptions')"
                         [attr.aria-expanded]="!!isItemActive(item)"
                         [attr.aria-label]="getItemProp(item, 'label')"
-                        [attr.aria-controls]="getContentId(item, i)"
+                        [attr.aria-controls]="isItemGroup(item) ? getContentId(item, i) : null"
                         [attr.aria-disabled]="isItemDisabled(item)"
                         [attr.data-p-highlight]="isItemActive(item)"
                         [attr.data-p-disabled]="isItemDisabled(item)"
@@ -897,8 +900,8 @@ export class PanelMenuList extends BaseComponent {
                                     </a>
                                 }
                             }
-                            <ng-container *ngTemplateOutlet="itemTemplate(); context: { $implicit: item }"></ng-container>
-                            @if (getItemProp(item, 'routerLink')) {
+                            <ng-container *ngTemplateOutlet="itemTemplate() || _itemTemplate; context: { $implicit: item }"></ng-container>
+                            @if (!itemTemplate() && !_itemTemplate && getItemProp(item, 'routerLink')) {
                                 <a
                                     [routerLink]="getItemProp(item, 'routerLink')"
                                     [queryParams]="getItemProp(item, 'queryParams')"

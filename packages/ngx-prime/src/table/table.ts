@@ -1727,7 +1727,7 @@ export class Table<RowData = any> extends BaseComponent<TablePassThrough> implem
 
         if (groupRowsBy) {
             if (!this._multiSortMeta) this._multiSortMeta = [this.getGroupRowsMeta()];
-            else if ((<SortMeta[]>this._multiSortMeta)[0].field !== groupRowsBy) this._multiSortMeta = [this.getGroupRowsMeta(), ...this._multiSortMeta];
+            else if ((<SortMeta[]>this._multiSortMeta)[0]?.field !== groupRowsBy) this._multiSortMeta = [this.getGroupRowsMeta(), ...this._multiSortMeta];
         }
 
         if (this._multiSortMeta) {
@@ -1759,6 +1759,10 @@ export class Table<RowData = any> extends BaseComponent<TablePassThrough> implem
     }
 
     multisortField(data1: any, data2: any, multiSortMeta: SortMeta[], index: number): any {
+        if (!multiSortMeta?.[index]) {
+            return 0;
+        }
+
         const value1 = ObjectUtils.resolveFieldData(data1, multiSortMeta[index].field);
         const value2 = ObjectUtils.resolveFieldData(data2, multiSortMeta[index].field);
 
@@ -2981,7 +2985,7 @@ export class Table<RowData = any> extends BaseComponent<TablePassThrough> implem
                 }
             `;
         });
-        this.renderer.setProperty(this.styleElement, 'innerHTML', innerHTML);
+        this.renderer.setProperty(this.styleElement, 'textContent', innerHTML);
     }
 
     onRowDragStart(event: any, index: number) {
@@ -3154,12 +3158,12 @@ export class Table<RowData = any> extends BaseComponent<TablePassThrough> implem
             let state: TableState = JSON.parse(stateString, reviver);
 
             if (this.paginator()) {
-                if (this._first !== undefined) {
+                if (this._first !== undefined && state.first != null) {
                     this._first = state.first;
                     this.firstChange.emit(<number>this._first);
                 }
 
-                if (this._rows !== undefined) {
+                if (this._rows !== undefined && state.rows != null) {
                     this._rows = state.rows;
                     this.rowsChange.emit(<number>this._rows);
                 }
@@ -3254,7 +3258,7 @@ export class Table<RowData = any> extends BaseComponent<TablePassThrough> implem
                     `;
                 });
 
-                this.styleElement.innerHTML = innerHTML;
+                this.styleElement.textContent = innerHTML;
             }
         }
     }
@@ -3356,7 +3360,7 @@ export class Table<RowData = any> extends BaseComponent<TablePassThrough> implem
     }
     `;
 
-                this.renderer.setProperty(this.responsiveStyleElement, 'innerHTML', innerHTML);
+                this.renderer.setProperty(this.responsiveStyleElement, 'textContent', innerHTML);
                 DomHandler.setAttribute(this.responsiveStyleElement, 'nonce', this.config?.csp()?.nonce);
             }
         }
@@ -3387,6 +3391,11 @@ export class Table<RowData = any> extends BaseComponent<TablePassThrough> implem
 
         this.destroyStyleElement();
         this.destroyResponsiveStyle();
+
+        if (this.filterTimeout) {
+            clearTimeout(this.filterTimeout);
+            this.filterTimeout = null;
+        }
     }
 
     get dataP() {
@@ -3847,9 +3856,12 @@ export class FrozenColumn extends BaseComponent {
                 this.el.nativeElement.style.left = left + 'px';
             }
 
-            const filterRow = this.el.nativeElement?.parentElement?.nextElementSibling;
+            const row = this.el.nativeElement?.parentElement;
+            const filterRow = row?.nextElementSibling;
+            const isHeaderCell = this.el.nativeElement?.tagName === 'TH';
 
-            if (filterRow) {
+            // Only the filter row under a header mirrors this cell; body rows and rows shifted by rowspan keep their own offsets.
+            if (isHeaderCell && filterRow && filterRow.children?.length === row.children.length) {
                 let index = DomHandler.index(this.el.nativeElement);
 
                 if (filterRow.children && filterRow.children[index]) {
@@ -6372,8 +6384,12 @@ export class ColumnFilter extends BaseComponent {
     }
 
     toggleMenu(event: Event) {
-        this.overlayVisible = !this.overlayVisible;
-        this.renderOverlay.set(!this.renderOverlay());
+        if (this.overlayVisible) {
+            this.hide();
+        } else {
+            this.show();
+        }
+
         event.stopPropagation();
     }
 
@@ -6381,7 +6397,7 @@ export class ColumnFilter extends BaseComponent {
         switch (event.key) {
             case 'Escape':
             case 'Tab':
-                this.overlayVisible = false;
+                this.hide();
                 break;
 
             case 'ArrowDown':
@@ -6407,7 +6423,7 @@ export class ColumnFilter extends BaseComponent {
     }
 
     onEscape() {
-        this.overlayVisible = false;
+        this.hide();
         this.icon()?.nativeElement.focus();
     }
 
@@ -6459,14 +6475,13 @@ export class ColumnFilter extends BaseComponent {
 
     onOverlayAnimationAfterLeave(event: MotionEvent) {
         this.restoreOverlayAppend();
+        ZIndexUtils.clear(this.overlay);
         this.onOverlayHide();
         this.renderOverlay.set(false);
 
         if (this.overlaySubscription) {
             this.overlaySubscription.unsubscribe();
         }
-
-        ZIndexUtils.clear(this.overlay);
 
         this.onHide.emit({ originalEvent: event as any });
     }
@@ -6525,6 +6540,7 @@ export class ColumnFilter extends BaseComponent {
         return !(
             findSingle((this.overlay as HTMLElement).nextElementSibling!, '[data-pc-section="filteroverlay"]') ||
             findSingle((this.overlay as HTMLElement).nextElementSibling!, '[data-pc-name="popover"]') ||
+            findSingle((this.overlay as HTMLElement).nextElementSibling!, '[data-pc-name="pcoverlay"]') ||
             this.overlay?.isSameNode(event.target) ||
             this.overlay?.contains(event.target) ||
             icon?.nativeElement.isSameNode(event.target) ||
@@ -6594,6 +6610,12 @@ export class ColumnFilter extends BaseComponent {
         if (this.scrollHandler) {
             this.scrollHandler.unbindScrollListener();
         }
+    }
+
+    show() {
+        this.renderOverlay.set(true);
+        this.overlayVisible = true;
+        this.cd.markForCheck();
     }
 
     hide() {

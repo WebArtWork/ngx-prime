@@ -1702,6 +1702,7 @@ export class DatePicker extends BaseInput<DatePickerPassThrough> {
             setTimeout(() => {
                 this.updateFocus();
             }, 1);
+            this.onYearChange.emit({ month: this.currentMonth + 1, year: this.currentYear });
         } else if (this.currentView === 'year') {
             this.decrementDecade();
             setTimeout(() => {
@@ -1734,6 +1735,7 @@ export class DatePicker extends BaseInput<DatePickerPassThrough> {
             setTimeout(() => {
                 this.updateFocus();
             }, 1);
+            this.onYearChange.emit({ month: this.currentMonth + 1, year: this.currentYear });
         } else if (this.currentView === 'year') {
             this.incrementDecade();
             setTimeout(() => {
@@ -1927,7 +1929,7 @@ export class DatePicker extends BaseInput<DatePickerPassThrough> {
     }
 
     formatDateKey(date: Date): string {
-        return `${date.getFullYear()}-${date.getMonth()}-${date.getDate()}`;
+        return `${date.getFullYear()}-${date.getMonth() + 1}-${date.getDate()}`;
     }
 
     setCurrentHourPM(hours: number) {
@@ -2152,13 +2154,13 @@ export class DatePicker extends BaseInput<DatePickerPassThrough> {
     }
 
     isYearSelected(year: number) {
-        if (this.isComparable()) {
-            let value = this.isRangeSelection() ? this.value[0] : this.value;
-
-            return !this.isMultipleSelection() ? value.getFullYear() === year : false;
+        if (!this.isComparable() || this.isMultipleSelection()) {
+            return false;
         }
 
-        return false;
+        const value = this.isRangeSelection() ? this.value[0] : this.value;
+
+        return value ? value.getFullYear() === year : false;
     }
 
     isDateEquals(value: any, dateMeta: any) {
@@ -3024,18 +3026,14 @@ export class DatePicker extends BaseInput<DatePickerPassThrough> {
         // into a single `else if` per distinct condition (in original top-to-bottom order) with the
         // fallthrough's cascading corrective steps kept in its body.
         if (isMinDate && minHoursExceeds12 && this._minDate!.getHours() === 12 && this._minDate!.getHours() > convertedHour) {
-            returnTimeTriple[0] = 11;
+            this.setCurrentHourPM(this._minDate!.getHours());
+            returnTimeTriple[0] = this.currentHour || 0;
             returnTimeTriple[1] = this._minDate!.getMinutes();
             returnTimeTriple[2] = this._minDate!.getSeconds();
         } else if (isMinDate && this._minDate!.getHours() === convertedHour && this._minDate!.getMinutes() > minute) {
             returnTimeTriple[1] = this._minDate!.getMinutes();
             returnTimeTriple[2] = this._minDate!.getSeconds();
         } else if (isMinDate && this._minDate!.getHours() === convertedHour && this._minDate!.getMinutes() === minute && this._minDate!.getSeconds() > second) {
-            returnTimeTriple[2] = this._minDate!.getSeconds();
-        } else if (isMinDate && !minHoursExceeds12 && this._minDate!.getHours() - 1 === convertedHour && this._minDate!.getHours() > convertedHour) {
-            returnTimeTriple[0] = 11;
-            this.pm = true;
-            returnTimeTriple[1] = this._minDate!.getMinutes();
             returnTimeTriple[2] = this._minDate!.getSeconds();
         } else if (isMinDate && minHoursExceeds12 && this._minDate!.getHours() > convertedHour && convertedHour !== 12) {
             this.setCurrentHourPM(this._minDate!.getHours());

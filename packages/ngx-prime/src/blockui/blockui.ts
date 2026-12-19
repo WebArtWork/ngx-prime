@@ -27,7 +27,8 @@ const BLOCKUI_INSTANCE = new InjectionToken<BlockUI>('BLOCKUI_INSTANCE');
     providers: [BlockUiStyle, { provide: BLOCKUI_INSTANCE, useExisting: BlockUI }, { provide: PARENT_INSTANCE, useExisting: BlockUI }],
     host: {
         '[attr.aria-busy]': '_blocked',
-        '[class]': "cn(cx('root'), styleClass())"
+        '[class]': "cn(cx('root'), styleClass())",
+        style: 'display: none'
     },
     hostDirectives: [Bind]
 })
@@ -102,6 +103,7 @@ export class BlockUI extends BaseComponent<BlockUIPassThrough> {
 
     onAfterViewInit() {
         if (this._blocked) this.block();
+        else this.el.nativeElement.style.display = 'none';
 
         if (this.target() && !this.target().getBlockableElement) {
             throw 'Target of BlockUI must implement BlockableUI interface';

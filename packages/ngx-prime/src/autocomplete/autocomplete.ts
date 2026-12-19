@@ -926,13 +926,15 @@ export class AutoComplete extends BaseInput<AutoCompletePassThrough> {
 
     _componentStyle = inject(AutoCompleteStyle);
 
-    $appendTo = computed(() => this.appendTo() || this.config.overlayAppendTo());
+    $appendTo = computed(() => this.appendTo() || this.overlayOptions()?.appendTo || this.config.overlayAppendTo());
 
     visibleOptions = computed(() => (this.group() ? this.flatOptions(this._suggestions()) : this._suggestions() || []));
 
     inputValue = computed(() => {
         const modelValue = this.modelValue();
-        const selectedOption = this.optionValueSelected ? (this._suggestions() || []).find((option: any) => equals(option, modelValue, this.equalityKey())) : modelValue;
+        const selectedOption = this.optionValueSelected
+            ? (this._suggestions() || []).find((option: any) => (option !== null && typeof option === 'object' ? equals(this.getOptionValue(option), modelValue) : equals(option, modelValue, this.equalityKey())))
+            : modelValue;
 
         if (isNotEmpty(modelValue)) {
             if (typeof modelValue === 'object' || this.optionValueSelected) {
@@ -992,7 +994,7 @@ export class AutoComplete extends BaseInput<AutoCompletePassThrough> {
     }
 
     get optionValueSelected() {
-        return typeof this.modelValue() === 'string' && this.optionValue();
+        return typeof this.modelValue() !== 'object' && !!this.optionValue();
     }
 
     chipItemClass(index) {
@@ -1601,6 +1603,11 @@ export class AutoComplete extends BaseInput<AutoCompletePassThrough> {
         }
 
         if (!this.overlayVisible) {
+            // In multiple mode Enter adds a chip; it must not also submit the form.
+            if (this.multiple()) {
+                event.preventDefault();
+            }
+
             return;
         } else {
             if (this.focusedOptionIndex() !== -1) {

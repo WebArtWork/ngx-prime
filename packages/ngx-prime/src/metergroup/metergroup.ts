@@ -66,7 +66,7 @@ export class MeterGroupLabel extends BaseComponent<MeterGroupPassThrough> {
     template: `
         @if (labelPosition() === 'start') {
             @if (!labelTemplate() && !_labelTemplate) {
-                <p-meterGroupLabel [value]="value()" [labelPosition]="labelPosition()" [labelOrientation]="labelOrientation()" [min]="min()" [max]="max()" [iconTemplate]="iconTemplate() || _iconTemplate" [pt]="pt" [unstyled]="unstyled()" />
+                <p-meterGroupLabel [value]="value()" [labelPosition]="labelPosition()" [labelOrientation]="labelOrientation()" [min]="min()" [max]="max()" [iconTemplate]="iconTemplate() || _iconTemplate" [pt]="pt()" [unstyled]="unstyled()" />
             }
             <ng-container *ngTemplateOutlet="labelTemplate() || labelTemplate(); context: { $implicit: value(), totalPercent: totalPercent(), percentages: percentages() }"></ng-container>
         }
@@ -96,7 +96,7 @@ export class MeterGroupLabel extends BaseComponent<MeterGroupPassThrough> {
         <ng-container *ngTemplateOutlet="endTemplate() || _endTemplate; context: { $implicit: value(), totalPercent: totalPercent(), percentages: percentages() }"></ng-container>
         @if (labelPosition() === 'end') {
             @if (!labelTemplate() && !_labelTemplate) {
-                <p-meterGroupLabel [value]="value()" [labelPosition]="labelPosition()" [labelOrientation]="labelOrientation()" [min]="min()" [max]="max()" [iconTemplate]="iconTemplate() || _iconTemplate" [pt]="pt" [unstyled]="unstyled()" />
+                <p-meterGroupLabel [value]="value()" [labelPosition]="labelPosition()" [labelOrientation]="labelOrientation()" [min]="min()" [max]="max()" [iconTemplate]="iconTemplate() || _iconTemplate" [pt]="pt()" [unstyled]="unstyled()" />
             }
             <ng-container *ngTemplateOutlet="labelTemplate() || _labelTemplate; context: { $implicit: value(), totalPercent: totalPercent(), percentages: percentages() }"></ng-container>
         }

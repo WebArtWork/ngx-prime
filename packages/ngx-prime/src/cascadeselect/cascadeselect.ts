@@ -113,7 +113,7 @@ export const CASCADESELECT_VALUE_ACCESSOR: any = {
                         [dirty]="dirty()"
                         [optionTemplate]="optionTemplate()"
                         [pBind]="ptm('optionList')"
-                        [pt]="pt"
+                        [pt]="pt()"
                         [unstyled]="unstyled()"
                     ></ul>
                 }
@@ -387,7 +387,7 @@ export class CascadeSelectSub extends BaseComponent {
                             [attr.aria-orientation]="'horizontal'"
                             [pBind]="ptm('list')"
                             [attr.aria-label]="listlabel"
-                            [pt]="pt"
+                            [pt]="pt()"
                             [unstyled]="unstyled()"
                         ></ul>
                     </div>
@@ -778,7 +778,7 @@ export class CascadeSelect extends BaseEditableHolder<CascadeSelectPassThrough> 
 
     $variant = computed(() => this.variant() || this.config.inputStyle() || this.config.inputVariant());
 
-    $appendTo = computed(() => this.appendTo() || this.config.overlayAppendTo());
+    $appendTo = computed(() => this.appendTo() || this.overlayOptions()?.appendTo || this.config.overlayAppendTo());
 
     pcFluid: Fluid | null = inject(Fluid, { optional: true, host: true, skipSelf: true });
 
