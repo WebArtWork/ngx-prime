@@ -249,7 +249,7 @@ export class ToastItem extends BaseComponent<ToastPassThrough> {
                 [message]="msg"
                 [index]="i"
                 [life]="life()"
-                [clearAll]="clearAllTrigger()"
+                [clearAll]="clearedMessages().has(msg) ? clearAllTrigger() : null"
                 (onClose)="onMessageClose($event)"
                 (onAnimationEnd)="onAnimationEnd()"
                 (onAnimationStart)="onAnimationStart()"
@@ -403,6 +403,9 @@ export class Toast extends BaseComponent<ToastPassThrough> {
 
     clearAllTrigger = signal<object | null>(null);
 
+    // The messages a clear() applies to: ones added after it stay, even in the same tick.
+    clearedMessages = signal<Set<ToastMessageOptions>>(new Set());
+
     constructor() {
         super();
     }
@@ -434,7 +437,7 @@ export class Toast extends BaseComponent<ToastPassThrough> {
     }
 
     clearAll() {
-        // trigger signal to clear all messages
+        this.clearedMessages.set(new Set([...this.clearedMessages(), ...(this.messages ?? [])]));
         this.clearAllTrigger.set({});
     }
 
@@ -466,9 +469,6 @@ export class Toast extends BaseComponent<ToastPassThrough> {
     }
 
     add(messages: ToastMessageOptions[]): void {
-        // A clear() before must not also close the messages that come after it.
-        this.clearAllTrigger.set(null);
-
         this.messages = this.messages ? [...this.messages, ...messages] : [...messages];
 
         if (this.preventDuplicates()) {
@@ -502,6 +502,12 @@ export class Toast extends BaseComponent<ToastPassThrough> {
 
     onMessageClose(event: ToastItemCloseEvent) {
         this.messages?.splice(event.index, 1);
+
+        if (event.message && this.clearedMessages().has(event.message)) {
+            const cleared = new Set(this.clearedMessages());
+            cleared.delete(event.message);
+            this.clearedMessages.set(cleared);
+        }
 
         this.onClose.emit({
             message: event.message

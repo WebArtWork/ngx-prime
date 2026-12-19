@@ -249,6 +249,17 @@ describe('Fixes ported from open PrimeNG pull requests', () => {
         expect(el.textContent).toContain('Second');
     });
 
+    it('#19478 Toast: clear() then add() in the same callback replaces the messages', async () => {
+        const { fixture, el, host } = await render(ToastHost);
+        host.messageService.add({ severity: 'info', summary: 'Old', sticky: true });
+        await waitFor(fixture, () => el.textContent!.includes('Old'));
+        host.messageService.clear();
+        host.messageService.add({ severity: 'info', summary: 'New', sticky: true });
+        await waitFor(fixture, () => !el.textContent!.includes('Old'));
+        await settle(fixture);
+        expect(el.textContent).toContain('New');
+    });
+
     it('#19552 #19439 BlockUI: content stays hidden while not blocked', async () => {
         const { el } = await render(BlockUIHost);
         expect(query(el, 'p-blockui').style.display).toBe('none');
