@@ -62,6 +62,8 @@ export class FocusTrap extends BaseComponent {
     }
 
     createHiddenFocusableElements() {
+        // onInit and the effect both create them: replace, never add a second pair.
+        this.removeHiddenFocusableElements();
         const tabindex = '0';
 
         const createFocusableElement = (onFocus) =>
