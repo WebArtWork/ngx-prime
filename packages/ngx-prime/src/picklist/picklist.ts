@@ -887,7 +887,7 @@ export class PickList extends BaseComponent {
     get moveBottomAriaLabel() {
         const bottomButtonAriaLabel = this.bottomButtonAriaLabel();
 
-        return bottomButtonAriaLabel ? bottomButtonAriaLabel : this.config.translation.aria ? this.config.translation.aria.moveDown : undefined;
+        return bottomButtonAriaLabel ? bottomButtonAriaLabel : this.config.translation.aria ? this.config.translation.aria.moveBottom : undefined;
     }
 
     get moveToTargetAriaLabel() {
