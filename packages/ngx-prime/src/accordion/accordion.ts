@@ -288,13 +288,20 @@ export class AccordionHeader extends BaseComponent<AccordionHeaderPassThrough> {
     private findNextPanel(panelElement, selfCheck = false) {
         const element = selfCheck ? panelElement : panelElement.nextElementSibling;
 
-        return element ? (getAttribute(element, 'data-p-disabled') ? this.findNextPanel(element) : this.findHeader(element)) : null;
+        return element ? (this.isPanelSkipped(element) ? this.findNextPanel(element) : this.findHeader(element)) : null;
     }
 
     private findPrevPanel(panelElement, selfCheck = false) {
         const element = selfCheck ? panelElement : panelElement.previousElementSibling;
 
-        return element ? (getAttribute(element, 'data-p-disabled') ? this.findPrevPanel(element) : this.findHeader(element)) : null;
+        return element ? (this.isPanelSkipped(element) ? this.findPrevPanel(element) : this.findHeader(element)) : null;
+    }
+
+    // A panel is skipped when it is disabled, or when only its header is (the deprecated [disabled] on the header).
+    private isPanelSkipped(panelElement) {
+        const header = this.findHeader(panelElement);
+
+        return !!getAttribute(panelElement, 'data-p-disabled') || (!!header && !!getAttribute(header, 'data-p-disabled'));
     }
 
     private findFirstPanel() {

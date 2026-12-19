@@ -39,6 +39,14 @@ class PrimeNgMarkupHost {
                 <p-accordion-header [panel]="c0" [disabled]="true">Header I</p-accordion-header>
                 <p-accordion-content #c0="ngAccordionPanel">Content I</p-accordion-content>
             </p-accordion-panel>
+            <p-accordion-panel value="1">
+                <p-accordion-header>Header II</p-accordion-header>
+                <p-accordion-content>Content II</p-accordion-content>
+            </p-accordion-panel>
+            <p-accordion-panel value="2">
+                <p-accordion-header [disabled]="true">Header III</p-accordion-header>
+                <p-accordion-content>Content III</p-accordion-content>
+            </p-accordion-panel>
         </p-accordion>
     `
 })
@@ -157,6 +165,16 @@ describe('Accordion with the 22.0.x markup', () => {
     it('still compiles, and disabled on the header disables it', async () => {
         const { headers } = await render(LegacyMarkupHost);
         expect(headers[0].getAttribute('aria-disabled')).toBe('true');
+    });
+
+    it('skips headers disabled with [disabled] during keyboard navigation', async () => {
+        const { headers } = await render(LegacyMarkupHost);
+        headers[1].focus();
+
+        for (const code of ['ArrowDown', 'ArrowUp', 'Home', 'End']) {
+            key(headers[1], code);
+            expect(document.activeElement).toBe(headers[1]);
+        }
     });
 });
 
