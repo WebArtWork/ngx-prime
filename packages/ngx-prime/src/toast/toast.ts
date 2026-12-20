@@ -164,7 +164,7 @@ export class ToastItem extends BaseComponent<ToastPassThrough> {
 
         effect(() => {
             if (this.clearAll()) {
-                this.visible.set(false);
+                this.close();
             }
         });
     }
@@ -181,6 +181,7 @@ export class ToastItem extends BaseComponent<ToastPassThrough> {
                 this.visible.set(true);
                 this.timeout = setTimeout(
                     () => {
+                        this.isClosing = true;
                         this.visible.set(false);
                     },
                     this.message()?.life || this.life() || 3000
@@ -207,11 +208,15 @@ export class ToastItem extends BaseComponent<ToastPassThrough> {
     }
 
     onCloseIconClick = (event: Event) => {
+        this.close();
+        event.preventDefault();
+    };
+
+    close() {
         this.isClosing = true;
         this.clearTimeout();
         this.visible.set(false);
-        event.preventDefault();
-    };
+    }
 
     get closeAriaLabel() {
         return this.config.translation.aria ? this.config.translation.aria.close : undefined;
@@ -244,13 +249,13 @@ export class ToastItem extends BaseComponent<ToastPassThrough> {
                 [message]="msg"
                 [index]="i"
                 [life]="life()"
-                [clearAll]="clearAllTrigger()"
+                [clearAll]="clearedMessages().has(msg) ? clearAllTrigger() : null"
                 (onClose)="onMessageClose($event)"
                 (onAnimationEnd)="onAnimationEnd()"
                 (onAnimationStart)="onAnimationStart()"
                 [template]="template() || _template"
                 [headlessTemplate]="headlessTemplate() || _headlessTemplate"
-                [pt]="pt"
+                [pt]="pt()"
                 [unstyled]="unstyled()"
                 [motionOptions]="computedMotionOptions()"
             ></p-toast-item>
@@ -398,6 +403,9 @@ export class Toast extends BaseComponent<ToastPassThrough> {
 
     clearAllTrigger = signal<object | null>(null);
 
+    // The messages a clear() applies to: ones added after it stay, even in the same tick.
+    clearedMessages = signal<Set<ToastMessageOptions>>(new Set());
+
     constructor() {
         super();
     }
@@ -429,7 +437,7 @@ export class Toast extends BaseComponent<ToastPassThrough> {
     }
 
     clearAll() {
-        // trigger signal to clear all messages
+        this.clearedMessages.set(new Set([...this.clearedMessages(), ...(this.messages ?? [])]));
         this.clearAllTrigger.set({});
     }
 
@@ -495,6 +503,12 @@ export class Toast extends BaseComponent<ToastPassThrough> {
     onMessageClose(event: ToastItemCloseEvent) {
         this.messages?.splice(event.index, 1);
 
+        if (event.message && this.clearedMessages().has(event.message)) {
+            const cleared = new Set(this.clearedMessages());
+            cleared.delete(event.message);
+            this.clearedMessages.set(cleared);
+        }
+
         this.onClose.emit({
             message: event.message
         });
@@ -541,7 +555,7 @@ export class Toast extends BaseComponent<ToastPassThrough> {
                 `;
             }
 
-            this.renderer.setProperty(this.styleElement, 'innerHTML', innerHTML);
+            this.renderer.setProperty(this.styleElement, 'textContent', innerHTML);
             setAttribute(this.styleElement, 'nonce', this.config?.csp()?.nonce);
         }
     }

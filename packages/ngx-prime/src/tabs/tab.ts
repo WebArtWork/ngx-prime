@@ -141,7 +141,7 @@ export class Tab extends BaseComponent<TabPassThrough> {
                 break;
 
             default:
-                break;
+                return;
         }
 
         event.stopPropagation();

@@ -576,7 +576,7 @@ export class DynamicDialog extends BaseComponent<DialogPassThrough> {
                 `;
             }
 
-            this.renderer.setProperty(this.styleElement, 'innerHTML', innerHTML);
+            this.renderer.setProperty(this.styleElement, 'textContent', innerHTML);
         }
     }
 

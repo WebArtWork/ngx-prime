@@ -254,7 +254,7 @@ export class SelectItem extends BaseComponent {
         @if (isVisibleClearIcon) {
             <ng-container>
                 @if (!clearIconTemplate && !_clearIconTemplate) {
-                    <svg data-p-icon="times" [class]="cx('clearIcon')" [pBind]="ptm('clearIcon')" (click)="clear($event)" [attr.data-pc-section]="'clearicon'" />
+                    <svg data-p-icon="times" [class]="cx('clearIcon')" [pBind]="ptm('clearIcon')" (click)="clear($event)" [attr.data-pc-section]="'clearicon'" aria-hidden="true" />
                 }
                 @if (clearIconTemplate || _clearIconTemplate) {
                     <span [class]="cx('clearIcon')" [pBind]="ptm('clearIcon')" (click)="clear($event)" [attr.data-pc-section]="'clearicon'">
@@ -285,10 +285,10 @@ export class SelectItem extends BaseComponent {
                 @if (!dropdownIconTemplate && !_dropdownIconTemplate) {
                     <ng-container>
                         @if (dropdownIcon()) {
-                            <span [class]="cn(cx('dropdownIcon'), dropdownIcon())" [pBind]="ptm('dropdownIcon')"></span>
+                            <span [class]="cn(cx('dropdownIcon'), dropdownIcon())" [pBind]="ptm('dropdownIcon')" aria-hidden="true"></span>
                         }
                         @if (!dropdownIcon()) {
-                            <svg data-p-icon="chevron-down" [class]="cx('dropdownIcon')" [pBind]="ptm('dropdownIcon')" />
+                            <svg data-p-icon="chevron-down" [class]="cx('dropdownIcon')" [pBind]="ptm('dropdownIcon')" aria-hidden="true" />
                         }
                     </ng-container>
                 }
@@ -826,7 +826,7 @@ export class Select extends BaseInput<SelectPassThrough> implements AfterViewIni
 
     itemsWrapper: Nullable<HTMLDivElement>;
 
-    $appendTo = computed(() => this.appendTo() || this.config.overlayAppendTo());
+    $appendTo = computed(() => this.appendTo() || this.overlayOptions()?.appendTo || this.config.overlayAppendTo());
 
     /**
      * Custom item template.

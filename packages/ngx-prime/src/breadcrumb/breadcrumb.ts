@@ -103,7 +103,7 @@ const BREADCRUMB_INSTANCE = new InjectionToken<Breadcrumb>('BREADCRUMB_INSTANCE'
                     </li>
                 }
                 @if (model() && home()) {
-                    <li [class]="cx('separator')" [pBind]="ptm('separator')">
+                    <li [class]="cx('separator')" [pBind]="ptm('separator')" aria-hidden="true">
                         @if (!separatorTemplate() && !_separatorTemplate) {
                             <svg data-p-icon="chevron-right" [pBind]="ptm('separatorIcon')" aria-hidden="true" />
                         }
@@ -195,7 +195,7 @@ const BREADCRUMB_INSTANCE = new InjectionToken<Breadcrumb>('BREADCRUMB_INSTANCE'
                         </li>
                     }
                     @if (!end && menuitem.visible !== false) {
-                        <li [class]="cx('separator')" [pBind]="ptm('separator')">
+                        <li [class]="cx('separator')" [pBind]="ptm('separator')" aria-hidden="true">
                             @if (!separatorTemplate() && !_separatorTemplate) {
                                 <svg data-p-icon="chevron-right" [pBind]="ptm('separatorIcon')" aria-hidden="true" />
                             }

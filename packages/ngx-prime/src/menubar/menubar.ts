@@ -805,7 +805,7 @@ export class Menubar extends BaseComponent<MenubarPassThrough> {
                 this.onItemChange(event, 'hover');
             }
         } else {
-            this.onItemChange({ event, processedItem: event.processedItem, focus: this.autoDisplay }, 'hover');
+            this.onItemChange({ event, processedItem: event.processedItem, focus: this.autoDisplay() }, 'hover');
         }
     }
 
@@ -1033,7 +1033,11 @@ export class Menubar extends BaseComponent<MenubarPassThrough> {
     }
 
     isValidItem(processedItem: any): boolean {
-        return !!processedItem && !this.isItemDisabled(processedItem.item) && !this.isItemSeparator(processedItem.item);
+        return !!processedItem && !this.isItemDisabled(processedItem.item) && !this.isItemSeparator(processedItem.item) && this.isItemVisible(processedItem.item);
+    }
+
+    isItemVisible(item: any): boolean {
+        return this.getItemProp(item, 'visible') !== false;
     }
 
     isItemDisabled(item: any): boolean {
@@ -1264,6 +1268,7 @@ export class Menubar extends BaseComponent<MenubarPassThrough> {
                     }
 
                     this.mobileActive = false;
+                    this.cd.markForCheck();
                 });
             }
         }
@@ -1279,6 +1284,7 @@ export class Menubar extends BaseComponent<MenubarPassThrough> {
 
                     if (isOutsideContainer) {
                         isOutsideMenuButton ? (this.mobileActive = false) : this.hide();
+                        this.cd.markForCheck();
                     }
                 });
             }

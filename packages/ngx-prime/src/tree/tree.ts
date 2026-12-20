@@ -183,7 +183,7 @@ const TREENODE_INSTANCE = new InjectionToken<UITreeNode>('TREENODE_INSTANCE');
                                 [itemSize]="itemSize()"
                                 [level]="level() + 1"
                                 [loadingMode]="loadingMode()"
-                                [pt]="pt"
+                                [pt]="pt()"
                                 [unstyled]="unstyled()"
                             ></p-tree-node>
                         }
@@ -593,10 +593,20 @@ export class UITreeNode extends BaseComponent<TreePassThrough> {
 
             //enter
             case 'Enter':
-            case 'Space':
             case 'NumpadEnter':
                 this.onEnter(event);
                 break;
+
+            case 'Space': {
+                const target = event.target as HTMLElement | null;
+
+                // Space typed into a field inside a node template is text, not a toggle.
+                if (!(target instanceof HTMLElement && ['INPUT', 'TEXTAREA'].includes(target.nodeName))) {
+                    this.onEnter(event);
+                }
+
+                break;
+            }
             //tab
             case 'Tab':
                 this.setAllNodesTabIndexes();
@@ -878,7 +888,7 @@ export class UITreeNode extends BaseComponent<TreePassThrough> {
                                         [itemSize]="scrollerOptions.itemSize"
                                         [indentation]="indentation()"
                                         [loadingMode]="loadingMode()"
-                                        [pt]="pt"
+                                        [pt]="pt()"
                                         [unstyled]="unstyled()"
                                     ></p-tree-node>
                                 }
@@ -897,7 +907,7 @@ export class UITreeNode extends BaseComponent<TreePassThrough> {
                     @if (getRootNode()) {
                         <ul #content [class]="cx('rootChildren')" role="tree" [attr.aria-label]="ariaLabel()" [attr.aria-labelledby]="ariaLabelledBy()" [pBind]="ptm('rootChildren')">
                             @for (node of getRootNode(); track trackBy().bind(this)(index, node); let firstChild = $first; let lastChild = $last; let index = $index) {
-                                <p-tree-node [node]="node" [firstChild]="firstChild" [lastChild]="lastChild" [index]="index" [level]="0" [loadingMode]="loadingMode()" [pt]="pt" [unstyled]="unstyled()"></p-tree-node>
+                                <p-tree-node [node]="node" [firstChild]="firstChild" [lastChild]="lastChild" [index]="index" [level]="0" [loadingMode]="loadingMode()" [pt]="pt()" [unstyled]="unstyled()"></p-tree-node>
                             }
                         </ul>
                     }

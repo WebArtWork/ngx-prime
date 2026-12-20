@@ -966,7 +966,7 @@ export class OrderList extends BaseComponent<OrderListPassThrough> {
                     }
                 `;
 
-                this.renderer.setProperty(this.styleElement, 'innerHTML', innerHTML);
+                this.renderer.setProperty(this.styleElement, 'textContent', innerHTML);
                 setAttribute(this.styleElement, 'nonce', this.config?.csp()?.nonce);
             }
         }

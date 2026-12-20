@@ -111,7 +111,7 @@ const ORGANIZATIONCHART_INSTANCE = new InjectionToken<OrganizationChart>('ORGANI
                 <tr [ngStyle]="getChildStyle(node())" [class]="cx('nodeChildren')" [pBind]="ptm('nodeChildren')" role="presentation">
                     @for (child of node().children; track child) {
                         <td colspan="2" [pBind]="ptm('nodeCell')" role="presentation">
-                            <table [class]="cx('table')" role="presentation" pOrganizationChartNode [unstyled]="unstyled()" [pt]="pt" [node]="child" [collapsible]="node().children && node().children.length > 0 && collapsible()"></table>
+                            <table [class]="cx('table')" role="presentation" pOrganizationChartNode [unstyled]="unstyled()" [pt]="pt()" [node]="child" [collapsible]="node().children && node().children.length > 0 && collapsible()"></table>
                         </td>
                     }
                 </tr>
@@ -225,7 +225,7 @@ export class OrganizationChartNode extends BaseComponent {
     imports: [CommonModule, OrganizationChartNode, SharedModule, BindModule],
     template: `
         @if (root) {
-            <table [class]="cx('table')" role="presentation" [collapsible]="collapsible()" pOrganizationChartNode [pt]="pt" [unstyled]="unstyled()" [node]="root" [pBind]="ptm('table')"></table>
+            <table [class]="cx('table')" role="presentation" [collapsible]="collapsible()" pOrganizationChartNode [pt]="pt()" [unstyled]="unstyled()" [node]="root" [pBind]="ptm('table')"></table>
         }
     `,
     changeDetection: ChangeDetectionStrategy.OnPush,

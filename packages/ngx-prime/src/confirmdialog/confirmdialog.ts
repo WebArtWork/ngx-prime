@@ -47,7 +47,7 @@ const CONFIRMDIALOG_INSTANCE = new InjectionToken<ConfirmDialog>('CONFIRMDIALOG_
     imports: [CommonModule, Button, Dialog, SharedModule, Bind],
     template: `
         <p-dialog
-            [pt]="pt"
+            [pt]="pt()"
             #dialog
             [visible]="visible()"
             (visibleChange)="onVisibleChange($event)"
@@ -105,11 +105,12 @@ const CONFIRMDIALOG_INSTANCE = new InjectionToken<ConfirmDialog>('CONFIRMDIALOG_
                 </ng-template>
             }
             <ng-template #footer>
-                @if (footerTemplate || _footerTemplate) {
+                <!-- this.footer(): inside this template, footer is the #footer reference. -->
+                @if (this.footer() || footerTemplate || _footerTemplate) {
                     <ng-content select="p-footer"></ng-content>
                     <ng-container *ngTemplateOutlet="footerTemplate || _footerTemplate"></ng-container>
                 }
-                @if (!footerTemplate && !_footerTemplate) {
+                @if (!this.footer() && !footerTemplate && !_footerTemplate) {
                     @if (option('rejectVisible')) {
                         <p-button
                             [pt]="ptm('pcRejectButton')"
@@ -587,7 +588,7 @@ export class ConfirmDialog extends BaseComponent<ConfirmDialogPassThrough> imple
                 `;
             }
 
-            this.styleElement.innerHTML = innerHTML;
+            this.styleElement.textContent = innerHTML;
             setAttribute(this.styleElement, 'nonce', this.config?.csp()?.nonce);
         }
     }

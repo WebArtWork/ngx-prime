@@ -20,7 +20,7 @@ import {
 } from '@angular/core';
 import { MotionEvent, MotionOptions } from '@wawjs/css-prime-motion';
 import { $dt } from '@wawjs/css-prime-styled';
-import { absolutePosition, addClass, appendChild, findSingle, focus, getOffset, isIOS, isTouchDevice } from '@wawjs/css-prime-utils';
+import { absolutePosition, addClass, appendChild, findSingle, focus, getOffset, isIOS, isTouchDevice, removeClass } from '@wawjs/css-prime-utils';
 import { OverlayService, PrimeTemplate, SharedModule } from '@wawjs/ngx-prime/api';
 import { BaseComponent, PARENT_INSTANCE } from '@wawjs/ngx-prime/basecomponent';
 import { Bind } from '@wawjs/ngx-prime/bind';
@@ -355,6 +355,9 @@ export class Popover extends BaseComponent<PopoverPassThrough> {
             if (containerOffset.top < targetOffset.top) {
                 this.container.setAttribute('data-p-popover-flipped', 'true');
                 !this.$unstyled() && addClass(this.container, 'p-popover-flipped');
+            } else {
+                this.container.removeAttribute('data-p-popover-flipped');
+                removeClass(this.container, 'p-popover-flipped');
             }
         }
     }

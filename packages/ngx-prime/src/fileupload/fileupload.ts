@@ -346,18 +346,18 @@ export class FileContent extends BaseComponent {
                         [pt]="ptm('pcChooseButton')"
                         [unstyled]="unstyled()"
                     >
-                        <ng-template #icon>
+                        <ng-template #icon let-iconClass="class">
                             @if (hasFiles() && !auto()) {
                                 @if (uploadIcon()) {
-                                    <span class="p-button-icon p-button-icon-left" [ngClass]="uploadIcon()" [pBind]="ptm('pcChooseButton')?.icon"></span>
+                                    <span [class]="iconClass" [ngClass]="uploadIcon()" [pBind]="ptm('pcChooseButton')?.icon"></span>
                                 }
                                 @if (!uploadIcon()) {
                                     <ng-container>
                                         @if (!uploadIconTemplate && !_uploadIconTemplate) {
-                                            <svg data-p-icon="upload" [class]="'p-button-icon p-button-icon-left'" [pBind]="ptm('pcChooseButton')?.icon" />
+                                            <svg data-p-icon="upload" [class]="iconClass" [pBind]="ptm('pcChooseButton')?.icon" />
                                         }
                                         @if (_uploadIconTemplate || uploadIconTemplate) {
-                                            <span class="p-button-icon p-button-icon-left" [pBind]="ptm('pcChooseButton')?.icon">
+                                            <span [class]="iconClass" [pBind]="ptm('pcChooseButton')?.icon">
                                                 <ng-template *ngTemplateOutlet="_uploadIconTemplate || uploadIconTemplate"></ng-template>
                                             </span>
                                         }
@@ -365,7 +365,7 @@ export class FileContent extends BaseComponent {
                                 }
                             } @else {
                                 @if (chooseIcon()) {
-                                    <span class="p-button-icon p-button-icon-left pi" [ngClass]="chooseIcon()" [pBind]="ptm('pcChooseButton')?.icon"></span>
+                                    <span [class]="cn(iconClass, 'pi')" [ngClass]="chooseIcon()" [pBind]="ptm('pcChooseButton')?.icon"></span>
                                 }
                                 @if (!chooseIcon()) {
                                     <ng-container>

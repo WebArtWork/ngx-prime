@@ -1,5 +1,5 @@
 import { isPlatformBrowser } from '@angular/common';
-import { booleanAttribute, computed, Directive, effect, ElementRef, inject, InjectionToken, input, NgModule, NgZone, numberAttribute, TemplateRef, ViewContainerRef } from '@angular/core';
+import { booleanAttribute, computed, Directive, effect, ElementRef, EmbeddedViewRef, inject, InjectionToken, input, NgModule, NgZone, numberAttribute, TemplateRef, ViewContainerRef } from '@angular/core';
 import { appendChild, createElement, fadeIn, findSingle, getOuterHeight, getOuterWidth, getViewport, getWindowScrollLeft, getWindowScrollTop, hasClass, removeChild, uuid } from '@wawjs/css-prime-utils';
 import { TooltipOptions } from '@wawjs/ngx-prime/api';
 import { BaseComponent, PARENT_INSTANCE } from '@wawjs/ngx-prime/basecomponent';
@@ -25,6 +25,8 @@ const TOOLTIP_INSTANCE = new InjectionToken<Tooltip>('TOOLTIP_INSTANCE');
 export class Tooltip extends BaseComponent<TooltipPassThroughOptions> {
     zone = inject(NgZone);
     private viewContainer = inject(ViewContainerRef);
+
+    private contentViewRef: EmbeddedViewRef<unknown> | null = null;
 
     componentName = 'Tooltip';
 
@@ -479,7 +481,7 @@ export class Tooltip extends BaseComponent<TooltipPassThroughOptions> {
         this.container.appendChild(this.tooltipText);
 
         if (this.getOption('appendTo') === 'body') document.body.appendChild(this.container);
-        else if (this.getOption('appendTo') === 'target') appendChild(this.container, this.el.nativeElement);
+        else if (this.getOption('appendTo') === 'target') appendChild(this.el.nativeElement, this.container);
         else appendChild(this.getOption('appendTo'), this.container);
 
         this.container.style.display = 'none';
@@ -508,7 +510,7 @@ export class Tooltip extends BaseComponent<TooltipPassThroughOptions> {
 
     unbindContainerMouseleaveListener() {
         if (this.containerMouseleaveListener) {
-            this.bindContainerMouseleaveListener();
+            this.containerMouseleaveListener();
             this.containerMouseleaveListener = null;
         }
     }
@@ -551,14 +553,22 @@ export class Tooltip extends BaseComponent<TooltipPassThroughOptions> {
         this.remove();
     }
 
+    destroyContentView() {
+        this.contentViewRef?.destroy();
+        this.contentViewRef = null;
+    }
+
     updateText() {
         const content = this.getOption('tooltipLabel');
 
-        if (content && typeof (content as TemplateRef<any>).createEmbeddedView === 'function') {
-            const embeddedViewRef = this.viewContainer.createEmbeddedView(content);
+        this.destroyContentView();
+        this.tooltipText.innerHTML = '';
 
-            embeddedViewRef.detectChanges();
-            embeddedViewRef.rootNodes.forEach((node) => this.tooltipText.appendChild(node));
+        if (content && typeof (content as TemplateRef<any>).createEmbeddedView === 'function') {
+            this.contentViewRef = this.viewContainer.createEmbeddedView(content);
+
+            this.contentViewRef.detectChanges();
+            this.contentViewRef.rootNodes.forEach((node) => this.tooltipText.appendChild(node));
         } else if (this.getOption('escape')) {
             this.tooltipText.innerHTML = '';
             this.tooltipText.appendChild(document.createTextNode(content));
@@ -787,6 +797,7 @@ export class Tooltip extends BaseComponent<TooltipPassThroughOptions> {
         this.unbindScrollListener();
         this.unbindContainerMouseleaveListener();
         this.unbindDocumentTouchListener();
+        this.destroyContentView();
         this.clearTimeouts();
         this.container = null;
         this.scrollHandler = null;

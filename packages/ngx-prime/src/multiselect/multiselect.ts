@@ -364,7 +364,7 @@ export class MultiSelectItem extends BaseComponent {
                                         [binary]="true"
                                         (onChange)="onToggleAll($event)"
                                         [variant]="$variant()"
-                                        [disabled]="$disabled()"
+                                        [disabled]="disabledToggleAll()"
                                         [unstyled]="unstyled()"
                                         #headerCheckbox
                                     >
@@ -484,7 +484,7 @@ export class MultiSelectItem extends BaseComponent {
                                             [highlightOnSelect]="highlightOnSelect()"
                                             (onClick)="onOptionSelect($event, false, getOptionIndex(i, scrollerOptions))"
                                             (onMouseEnter)="onOptionMouseEnter($event, getOptionIndex(i, scrollerOptions))"
-                                            [pt]="pt"
+                                            [pt]="pt()"
                                             [unstyled]="unstyled()"
                                         ></li>
                                     }
@@ -1136,7 +1136,7 @@ export class MultiSelect extends BaseEditableHolder<MultiSelectPassThrough> {
 
     $variant = computed(() => this.variant() || this.config.inputStyle() || this.config.inputVariant());
 
-    $appendTo = computed(() => this.appendTo() || this.config.overlayAppendTo());
+    $appendTo = computed(() => this.appendTo() || this.overlayOptions()?.appendTo || this.config.overlayAppendTo());
 
     $pcMultiSelect: MultiSelect | undefined = inject(MULTISELECT_INSTANCE, { optional: true, skipSelf: true }) ?? undefined;
 
@@ -1248,6 +1248,8 @@ export class MultiSelect extends BaseEditableHolder<MultiSelectPassThrough> {
     startRangeIndex = signal<number>(-1);
 
     focusedOptionIndex = signal<number>(-1);
+
+    disabledToggleAll = computed(() => this.$disabled() || !this.visibleOptions()?.length);
 
     selectedOptions: any;
 
@@ -1503,7 +1505,7 @@ export class MultiSelect extends BaseEditableHolder<MultiSelectPassThrough> {
     }
 
     searchFields() {
-        return (this.filterBy() || this.optionLabel() || 'label').split(',');
+        return this.filterBy()?.split(',') || this.filterFields() || [this.optionLabel() || 'label'];
     }
 
     findNearestSelectedOptionIndex(index, firstCheckUp = false) {

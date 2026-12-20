@@ -909,7 +909,7 @@ export class Password extends BaseInput<PasswordPassThrough> {
 
     readonly templates = contentChildren(PrimeTemplate);
 
-    $appendTo = computed(() => this.appendTo() || this.config.overlayAppendTo());
+    $appendTo = computed(() => this.appendTo() || this.overlayOptions()?.appendTo || this.config.overlayAppendTo());
 
     _contentTemplate: TemplateRef<void> | undefined;
 
