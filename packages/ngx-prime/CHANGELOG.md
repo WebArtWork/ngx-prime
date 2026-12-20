@@ -1,5 +1,23 @@
 # @wawjs/ngx-prime
 
+## 22.0.10
+
+### Patch Changes
+
+- [#6](https://github.com/WebArtWork/ngx-prime/pull/6) [`922d4f8`](https://github.com/WebArtWork/ngx-prime/commit/922d4f81edecc8c85386541b2f2094a334fee908) Thanks [@CrackerakiUA](https://github.com/CrackerakiUA)! - BlockUI that starts blocked now makes its target usable again when it is unblocked; before, the target content stayed `inert`.
+
+- [#6](https://github.com/WebArtWork/ngx-prime/pull/6) [`5b41830`](https://github.com/WebArtWork/ngx-prime/commit/5b41830c5a43f0c1dc5f5b6c529d4ab0d131d6a5) Thanks [@CrackerakiUA](https://github.com/CrackerakiUA)! - Tree and TreeTable parent rows say `aria-expanded="false"` when collapsed, and leaf rows have no `aria-expanded`. The Splitter separator reports its size (`aria-valuenow`) from the start, not only after it is moved. Carousel disables its previous and next buttons at the ends of a non-circular carousel again.
+
+- [#6](https://github.com/WebArtWork/ngx-prime/pull/6) [`16c67f3`](https://github.com/WebArtWork/ngx-prime/commit/16c67f35b71130e61064e229b6c606bf9275f0a0) Thanks [@CrackerakiUA](https://github.com/CrackerakiUA)! - ScrollTop with an `icon` no longer throws when its button appears, and its button gets the translated `aria.scrollTop` label when `buttonAriaLabel` is not set. FocusTrap adds one pair of focus guards instead of two.
+
+- [#6](https://github.com/WebArtWork/ngx-prime/pull/6) [`ad64bd8`](https://github.com/WebArtWork/ngx-prime/commit/ad64bd81731e4e37162634c7936b002d9c96a54d) Thanks [@CrackerakiUA](https://github.com/CrackerakiUA)! - Tag shows its `severity` color again, and `p-tag-rounded` is added only when `rounded` is set (it was on every tag). A removed Chip hides right away. Terminal shows a response that arrives later (from a request), and also takes Enter from `event.key`.
+
+- [#6](https://github.com/WebArtWork/ngx-prime/pull/6) [`cd17985`](https://github.com/WebArtWork/ngx-prime/commit/cd179853a429d1c930e07ab800e09018522fda71) Thanks [@CrackerakiUA](https://github.com/CrackerakiUA)! - ContextMenu opens again on a right click of its `target` (the listener was never bound). Menubar submenus have `role="menu"` instead of `menubar`. PanelMenu headers say `aria-expanded="false"` when collapsed. The Paginator "First Page" button is disabled on the first page, like "Previous Page".
+
+- [#6](https://github.com/WebArtWork/ngx-prime/pull/6) [`87c5b28`](https://github.com/WebArtWork/ngx-prime/commit/87c5b28a0e9b227f4f0917c034f4aa8b74e7f388) Thanks [@CrackerakiUA](https://github.com/CrackerakiUA)! - PickList labels its "Move Bottom" buttons "Move Bottom" for screen readers instead of "Move Down".
+
+- [#8](https://github.com/WebArtWork/ngx-prime/pull/8) [`7eeccbe`](https://github.com/WebArtWork/ngx-prime/commit/7eeccbebd63bc4d497e1b384051e8fe12b74f5f4) Thanks [@CrackerakiUA](https://github.com/CrackerakiUA)! - Bug fixes from open PrimeNG pull requests (see `UPSTREAM-PRS.md`): keyboard navigation skips hidden items in Menubar, MegaMenu and ContextMenu; AutoComplete keeps Enter from submitting the form in `multiple` mode and shows the label of a value set through `optionValue`; Toast `clear()` no longer closes messages added after it; `overlayOptions.appendTo` is respected by every overlay component; Tree, OrganizationChart and other nested components pass their `pt` options down; Table, TreeTable, DatePicker, Tooltip, Tabs, InputOtp, TreeSelect, MultiSelect, Select, PanelMenu, Breadcrumb, BlockUI, ConfirmDialog, ConfirmPopup, Popover, FileUpload and Dialog fixes. No input, output or default look changes.
+
 ## 22.0.9
 
 ### Patch Changes
